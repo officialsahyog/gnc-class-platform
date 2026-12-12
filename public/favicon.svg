@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+<rect width="256" height="256" fill="#fff"/>
+<circle cx="128" cy="128" r="119" fill="#fff" stroke="#061d49" stroke-width="8"/>
+<text x="128" y="151" text-anchor="middle" font-family="Georgia,Times New Roman,serif" font-size="91" font-weight="900" letter-spacing="-7" fill="#061d49">GNC</text>
+<path d="M36 177 C78 153 127 154 181 160 C203 162 222 151 241 136 C215 160 193 172 164 172 C108 169 72 166 36 177Z" fill="#061d49"/>
+<path d="M73 190 C111 166 164 170 196 169 C218 168 237 153 247 143 C223 167 205 180 176 180 C132 178 101 177 73 190Z" fill="#f4b400"/>
+</svg>

@@ -441,3 +441,40 @@ button:disabled{cursor:not-allowed;opacity:.58}
  .auth-modal .auth-panel{padding:19px 18px 22px}
  .auth-modal .auth-card{margin:20px auto 5px}
 }
+
+/* Authenticated members stay on the same public homepage */
+.member-home{min-height:100vh}
+.member-home .unified-nav{position:sticky;top:0;z-index:20;background:#f7f9fced;backdrop-filter:blur(12px)}
+.member-greeting{color:#687991;font-size:10px;font-weight:700}
+.member-home .unified-hero{min-height:410px;padding-top:40px;padding-bottom:35px}
+.member-home .unified-benefits{margin-bottom:35px}
+.member-area{max-width:1068px;margin:0 auto 40px;padding:27px 28px 25px;border:1px solid #e6ebf3;border-radius:18px;background:#fff;box-shadow:0 14px 40px #263d5b0a;scroll-margin-top:85px}
+.member-area-head{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:18px}
+.member-area-head h2{margin:6px 0 4px;color:#2d405d;font:800 23px Manrope;letter-spacing:-.7px}
+.member-area-head p{margin:0;color:#8d99ab;font-size:10px}
+.member-tabs{display:flex;align-items:center;gap:7px;flex-wrap:wrap;padding:0 0 15px;border-bottom:1px solid #edf0f5}
+.member-tabs button{display:inline-flex;align-items:center;gap:7px;padding:9px 11px;border:1px solid transparent;border-radius:9px;background:transparent;color:#8290a4;font-size:10px;font-weight:700}
+.member-tabs button:hover{background:#f6f8fc;color:#526bba}
+.member-tabs button.active{border-color:#e1e8fb;background:#eef2ff;color:#5873ca}
+.member-tabs button i{min-width:17px;height:17px;display:grid;place-items:center;border-radius:20px;background:#637edb;color:white;font-size:9px;font-style:normal}
+.member-area .content{width:100%;max-width:none;margin:0;padding:22px 0 0}
+.member-area .page-head{margin-bottom:18px}
+.member-area .overview-banner{display:none}
+.member-area .stats{margin-top:5px}
+.member-area .footer{padding-bottom:0}
+@media(max-width:760px){
+ .member-home .unified-nav{padding:0 14px}
+ .member-home .unified-nav-actions{gap:7px}
+ .member-home .unified-nav-actions .role-pill{display:none}
+ .member-greeting{display:none}
+ .member-home .unified-hero{padding-top:28px;gap:22px}
+ .member-home .unified-benefits{margin-bottom:25px}
+ .member-area{margin:0 12px 25px;padding:18px 13px 17px;border-radius:14px}
+ .member-area-head{align-items:flex-start;flex-direction:column;gap:8px}
+ .member-area-head h2{font-size:20px}
+ .member-tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:11px}
+ .member-tabs::-webkit-scrollbar{display:none}
+ .member-tabs button{flex:0 0 auto;padding:9px 10px}
+ .member-area .content{padding-top:17px}
+ .member-area .page-head{align-items:flex-start}
+}

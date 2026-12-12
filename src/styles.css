@@ -648,3 +648,20 @@ button:disabled{cursor:not-allowed;opacity:.58}
 .member-area{margin-top:0}
 .member-area .member-tabs{margin-bottom:6px}
 @media(max-width:700px){.home-workspace-shortcuts{grid-template-columns:1fr;margin:18px auto 24px;padding:0 16px;gap:10px}.home-shortcut{min-height:78px;padding:14px 16px}.home-shortcut>span{width:42px;height:42px;flex-basis:42px}.home-shortcut b{font-size:14px}}
+
+.member-directory{margin-top:12px}.member-directory .section-title>select{max-width:190px;min-height:38px;padding:8px 12px;border:1px solid #e5eaf2;border-radius:10px;background:#fff;color:#53647d;font-size:11px;font-weight:700}
+.directory-college{margin:10px 0;border:1px solid #e7ebf3;border-radius:14px;background:#fff;overflow:hidden;box-shadow:0 4px 15px #233b5b05}
+.directory-college>summary{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 18px;cursor:pointer;list-style:none;color:#42536d}
+.directory-college>summary::-webkit-details-marker,.directory-bucket>summary::-webkit-details-marker{display:none}
+.directory-college>summary>span{display:grid;gap:5px}.directory-college>summary b{font-size:12px}.directory-college>summary small{font-size:10px;color:#8c98aa}
+.directory-college>summary>svg{color:#8190a8;transition:transform .2s}.directory-college[open]>summary>svg{transform:rotate(90deg)}
+.directory-groups{padding:0 12px 12px;background:#fbfcff}
+.directory-bucket{margin-top:8px;border:1px solid #edf0f5;border-radius:11px;background:#fff;overflow:hidden}
+.directory-bucket>summary{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;cursor:pointer;list-style:none;color:#53637b;font-size:11px;font-weight:750}
+.directory-bucket>summary small{color:#98a3b3;font-size:10px;font-weight:600}
+.directory-members{padding:0 12px 8px}
+.directory-member{display:flex;align-items:center;gap:11px;padding:12px 2px;border-top:1px solid #f0f2f6;min-width:0}
+.directory-member .avatar{width:32px;height:32px;flex:0 0 auto}
+.directory-member .grow{min-width:110px}.directory-member .grow b{font-size:11px;color:#3e4f68}.directory-member .grow small{display:block;margin-top:3px;color:#97a2b2;font-size:9px;overflow-wrap:anywhere}
+.directory-academic{display:flex;gap:6px;flex-wrap:wrap}.directory-academic select{max-width:112px;min-height:32px;padding:5px 7px;border:1px solid #e6eaf1;border-radius:8px;background:#fff;color:#65748b;font-size:9px}
+@media(max-width:700px){.member-directory .section-title{align-items:flex-start;flex-direction:column}.member-directory .section-title>select{max-width:100%;width:100%}.directory-member{flex-wrap:wrap}.directory-member .grow{flex:1 1 calc(100% - 55px)}.directory-member>.tag{margin-left:42px}.directory-academic{margin-left:42px;width:100%}.directory-academic select{flex:1;max-width:none}}

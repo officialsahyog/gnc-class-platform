@@ -1,3 +1,5 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap');
+
 /* Premium public homepage */
 .premium-landing{background:#fbfcff;color:#172a45;overflow:hidden}
 .landing-nav{height:86px;max-width:1320px;margin:auto;padding:0 54px;display:flex;align-items:center;justify-content:space-between;gap:24px}
@@ -100,7 +102,6 @@
 
 
 /* Core application and responsive workspace UI */
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap');
 :root{font-family:'DM Sans',sans-serif;color:#24324a;background:#f5f7fb;font-synthesis:none;text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;font-optical-sizing:auto}
 *{box-sizing:border-box}
 html{min-width:320px;scroll-behavior:smooth}

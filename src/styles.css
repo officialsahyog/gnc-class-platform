@@ -555,3 +555,32 @@ button:disabled{cursor:not-allowed;opacity:.58}
 .member-tabs button.active{background:linear-gradient(100deg,#edf0ff,#f8edfa);border-color:#e1e5fa;color:#5b70ca}
 @media(max-width:900px){.library-toolbar{align-items:stretch;flex-direction:column}.library-filters{min-width:0;grid-template-columns:1fr 1fr}}
 @media(max-width:600px){.unified-hero{gap:24px}.unified-copy h1{letter-spacing:-2.2px}.library-toolbar{padding:16px}.library-filters{grid-template-columns:1fr 1fr}.library-filters input{grid-column:1/-1}.subject-create{align-items:stretch}.subject-create input,.subject-create select,.subject-create button{flex:1 1 100%;width:100%}}
+
+
+/* Role-first interactive workspaces */
+.role-workspace{max-width:100%;padding:8px 0 18px}
+.role-workspace-head{padding:22px 24px;border-radius:16px;background:linear-gradient(115deg,#293d78,#596bd0 58%,#a36fc6);color:#fff;box-shadow:0 15px 34px #4658a526}
+.role-workspace-head .eyebrow{color:#d8e0ff}
+.role-workspace-head h2{margin:8px 0 5px;color:#fff;font:800 24px Manrope;letter-spacing:-.7px}
+.role-workspace-head p{margin:0;color:#e0e6ff;font-size:11px}
+.role-action-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px;margin:16px 0}
+.role-action-grid button{min-height:82px;display:flex;align-items:center;justify-content:center;gap:10px;padding:14px;border:1px solid #e4e8f4;border-radius:13px;background:linear-gradient(145deg,#fff,#f7f8ff);color:#5b6b89;font-size:11px;font-weight:800;box-shadow:0 7px 20px #293b6809;transition:transform .18s,border-color .18s,box-shadow .18s}
+.role-action-grid button svg{width:20px;height:20px;color:#7887dc}
+.role-action-grid button:hover{transform:translateY(-3px);border-color:#bbc7f2;box-shadow:0 13px 25px #293b6814}
+.role-action-grid button.active{border-color:#8d9be4;background:linear-gradient(130deg,#edf0ff,#fbf0fa);color:#4559a5;box-shadow:0 8px 22px #6979d51c}
+.role-inline-panel{margin-top:12px;padding:18px;border:1px solid #e7eaf3;border-radius:15px;background:#fff;box-shadow:0 12px 32px #27395f0a;animation:roleReveal .2s ease-out}
+.role-inline-panel .upload-card{margin:0;box-shadow:none}
+.role-inline-panel .section-title{margin-top:0}
+.library-page{padding-top:6px}
+.library-page .library-toolbar{margin-top:0}
+.library-page .resource-list{margin-top:12px}
+.member-area .page-head{display:none}
+.member-area-head{margin-bottom:15px}
+.member-tabs{border-bottom:0;padding:0 0 14px}
+@media(max-width:650px){
+ .role-workspace-head{padding:18px}
+ .role-workspace-head h2{font-size:21px}
+ .role-action-grid{grid-template-columns:1fr;gap:8px}
+ .role-action-grid button{min-height:58px;justify-content:flex-start;padding:13px 16px}
+ .role-inline-panel{padding:12px}
+}

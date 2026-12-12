@@ -5,7 +5,7 @@ A multi-college academic resource platform for students, teachers, college admin
 ## Stack
 - React + Vite frontend
 - Supabase Auth, PostgreSQL Row Level Security and private Storage
-- Cloudflare Workers Static Assets hosting
+- Cloudflare Pages hosting
 
 ## Security principles
 - College data is isolated by tenant-aware database policies.
@@ -16,3 +16,5 @@ A multi-college academic resource platform for students, teachers, college admin
 
 ## Status
 The Supabase backend foundation exists in the separate `gnc-class` project. Frontend development and production deployment are in progress. The first platform administrator must register and be verified before their role is elevated. Scheduled retention cleanup and end-to-end production tests remain deployment tasks.
+
+<!-- Cloudflare Pages deployment trigger: 2026-12-12 -->

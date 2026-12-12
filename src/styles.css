@@ -584,3 +584,20 @@ button:disabled{cursor:not-allowed;opacity:.58}
  .role-action-grid button{min-height:58px;justify-content:flex-start;padding:13px 16px}
  .role-inline-panel{padding:12px}
 }
+
+
+/* Library-first workspace */
+.library-highlight{position:relative;margin-top:26px;padding:clamp(20px,3vw,34px);border:1px solid rgba(105,91,220,.18);border-radius:26px;background:linear-gradient(135deg,rgba(245,243,255,.98),rgba(255,255,255,.98) 58%,rgba(239,246,255,.96));box-shadow:0 18px 50px rgba(67,56,140,.09)}
+.library-highlight .library-toolbar{display:flex;align-items:flex-start;justify-content:space-between;gap:22px;margin-bottom:22px}
+.library-highlight .library-toolbar h2{font-size:clamp(27px,3vw,38px);letter-spacing:-1.2px;margin:8px 0}
+.library-quick-stats{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.library-quick-stats span{display:inline-flex;align-items:center;gap:7px;padding:8px 11px;border-radius:999px;background:#fff;color:#55517c;font-size:12px;font-weight:650;border:1px solid #e8e5fa}
+.library-toolbar-actions{display:flex;flex-wrap:wrap;gap:9px}
+.library-toolbar-actions button{white-space:nowrap}
+.library-upload-panel{margin:18px 0 22px;padding:16px;border:1px solid #e4e0fa;border-radius:18px;background:rgba(255,255,255,.8)}
+.library-browser{padding:18px;border:1px solid #eceaf5;border-radius:20px;background:rgba(255,255,255,.92)}
+.library-browser .library-filters{display:grid;grid-template-columns:minmax(190px,2fr) repeat(3,minmax(130px,1fr));gap:10px;margin-bottom:15px}
+.member-tabs button:first-child{background:linear-gradient(135deg,#eeeaff,#f5f2ff);color:#5d4acb;border-color:#dcd5ff;font-weight:750}
+.member-tabs button.active:first-child{background:#6554d9;color:white}
+@media(max-width:760px){.library-highlight .library-toolbar{flex-direction:column}.library-toolbar-actions{width:100%}.library-toolbar-actions button{flex:1}.library-browser .library-filters{grid-template-columns:1fr 1fr}.library-browser .library-filters input{grid-column:1/-1}}
+@media(max-width:460px){.library-highlight{padding:16px;border-radius:19px}.library-browser{padding:12px}.library-browser .library-filters{grid-template-columns:1fr}.library-browser .library-filters input{grid-column:auto}}

@@ -478,3 +478,35 @@ button:disabled{cursor:not-allowed;opacity:.58}
  .member-area .content{padding-top:17px}
  .member-area .page-head{align-items:flex-start}
 }
+
+/* Expandable teacher and student sections on the shared homepage */
+.role-explore{max-width:1068px;margin:0 auto 52px;padding:28px;border:1px solid #e7ecf4;border-radius:18px;background:linear-gradient(145deg,#fff,#f8faff);box-shadow:0 14px 38px #263d5b08}
+.role-explore-head{text-align:center;margin:0 auto 22px}
+.role-explore-head h2{margin:9px 0 6px;color:#2d405d;font:800 27px Manrope;letter-spacing:-.8px}
+.role-explore-head h2 em{font-style:normal;color:#7186d6}
+.role-explore-head p{margin:0;color:#8d99ab;font-size:10px}
+.role-choice{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.role-choice>button{display:flex;align-items:center;gap:13px;min-width:0;padding:16px;border:1px solid #e7ecf4;border-radius:13px;background:#fff;text-align:left;color:#53647d;transition:border-color .2s,background .2s,transform .2s}
+.role-choice>button:hover{transform:translateY(-2px);border-color:#cbd5f5}
+.role-choice>button.selected{border-color:#9eafea;background:#f3f5ff;box-shadow:0 7px 20px #6078c414}
+.role-choice-icon{width:42px;height:42px;flex:0 0 42px;display:grid;place-items:center;border-radius:12px;background:#eef2ff;color:#7185d1}
+.role-choice>button>span:nth-child(2){flex:1;min-width:0}
+.role-choice b,.role-choice small{display:block}
+.role-choice b{font-size:12px;color:#40536f}
+.role-choice small{margin-top:4px;color:#929daf;font-size:9px;line-height:1.5}
+.role-choice>button>svg{width:17px;color:#9aa7ba;transition:transform .2s}
+.role-choice>button>svg.turned{transform:rotate(90deg);color:#637bd0}
+.role-detail{margin-top:14px;padding:19px;border:1px solid #e8edf6;border-radius:13px;background:#fff;animation:roleReveal .22s ease-out}
+@keyframes roleReveal{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+.role-detail-top{display:flex;align-items:center;justify-content:space-between;gap:15px}
+.role-detail-top h3{margin:7px 0 5px;color:#3b4d68;font:750 17px Manrope}
+.role-detail-top p{margin:0;color:#8996a9;font-size:10px;line-height:1.6}
+.role-detail-mark{width:43px;height:43px;flex:0 0 43px;display:grid;place-items:center;border-radius:13px;background:#f0f3ff;color:#7185d1}
+.role-feature-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin-top:17px}
+.role-feature-grid article{display:flex;flex-direction:column;gap:6px;padding:12px;border:1px solid #edf0f5;border-radius:10px;background:#fbfcfe}
+.role-feature-grid article>b{color:#8294dc;font:800 10px Manrope}
+.role-feature-grid article strong{color:#4d5f78;font-size:10px}
+.role-feature-grid article small{color:#929daf;font-size:9px;line-height:1.55}
+.role-detail-action{display:inline-flex;align-items:center;gap:8px;margin-top:15px;padding:10px 13px;border:0;border-radius:9px;background:#536fc9;color:#fff;font-size:10px;font-weight:750}
+.role-detail-action:hover{background:#425db5}
+@media(max-width:760px){.role-explore{margin:0 14px 30px;padding:19px 14px;border-radius:14px}.role-explore-head h2{font-size:23px}.role-choice{grid-template-columns:1fr;gap:9px}.role-choice>button{padding:13px}.role-detail{padding:14px}.role-detail-top h3{font-size:15px}.role-feature-grid{grid-template-columns:1fr 1fr;gap:7px}.role-feature-grid article{padding:10px}.role-detail-action{width:100%;justify-content:center}}

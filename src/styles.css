@@ -613,3 +613,21 @@ button:disabled{cursor:not-allowed;opacity:.58}
 .manual-subject-fields input:focus,.manual-subject-fields select:focus{border-color:#8799e4;box-shadow:0 0 0 3px #8799e41a}
 @media(max-width:760px){.member-top-actions{gap:5px}.top-section-btn{padding:8px 9px;font-size:10px}.member-greeting{display:none}}
 @media(max-width:520px){.member-top-actions{width:100%;justify-content:flex-start}.member-top-actions .role-pill{display:none}.manual-subject-fields{grid-template-columns:1fr}.manual-subject-fields select{width:100%}}
+
+
+/* Homepage quick-access cards: actions belong in the page, not the header */
+.member-top-actions{display:flex;align-items:center;gap:8px}
+.member-quick-access{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;max-width:1160px;margin:24px auto 34px;padding:0 28px}
+.quick-access-card{display:flex;align-items:center;gap:15px;min-height:94px;padding:18px 20px;border:1px solid #e7e9f3;border-radius:18px;background:linear-gradient(135deg,#fff,#f8f9ff);color:#34415d;text-align:left;box-shadow:0 10px 26px rgba(39,55,100,.055);cursor:pointer;transition:transform .18s,border-color .18s,box-shadow .18s}
+.quick-access-card:hover{transform:translateY(-3px);border-color:#c9c9f4;box-shadow:0 15px 30px rgba(39,55,100,.1)}
+.quick-access-card.selected{border-color:#c9c1ff;background:linear-gradient(130deg,#f1efff,#fff 75%);box-shadow:0 10px 26px rgba(98,81,195,.11)}
+.quick-access-card.library-card{background:linear-gradient(120deg,#f0edff,#fff 75%);border-color:#dcd5ff}
+.quick-access-icon{width:48px;height:48px;flex:0 0 48px;display:grid;place-items:center;border-radius:14px;background:#e9e7ff;color:#6655c8}
+.quick-access-icon svg{width:22px;height:22px}
+.quick-access-copy{display:grid;gap:5px;flex:1;min-width:0}
+.quick-access-copy b{font:800 15px Manrope,sans-serif;color:#34415d}
+.quick-access-copy small{font-size:11px;line-height:1.5;color:#8791a6}
+.quick-access-arrow{width:18px;height:18px;color:#7770c9}
+.member-home .unified-nav-links{display:none}
+.member-home .unified-hero{margin-bottom:0}
+@media(max-width:700px){.member-quick-access{grid-template-columns:1fr;margin:18px auto 25px;padding:0 16px;gap:10px}.quick-access-card{min-height:78px;padding:14px 16px}.quick-access-icon{width:42px;height:42px;flex-basis:42px}.quick-access-copy b{font-size:14px}}

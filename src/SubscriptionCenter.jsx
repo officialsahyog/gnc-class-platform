@@ -32,10 +32,32 @@ export default function SubscriptionCenter({profile,platformAdmin,onNotice,onRef
   finally{setLoading(false);}
  },[platformAdmin,profile.id,onNotice]);
  useEffect(()=>{load()},[load]);
+ const cancelPayment=async({returnToPlans=true,quiet=false}={})=>{
+  if(!activePayment)return true;
+  setBusy(true);
+  try{
+   const {error}=await supabase.rpc('cancel_subscription_payment',{p_payment_id:activePayment.id});
+   if(error)throw error;
+   setActivePayment(null);setUtr('');
+   if(returnToPlans)setView('plans');
+   if(!quiet)onNotice?.({text:'Unpaid payment request cancelled. You can choose another plan now.',type:'success'});
+   await load();
+   return true;
+  }catch(e){onNotice?.({text:e.message||'Could not cancel this payment request.',type:'error'});return false;}
+  finally{setBusy(false);}
+ };
  const startPayment=async(code)=>{
   setBusy(true);
-  try{const {data,error}=await supabase.rpc('create_subscription_payment',{p_plan_code:code});if(error)throw error;const row=Array.isArray(data)?data[0]:data;if(!row)throw Error('Payment order could not be created.');setActivePayment({id:row.payment_id,order_reference:row.order_reference,amount_paise:row.amount_paise,plan_code:code,upi_id:row.upi_id,payee_name:row.payee_name,status:'awaiting_payment'});setUtr('');setView('payment');}
-  catch(e){onNotice?.({text:e.message,type:'error'});}finally{setBusy(false);}
+  try{
+   if(activePayment){
+    const {error:cancelError}=await supabase.rpc('cancel_subscription_payment',{p_payment_id:activePayment.id});
+    if(cancelError)throw cancelError;
+    setActivePayment(null);
+   }
+   const {data,error}=await supabase.rpc('create_subscription_payment',{p_plan_code:code});if(error)throw error;const row=Array.isArray(data)?data[0]:data;if(!row)throw Error('Payment order could not be created.');setActivePayment({id:row.payment_id,order_reference:row.order_reference,amount_paise:row.amount_paise,plan_code:code,upi_id:row.upi_id,payee_name:row.payee_name,status:'awaiting_payment'});setUtr('');setView('payment');
+  }
+  catch(e){onNotice?.({text:e.message,type:'error'});await load();}
+  finally{setBusy(false);}
  };
  const submitUtr=async()=>{
   setBusy(true);try{const {error}=await supabase.rpc('submit_subscription_utr',{p_payment_id:activePayment.id,p_utr:utr.trim()});if(error)throw error;onNotice?.({text:'UTR submitted. Subscription will activate after Super Admin verification.',type:'success'});setActivePayment(null);setUtr('');setView('plans');await load();}
@@ -74,6 +96,7 @@ export default function SubscriptionCenter({profile,platformAdmin,onNotice,onRef
     <label className="checkout-utr">UPI UTR / Transaction ID<input value={utr} onChange={e=>setUtr(e.target.value)} placeholder="Enter 8–32 character transaction reference" autoComplete="off"/></label>
     <button className="primary checkout-submit" disabled={busy||utr.trim().length<8} onClick={submitUtr}>{busy?'Submitting…':'Submit payment reference'} <ArrowUpRight size={16}/></button>
     <p className="checkout-footnote"><LockKeyhole size={13}/> Your plan activates after Super Admin verifies the payment.</p>
+    <button type="button" className="subscription-cancel-payment" disabled={busy} onClick={()=>cancelPayment()}>Cancel this payment and choose another plan</button>
    </div>
   </div>
  </section>;
@@ -87,7 +110,7 @@ export default function SubscriptionCenter({profile,platformAdmin,onNotice,onRef
     <div className="subscription-plan-top"><span className={'subscription-plan-icon '+plan.code}>{plan.code==='premium'?<Crown/>:plan.code==='basic'?<ArrowUpRight/>:<ShieldCheck/>}</span><span className="subscription-plan-name">{plan.name}</span></div>
     <div className="subscription-price">{money(plan.monthly_price_paise)}<small>/ member / month</small></div><div className="subscription-storage"><HardDrive size={14}/>{info.storage} personal storage</div>
     <ul>{info.features.map(f=><li key={f}><Check size={15}/>{f}</li>)}</ul>
-    {plan.code==='free'?<span className="subscription-free-note">Included for every member</span>:<button className="subscription-select-plan" disabled={busy||!!activePayment||currentCode===plan.code&&active} onClick={()=>startPayment(plan.code)}>{busy?'Please wait…':currentCode===plan.code&&active?'Current plan':'Choose '+plan.name}<ArrowUpRight size={16}/></button>}
+    {plan.code==='free'?<span className="subscription-free-note">Included for every member</span>:<button className="subscription-select-plan" disabled={busy||currentCode===plan.code&&active} onClick={()=>startPayment(plan.code)}>{busy?'Please wait…':activePayment?'Switch to '+plan.name:currentCode===plan.code&&active?'Current plan':'Choose '+plan.name}<ArrowUpRight size={16}/></button>}
    </article>})}
   </div>
   <div className="subscription-history"><div className="subscription-history-head"><div><span className="subscription-kicker">YOUR RECORDS</span><h3>Payment history</h3></div></div>{payments.length?payments.map(p=><div key={p.id} className="subscription-history-row"><span><b>{planInfo[p.plan_code]?.title||p.plan_code}</b><small>{date(p.created_at)} · {p.utr||p.order_reference}</small></span><span><b>{money(p.amount_paise)}</b><small className={'status '+pill(p.status)}>{p.status.replaceAll('_',' ')}</small></span></div>):<p className="muted">No payments yet.</p>}</div>

@@ -12,7 +12,7 @@ const planInfo={
 const pill=s=>s==='approved'?'good':s==='pending_verification'?'pending':s==='rejected'?'bad':'neutral';
 
 export default function SubscriptionCenter({profile,platformAdmin,onNotice,onRefresh}) {
- const [plans,setPlans]=useState([]),[payments,setPayments]=useState([]),[current,setCurrent]=useState(null),[settings,setSettings]=useState({upi_id:'6397030578@ptyes',payee_name:'GNC Class'}),[activePayment,setActivePayment]=useState(null),[utr,setUtr]=useState(''),[reason,setReason]=useState({}),[members,setMembers]=useState([]),[grantMember,setGrantMember]=useState(''),[grantPlan,setGrantPlan]=useState('basic'),[grantDays,setGrantDays]=useState('30'),[grantReason,setGrantReason]=useState(''),[busy,setBusy]=useState(false),[loading,setLoading]=useState(true),[view,setView]=useState('plans');
+ const [plans,setPlans]=useState([]),[payments,setPayments]=useState([]),[current,setCurrent]=useState(null),[settings,setSettings]=useState({upi_id:'6397030578@ptyes',payee_name:'GNC Class'}),[activePayment,setActivePayment]=useState(null),[utr,setUtr]=useState(''),[reason,setReason]=useState({}),[members,setMembers]=useState([]),[memberSubs,setMemberSubs]=useState([]),[grantMember,setGrantMember]=useState(''),[grantPlan,setGrantPlan]=useState('basic'),[grantDays,setGrantDays]=useState('30'),[grantReason,setGrantReason]=useState(''),[busy,setBusy]=useState(false),[loading,setLoading]=useState(true),[view,setView]=useState('plans');
  const load=useCallback(async()=>{
   setLoading(true);
   try{
@@ -26,7 +26,7 @@ export default function SubscriptionCenter({profile,platformAdmin,onNotice,onRef
     platformAdmin?supabase.from('profiles').select('id,full_name,email,role,college_id').eq('status','active').in('role',['college_admin','teacher','student']).order('full_name').limit(500):Promise.resolve({data:[],error:null})
    ];
    const [p,s,pay,c,m]=await Promise.all(tasks);const err=[p,s,pay,c,m].find(x=>x.error)?.error;if(err)throw err;
-   setPlans(p.data||[]);if(s.data)setSettings(s.data);setPayments(pay.data||[]);setCurrent(platformAdmin?null:c.data||null);setMembers(m.data||[]);
+   setPlans(p.data||[]);if(s.data)setSettings(s.data);setPayments(pay.data||[]);setCurrent(platformAdmin?null:c.data||null);setMembers(m.data||[]);setMemberSubs(platformAdmin?(c.data||[]):[]);
    const pending=(pay.data||[]).find(x=>x.status==='awaiting_payment');
    setActivePayment(pending||null);if(pending&&!platformAdmin)setView('payment');
   }catch(e){onNotice?.({text:e.message||'Unable to load subscription details.',type:'error'});}
@@ -83,6 +83,7 @@ export default function SubscriptionCenter({profile,platformAdmin,onNotice,onRef
    <label>Duration (days)<input type="number" min="1" max="3650" value={grantDays} onChange={e=>setGrantDays(e.target.value)}/></label>
    <label>Reason / note<input value={grantReason} onChange={e=>setGrantReason(e.target.value)} placeholder="Complimentary access / support"/></label>
   </div><button className="primary" style={{marginTop:12}} disabled={busy||!grantMember||!Number(grantDays)||Number(grantDays)>3650} onClick={grantMembership}><Crown size={16}/> Grant membership</button></div>
+  <div className="panel" style={cardStyle}><h3>Current memberships</h3>{memberSubs.length?memberSubs.map(ms=><div key={ms.id} style={{padding:"10px 0",borderTop:"1px solid #edf0f5",display:"flex",justifyContent:"space-between",gap:12,flexWrap:"wrap"}}><span><b>{ms.profiles?.full_name||ms.profiles?.email||"Member"} · {(ms.plan_code||"free").toUpperCase()}</b><small style={{display:"block"}}>{ms.grant_source==="super_admin"?"Complimentary grant":"Verified payment"} · Expires {date(ms.current_period_end)}</small></span><span className={"status "+(ms.status==="active"&&new Date(ms.current_period_end)>new Date()?"active":"neutral")}>{ms.status==="active"&&new Date(ms.current_period_end)>new Date()?"ACTIVE":"FREE / EXPIRED"}</span></div>):<p className="muted">No paid memberships are currently recorded.</p>}</div>
   <div className="panel" style={cardStyle}><h3>UPI payment settings</h3><p className="muted">Each member pays their selected monthly amount. No payment screenshot is collected.</p><div style={{display:'grid',gap:10,maxWidth:520}}><label>UPI ID<input value={settings.upi_id} onChange={e=>setSettings(v=>({...v,upi_id:e.target.value}))}/></label><label>Payee name<input value={settings.payee_name} onChange={e=>setSettings(v=>({...v,payee_name:e.target.value}))}/></label><button className="primary" disabled={busy||!settings.upi_id.trim()||!settings.payee_name.trim()} onClick={saveSettings}><Save size={15}/> Save payment settings</button></div></div>
   <div className="panel" style={cardStyle}><h3>Payment requests</h3>{payments.length?payments.map(item=><article key={item.id} style={{padding:'15px 0',borderTop:'1px solid #edf0f5',display:'grid',gap:8}}>
    <div style={{display:'flex',justifyContent:'space-between',gap:10,flexWrap:'wrap'}}><b>{item.profiles?.full_name||item.profiles?.email||'Member'} · {planInfo[item.plan_code]?.title||item.plan_code}</b><span className={'status '+pill(item.status)}>{item.status.replaceAll('_',' ')}</span></div>

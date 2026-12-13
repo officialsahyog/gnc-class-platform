@@ -1,6 +1,6 @@
 import {useCallback,useEffect,useState} from 'react';
 import {supabase} from './lib/supabase';
-import {CheckCircle2,Clock3,XCircle,RefreshCw,Save,ArrowUpRight} from 'lucide-react';
+import {CheckCircle2,Clock3,XCircle,RefreshCw,Save,ArrowUpRight,ArrowLeft,Crown,Sparkles,ShieldCheck,HardDrive,Check,LockKeyhole} from 'lucide-react';
 
 const money=p=>new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR',maximumFractionDigits:0}).format((p||0)/100);
 const date=v=>v?new Date(v).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'}):'—';
@@ -12,7 +12,7 @@ const planInfo={
 const pill=s=>s==='approved'?'good':s==='pending_verification'?'pending':s==='rejected'?'bad':'neutral';
 
 export default function SubscriptionCenter({profile,platformAdmin,onNotice,onRefresh}) {
- const [plans,setPlans]=useState([]),[payments,setPayments]=useState([]),[current,setCurrent]=useState(null),[settings,setSettings]=useState({upi_id:'6397030578@ptyes',payee_name:'GNC Class'}),[activePayment,setActivePayment]=useState(null),[utr,setUtr]=useState(''),[reason,setReason]=useState({}),[busy,setBusy]=useState(false),[loading,setLoading]=useState(true);
+ const [plans,setPlans]=useState([]),[payments,setPayments]=useState([]),[current,setCurrent]=useState(null),[settings,setSettings]=useState({upi_id:'6397030578@ptyes',payee_name:'GNC Class'}),[activePayment,setActivePayment]=useState(null),[utr,setUtr]=useState(''),[reason,setReason]=useState({}),[busy,setBusy]=useState(false),[loading,setLoading]=useState(true),[view,setView]=useState('plans');
  const load=useCallback(async()=>{
   setLoading(true);
   try{
@@ -26,18 +26,19 @@ export default function SubscriptionCenter({profile,platformAdmin,onNotice,onRef
    ];
    const [p,s,pay,c]=await Promise.all(tasks);const err=[p,s,pay,c].find(x=>x.error)?.error;if(err)throw err;
    setPlans(p.data||[]);if(s.data)setSettings(s.data);setPayments(pay.data||[]);setCurrent(c.data||null);
-   setActivePayment((pay.data||[]).find(x=>x.status==='awaiting_payment')||null);
+   const pending=(pay.data||[]).find(x=>x.status==='awaiting_payment');
+   setActivePayment(pending||null);if(pending&&!platformAdmin)setView('payment');
   }catch(e){onNotice?.({text:e.message||'Unable to load subscription details.',type:'error'});}
   finally{setLoading(false);}
  },[platformAdmin,profile.id,onNotice]);
  useEffect(()=>{load()},[load]);
  const startPayment=async(code)=>{
   setBusy(true);
-  try{const {data,error}=await supabase.rpc('create_subscription_payment',{p_plan_code:code});if(error)throw error;const row=Array.isArray(data)?data[0]:data;if(!row)throw Error('Payment order could not be created.');setActivePayment({id:row.payment_id,order_reference:row.order_reference,amount_paise:row.amount_paise,plan_code:code,upi_id:row.upi_id,payee_name:row.payee_name,status:'awaiting_payment'});setUtr('');}
+  try{const {data,error}=await supabase.rpc('create_subscription_payment',{p_plan_code:code});if(error)throw error;const row=Array.isArray(data)?data[0]:data;if(!row)throw Error('Payment order could not be created.');setActivePayment({id:row.payment_id,order_reference:row.order_reference,amount_paise:row.amount_paise,plan_code:code,upi_id:row.upi_id,payee_name:row.payee_name,status:'awaiting_payment'});setUtr('');setView('payment');}
   catch(e){onNotice?.({text:e.message,type:'error'});}finally{setBusy(false);}
  };
  const submitUtr=async()=>{
-  setBusy(true);try{const {error}=await supabase.rpc('submit_subscription_utr',{p_payment_id:activePayment.id,p_utr:utr.trim()});if(error)throw error;onNotice?.({text:'UTR submitted. Subscription will activate after Super Admin verification.',type:'success'});setActivePayment(null);setUtr('');await load();}
+  setBusy(true);try{const {error}=await supabase.rpc('submit_subscription_utr',{p_payment_id:activePayment.id,p_utr:utr.trim()});if(error)throw error;onNotice?.({text:'UTR submitted. Subscription will activate after Super Admin verification.',type:'success'});setActivePayment(null);setUtr('');setView('plans');await load();}
   catch(e){onNotice?.({text:e.message,type:'error'});}finally{setBusy(false);}
  };
  const review=async(item,approve)=>{
@@ -48,7 +49,7 @@ export default function SubscriptionCenter({profile,platformAdmin,onNotice,onRef
   setBusy(true);try{const {error}=await supabase.from('payment_settings').update({upi_id:settings.upi_id.trim(),payee_name:settings.payee_name.trim(),updated_at:new Date().toISOString()}).eq('id',true);if(error)throw error;onNotice?.({text:'UPI payment settings updated.',type:'success'});}
   catch(e){onNotice?.({text:e.message,type:'error'});}finally{setBusy(false);}
  };
- const cardStyle={border:'1px solid #e7eaf2',borderRadius:15,padding:18,background:'#fff'};
+ const cardStyle={border:'1px solid #e7eaf2',borderRadius:18,padding:18,background:'#fff'};
  if(loading)return <section className="panel" style={cardStyle}>Loading subscription details…</section>;
  if(platformAdmin)return <section style={{display:'grid',gap:16}}>
   <div className="section-title"><div><h2>Member subscription payments</h2><p>Verify individual member UPI payments and manage payment destination.</p></div><button className="secondary" onClick={load}><RefreshCw size={15}/> Refresh</button></div>
@@ -61,20 +62,34 @@ export default function SubscriptionCenter({profile,platformAdmin,onNotice,onRef
  </section>;
  const active=current?.status==='active'&&current.current_period_end&&new Date(current.current_period_end)>new Date();
  const currentCode=active?current.plan_code:'free';
- return <section style={{display:'grid',gap:18}}>
-  <div className="section-title"><div><h2>My Subscription</h2><p>Your plan belongs to your account, not your college. Monthly individual billing.</p></div><button className="secondary" onClick={load}><RefreshCw size={15}/> Refresh</button></div>
-  <div className="panel" style={cardStyle}><div style={{display:'flex',justifyContent:'space-between',gap:10,flexWrap:'wrap'}}><div><span className="eyebrow">YOUR INDIVIDUAL PLAN</span><h2 style={{margin:'6px 0'}}>{planInfo[currentCode]?.title||'Free'}</h2><p className="muted">{active?'Active until '+date(current.current_period_end):'Free access · 100 MB personal storage'}</p></div><span className={'status '+(active?'active':'neutral')}>{active?'active':'free'}</span></div></div>
-  <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(220px,1fr))',gap:12}}>
-   {plans.map(plan=>{const info=planInfo[plan.code]||{title:plan.name,features:[],storage:'Personal storage'};return <article key={plan.code} style={{...cardStyle,border:plan.code==='premium'?'1px solid #8bc7a3':'1px solid #e7eaf2',display:'grid',gap:10}}>
-    <div><span className="eyebrow">{plan.code==='premium'?'ALL BENEFITS':plan.code==='basic'?'ESSENTIAL UPGRADE':'START HERE'}</span><h3 style={{margin:'7px 0'}}>{plan.name}</h3><div style={{fontSize:26,fontWeight:800}}>{money(plan.monthly_price_paise)}<small style={{fontSize:12,fontWeight:500,color:'#8993a5'}}> / member / month</small></div><small className="muted">{info.storage}</small></div>
-    <ul style={{paddingLeft:18,margin:0,lineHeight:1.8,fontSize:12}}>{info.features.map(f=><li key={f}>{f}</li>)}</ul>
-    {plan.code==='free'?<span className="status active">No payment required</span>:<button className="primary" disabled={busy||!!activePayment||currentCode===plan.code&&active} onClick={()=>startPayment(plan.code)}>{currentCode===plan.code&&active?'Current plan':'Choose '+plan.name}</button>}
+ if(view==='payment'&&activePayment)return <section className="subscription-payment-page">
+  <button className="subscription-back" onClick={()=>setView('plans')}><ArrowLeft size={17}/> Back to plans</button>
+  <div className="subscription-payment-shell">
+   <div className="subscription-payment-intro"><span className="subscription-kicker"><LockKeyhole size={14}/> SECURE UPI CHECKOUT</span><h2>Complete your<br/><em>subscription.</em></h2><p>You're one step away from unlocking your {planInfo[activePayment.plan_code]?.title||activePayment.plan_code} membership.</p><div className="subscription-order-summary"><span>{planInfo[activePayment.plan_code]?.title||activePayment.plan_code} plan</span><b>{money(activePayment.amount_paise)} <small>/ month</small></b><small>Personal storage: {planInfo[activePayment.plan_code]?.storage}</small></div></div>
+   <div className="subscription-checkout-card"><div className="checkout-card-head"><span><ShieldCheck size={17}/> UPI payment</span><span className="checkout-step">STEP 1 OF 2</span></div>
+    <div className="checkout-qr"><img alt="UPI payment QR" width="210" height="210" src={'https://api.qrserver.com/v1/create-qr-code/?size=240x240&data='+encodeURIComponent('upi://pay?pa='+encodeURIComponent(activePayment.upi_id||settings.upi_id)+'&pn='+encodeURIComponent(activePayment.payee_name||settings.payee_name)+'&am='+(activePayment.amount_paise/100).toFixed(2)+'&cu=INR&tr='+encodeURIComponent(activePayment.order_reference)+'&tn='+encodeURIComponent('GNC Class '+activePayment.plan_code+' monthly'))}/></div>
+    <div className="checkout-payee"><span>Pay to</span><b>{activePayment.payee_name||settings.payee_name}</b><span>UPI ID</span><b>{activePayment.upi_id||settings.upi_id}</b></div>
+    <div className="checkout-amount"><span>Total amount</span><b>{money(activePayment.amount_paise)}</b></div>
+    <p className="checkout-hint">Scan the QR using any UPI app. Complete the payment, then enter your UTR / transaction ID below.</p>
+    <label className="checkout-utr">UPI UTR / Transaction ID<input value={utr} onChange={e=>setUtr(e.target.value)} placeholder="Enter 8–32 character transaction reference" autoComplete="off"/></label>
+    <button className="primary checkout-submit" disabled={busy||utr.trim().length<8} onClick={submitUtr}>{busy?'Submitting…':'Submit payment reference'} <ArrowUpRight size={16}/></button>
+    <p className="checkout-footnote"><LockKeyhole size={13}/> Your plan activates after Super Admin verifies the payment.</p>
+   </div>
+  </div>
+ </section>;
+ return <section className="subscription-page">
+  <div className="subscription-banner"><div className="subscription-banner-copy"><span className="subscription-kicker"><Sparkles size={14}/> YOUR MEMBERSHIP</span><h2>More room to<br/><em>learn and grow.</em></h2><p>Choose the access and personal storage that fit your learning workflow. Simple monthly pricing, per member.</p><div className="subscription-banner-pills"><span><ShieldCheck size={14}/> Secure account billing</span><span><HardDrive size={14}/> Personal storage</span></div></div><div className="subscription-banner-art"><div className="subscription-orbit orbit-one"/><div className="subscription-orbit orbit-two"/><div className="subscription-crown"><Crown size={39}/></div><div className="subscription-floating-card"><b>GNC CLASS</b><span>YOUR NEXT LEVEL</span><Sparkles size={17}/></div></div></div>
+  <div className="subscription-current"><div><span className="subscription-kicker">CURRENT MEMBERSHIP</span><h3>{planInfo[currentCode]?.title||'Free'} plan</h3><p>{active?'Active until '+date(current.current_period_end):'Free access · 100 MB personal storage'}</p></div><span className={'status '+(active?'active':'neutral')}>{active?'ACTIVE':'FREE PLAN'}</span></div>
+  <div className="subscription-plans-heading"><div><span className="subscription-kicker">SIMPLE MONTHLY PLANS</span><h2>Choose your plan</h2><p>One account. One subscription. No college-wide billing.</p></div><button className="secondary" onClick={load}><RefreshCw size={15}/> Refresh</button></div>
+  <div className="subscription-plan-grid">
+   {plans.map(plan=>{const info=planInfo[plan.code]||{title:plan.name,features:[],storage:'Personal storage'};const featured=plan.code==='premium';return <article key={plan.code} className={'subscription-plan-card '+(featured?'featured-plan':'')}>
+    {featured&&<div className="subscription-popular"><Sparkles size={13}/> MOST BENEFITS</div>}
+    <div className="subscription-plan-top"><span className={'subscription-plan-icon '+plan.code}>{plan.code==='premium'?<Crown/>:plan.code==='basic'?<ArrowUpRight/>:<ShieldCheck/>}</span><span className="subscription-plan-name">{plan.name}</span></div>
+    <div className="subscription-price">{money(plan.monthly_price_paise)}<small>/ member / month</small></div><div className="subscription-storage"><HardDrive size={14}/>{info.storage} personal storage</div>
+    <ul>{info.features.map(f=><li key={f}><Check size={15}/>{f}</li>)}</ul>
+    {plan.code==='free'?<span className="subscription-free-note">Included for every member</span>:<button className="subscription-select-plan" disabled={busy||!!activePayment||currentCode===plan.code&&active} onClick={()=>startPayment(plan.code)}>{busy?'Please wait…':currentCode===plan.code&&active?'Current plan':'Choose '+plan.name}<ArrowUpRight size={16}/></button>}
    </article>})}
   </div>
-  {activePayment&&<div className="panel" style={{...cardStyle,display:'grid',gap:12}}><div><span className="eyebrow">PAYMENT ORDER</span><h3 style={{margin:'5px 0'}}>Pay {money(activePayment.amount_paise)}</h3><p className="muted">Order reference: {activePayment.order_reference}</p></div>
-   <div style={{display:'flex',gap:20,alignItems:'center',flexWrap:'wrap'}}><img alt="UPI payment QR" width="210" height="210" style={{border:'1px solid #e5e8ef',borderRadius:12}} src={'https://api.qrserver.com/v1/create-qr-code/?size=240x240&data='+encodeURIComponent('upi://pay?pa='+encodeURIComponent(activePayment.upi_id||settings.upi_id)+'&pn='+encodeURIComponent(activePayment.payee_name||settings.payee_name)+'&am='+(activePayment.amount_paise/100).toFixed(2)+'&cu=INR&tr='+encodeURIComponent(activePayment.order_reference)+'&tn='+encodeURIComponent('GNC Class '+activePayment.plan_code+' monthly'))}/><div style={{display:'grid',gap:7}}><b>{activePayment.upi_id||settings.upi_id}</b><b>{money(activePayment.amount_paise)}</b><small className="muted">Scan with any UPI app. Complete payment, then enter the UTR below.</small></div></div>
-   <label>UPI UTR / Transaction ID<input value={utr} onChange={e=>setUtr(e.target.value)} placeholder="Enter transaction reference" autoComplete="off"/></label><button className="primary" disabled={busy||utr.trim().length<8} onClick={submitUtr}>Submit payment reference <ArrowUpRight size={15}/></button>
-  </div>}
-  <div className="panel" style={cardStyle}><h3>My payment history</h3>{payments.length?payments.map(p=><div key={p.id} style={{display:'flex',justifyContent:'space-between',gap:12,flexWrap:'wrap',padding:'12px 0',borderTop:'1px solid #edf0f5'}}><span><b>{planInfo[p.plan_code]?.title||p.plan_code}</b><small className="muted" style={{display:'block'}}>{date(p.created_at)} · {p.utr||p.order_reference}</small></span><span style={{textAlign:'right'}}><b>{money(p.amount_paise)}</b><small className={'status '+pill(p.status)} style={{display:'block',marginTop:4}}>{p.status.replaceAll('_',' ')}</small></span></div>):<p className="muted">No payments yet.</p>}</div>
+  <div className="subscription-history"><div className="subscription-history-head"><div><span className="subscription-kicker">YOUR RECORDS</span><h3>Payment history</h3></div></div>{payments.length?payments.map(p=><div key={p.id} className="subscription-history-row"><span><b>{planInfo[p.plan_code]?.title||p.plan_code}</b><small>{date(p.created_at)} · {p.utr||p.order_reference}</small></span><span><b>{money(p.amount_paise)}</b><small className={'status '+pill(p.status)}>{p.status.replaceAll('_',' ')}</small></span></div>):<p className="muted">No payments yet.</p>}</div>
  </section>;
 }

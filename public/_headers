@@ -3,6 +3,11 @@
   Cache-Control: no-store, max-age=0
   X-Content-Type-Options: nosniff
 
+/gnc-sitemap.xml
+  Content-Type: application/xml; charset=UTF-8
+  Cache-Control: public, max-age=3600
+  X-Content-Type-Options: nosniff
+
 /robots.txt
   Content-Type: text/plain; charset=UTF-8
   Cache-Control: public, max-age=3600

@@ -746,3 +746,13 @@ button:disabled{cursor:not-allowed;opacity:.58}
 
 
 .subscription-cancel-payment{display:block;width:100%;margin-top:12px;padding:11px 14px;border:1px solid #e5e7eb;border-radius:12px;background:#fff;color:#64748b;font:inherit;font-size:13px;font-weight:600;cursor:pointer;transition:background .2s,border-color .2s,color .2s}.subscription-cancel-payment:hover{background:#fff7f7;border-color:#fecaca;color:#b91c1c}.subscription-cancel-payment:disabled{opacity:.55;cursor:not-allowed}
+
+/* Upload and Super Admin role-management refinements */
+.upload-dropzone{cursor:pointer;border:1px dashed #aab5d1!important;background:linear-gradient(135deg,#f8faff,#f7f4ff)!important;min-height:58px;transition:border-color .18s,background .18s}
+.upload-dropzone:hover{border-color:#7770d8!important;background:#f2f1ff!important}
+.upload-dropzone input{cursor:pointer}
+.upload-policy-note{display:flex;align-items:center;gap:8px;padding:11px 13px;border:1px solid #e5e9f2;border-radius:12px;background:#f8f9fc;color:#68738a;font-size:13px}
+.directory-role-controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap;width:100%;padding:10px 0 2px 48px}
+.directory-role-controls select{min-width:150px;max-width:230px}
+.directory-role-controls button{white-space:nowrap}
+@media(max-width:640px){.directory-role-controls{padding-left:0;display:grid;grid-template-columns:1fr}.directory-role-controls select,.directory-role-controls button{width:100%;max-width:none}}

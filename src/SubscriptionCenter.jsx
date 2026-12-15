@@ -5,7 +5,7 @@ import {CheckCircle2,Clock3,XCircle,RefreshCw,Save,ArrowUpRight,ArrowLeft,Crown,
 const money=p=>new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR',maximumFractionDigits:0}).format((p||0)/100);
 const date=v=>v?new Date(v).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'}):'—';
 const planInfo={
- free:{title:'Free',price:0,storage:'100 MB',features:['No college library access','Private personal uploads','100 MB personal storage']},
+ free:{title:'Free',price:0,storage:'100 MB',features:['Teachers can add resources to the college Library','Students cannot browse shared Library','Private personal uploads · 100 MB storage']},
  basic:{title:'Basic',price:2000,storage:'1 GB',features:['View-only college library','No downloads','No teacher-shared content','1 GB personal storage','Standard support']},
  premium:{title:'Premium',price:5000,storage:'5 GB',features:['Full college library access','Downloads as permitted','Teacher-shared content','5 GB personal storage','Priority support']}
 };

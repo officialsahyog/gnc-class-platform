@@ -835,3 +835,29 @@ button:disabled{cursor:not-allowed;opacity:.58}
 .library-route-active .library-upload-panel{margin-top:0}
 .library-route-active .pyq-subject-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 @media(max-width:760px){.library-route-active .member-area{padding:14px 12px 35px}.library-page-nav{align-items:flex-start}.library-page-nav>span{font-size:10px}.library-route-active .library-highlight{padding:16px;border-radius:19px}.library-route-active .pyq-subject-grid{grid-template-columns:1fr}}
+
+/* Super Admin free-tier health dashboard */
+.system-health{display:grid;gap:18px}
+.health-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.health-card{min-width:0;padding:19px;background:#fff;border:1px solid #e9edf4;border-radius:15px;box-shadow:0 5px 18px #233b5b05}
+.health-card-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:15px}
+.health-icon{width:36px;height:36px;display:grid;place-items:center;border-radius:11px;background:#eef2ff;color:#657edb}
+.health-state{font-size:9px;font-weight:800;padding:5px 8px;border-radius:20px;background:#eaf7ef;color:#47855e}
+.health-state.caution{background:#fff8e9;color:#a77a30}.health-state.warning{background:#fff2e6;color:#b66b32}.health-state.danger{background:#fff0ef;color:#b54c48}
+.health-card>b,.health-card>strong,.health-card>small{display:block}
+.health-card>b{font-size:11px;color:#68768c}
+.health-card>strong{font:800 25px Manrope;color:#293b57;margin:5px 0 13px;overflow-wrap:anywhere}
+.health-track{height:7px;border-radius:20px;background:#edf0f5;overflow:hidden}
+.health-track i{display:block;height:100%;border-radius:20px;background:#6caa85}
+.health-track i.caution{background:#d8ad55}.health-track i.warning{background:#db8a4d}.health-track i.danger{background:#d66d68}
+.health-card>small{font-size:9px;color:#98a3b3;margin-top:9px}
+.health-banner,.health-alert{display:flex;align-items:flex-start;gap:11px;padding:13px 15px;border-radius:12px;font-size:11px;line-height:1.6}
+.health-banner{background:#eff8f2;border:1px solid #dcefe2;color:#477c5b}
+.health-banner b,.health-banner small{display:block}.health-banner small{margin-top:3px;color:#789282;font-size:10px}
+.health-alert{background:#fff8e9;border:1px solid #f2e5c5;color:#986d2d}.health-alert.danger{background:#fff0ef;border-color:#f2d5d2;color:#a34e49}
+.health-college{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 2px;border-bottom:1px solid #f0f2f6}
+.health-college:last-child{border-bottom:0}
+.health-college b,.health-college small{display:block}.health-college b{font-size:11px;color:#40516b}.health-college small,.health-college>span{font-size:9px;color:#929daf;margin-top:4px}
+.health-footnote{padding:14px 15px;border:1px solid #e9edf4;border-radius:12px;background:#fafbfd;color:#8793a6;font-size:10px;line-height:1.7}
+.health-footnote b{color:#53627a}
+@media(max-width:650px){.health-grid{grid-template-columns:1fr}.health-college{align-items:flex-start;flex-direction:column;gap:3px}}

@@ -965,3 +965,19 @@ button:disabled{cursor:not-allowed;opacity:.58}
 .resource-settings-actions{display:flex;justify-content:flex-end;gap:8px;padding-top:5px}
 .resource-settings-actions button{min-height:35px;padding:0 13px;font-size:10px}
 @media(max-width:560px){.resource-settings-panel{padding:12px}.resource-settings-panel .resource-settings-grid{grid-template-columns:1fr}.resource-settings-actions{display:grid;grid-template-columns:1fr 1fr}}
+
+
+/* Premium subject-first PYQ selector */
+.library-route-active .pyq-filters{display:grid;grid-template-columns:1fr 1.5fr 1fr;gap:10px;margin:16px 0 18px;padding:14px;border:1px solid #e9e6dd;border-radius:13px;background:linear-gradient(135deg,#fbfaf7,#f8f9fc)}
+.library-route-active .pyq-filters select{width:100%;min-width:0;height:46px;padding:0 13px;border:1px solid #e5e7ed;border-radius:10px;background:#fff;color:#46536a;font:600 12px Inter,sans-serif;outline:none;box-shadow:0 2px 7px rgba(25,38,62,.025)}
+.library-route-active .pyq-filters select:focus{border-color:#b8a77e;box-shadow:0 0 0 3px rgba(159,137,91,.12)}
+.library-route-active .pyq-selection-empty{display:grid;justify-items:center;gap:9px;min-height:220px;padding:30px 22px;border:1px dashed #dfe4ec;border-radius:14px;background:linear-gradient(145deg,#fcfcfd,#f8f9fc);text-align:center}
+.library-route-active .pyq-selection-icon{display:grid;place-items:center;width:54px;height:54px;border-radius:16px;background:#f2f0e9;color:#947d50}
+.library-route-active .pyq-selection-empty>b{color:#43516a;font:750 14px Manrope,sans-serif}
+.library-route-active .pyq-selection-empty>small{max-width:390px;color:#8b96a8;font-size:11px;line-height:1.65}
+.library-route-active .pyq-subject-grid{grid-template-columns:minmax(0,1fr)}
+.library-route-active .pyq-subject-card{padding:16px;border-radius:13px;background:#fff}
+.library-route-active .pyq-subject-head{display:flex;align-items:center;gap:12px;padding-bottom:13px;border-bottom:1px solid #eef0f3}
+.library-route-active .pyq-subject-head b{display:block;color:#2d3c53;font:750 15px Manrope,sans-serif}
+.library-route-active .pyq-subject-head small{display:block;margin-top:4px;color:#8b96a8;font-size:10px}
+@media(max-width:640px){.library-route-active .pyq-filters{grid-template-columns:1fr;padding:11px;gap:8px}.library-route-active .pyq-filters select{height:45px}.library-route-active .pyq-selection-empty{min-height:190px;padding:24px 15px}}

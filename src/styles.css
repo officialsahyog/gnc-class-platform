@@ -1073,3 +1073,11 @@ button:disabled{cursor:not-allowed;opacity:.58}
 .pdf-reader-scroll .pdf-page canvas{max-width:none;flex:none}
 .pdf-reader-toolbar{flex-wrap:wrap;gap:7px}
 .pdf-reader-toolbar button{flex-shrink:0}
+
+/* Distraction-free PDF focus mode */
+.pdf-reader-backdrop:has(.pdf-reader-focus){padding:0}
+.pdf-reader.pdf-reader-focus{width:100%;height:100dvh;max-height:none;border:0;border-radius:0;box-shadow:none}
+.pdf-reader-focus .pdf-reader-canvas.pdf-reader-scroll{flex:1;min-height:0;width:100%;padding:12px 0 28px;overflow:auto}
+.pdf-reader-focus .pdf-page{width:100%;margin:0 auto 14px}
+.pdf-reader-focus .pdf-page canvas{max-width:none}
+.pdf-focus-back{position:absolute;z-index:5;top:12px;left:12px;display:inline-flex;align-items:center;gap:6px;padding:9px 13px;border:1px solid rgba(120,130,150,.35);border-radius:999px;background:rgba(255,255,255,.94);color:#26364d;font-size:13px;font-weight:700;box-shadow:0 2px 12px rgba(0,0,0,.16);backdrop-filter:blur(8px)}

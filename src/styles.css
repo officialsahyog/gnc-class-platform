@@ -1028,3 +1028,14 @@ button:disabled{cursor:not-allowed;opacity:.58}
 .teacher-analytics b{display:block;color:#314663;font:800 21px Manrope,sans-serif}
 .teacher-analytics small{display:block;margin-top:5px;color:#8794a8;font-size:10px;font-weight:650}
 @media(max-width:600px){.teacher-analytics{gap:8px}.teacher-analytics>div{padding:12px 10px}.teacher-analytics b{font-size:17px}.teacher-analytics small{font-size:9px}}
+
+/* Optional dark theme for the authenticated workspace */
+.member-home[data-theme="dark"]{background:#101827;color:#e6edf8}
+.member-home[data-theme="dark"] .unified-nav,.member-home[data-theme="dark"] .panel,.member-home[data-theme="dark"] .study-panel,.member-home[data-theme="dark"] .resource-card,.member-home[data-theme="dark"] .role-inline-panel,.member-home[data-theme="dark"] .upload-card,.member-home[data-theme="dark"] .library-browser,.member-home[data-theme="dark"] .study-task,.member-home[data-theme="dark"] .teacher-analytics>div{background:#172235!important;border-color:#2a3850!important;color:#e6edf8}
+.member-home[data-theme="dark"] .unified-copy h1,.member-home[data-theme="dark"] h1,.member-home[data-theme="dark"] h2,.member-home[data-theme="dark"] h3,.member-home[data-theme="dark"] b,.member-home[data-theme="dark"] .resource-card-heading b,.member-home[data-theme="dark"] .study-resource-copy b,.member-home[data-theme="dark"] .study-task b{color:#e6edf8}
+.member-home[data-theme="dark"] p,.member-home[data-theme="dark"] small,.member-home[data-theme="dark"] .member-greeting,.member-home[data-theme="dark"] .unified-copy p,.member-home[data-theme="dark"] .resource-card-main>small{color:#a9b8cd}
+.member-home[data-theme="dark"] input,.member-home[data-theme="dark"] select,.member-home[data-theme="dark"] textarea{background:#101a2a!important;border-color:#35445d!important;color:#e6edf8!important}
+.member-home[data-theme="dark"] .member-tabs button,.member-home[data-theme="dark"] .home-shortcut{background:#172235;border-color:#2a3850;color:#d6e0ef}
+.member-home[data-theme="dark"] .theme-toggle{border:1px solid #35445d;border-radius:10px;padding:9px 12px;display:inline-flex;align-items:center;gap:6px}
+.member-home[data-theme="dark"] .study-empty,.member-home[data-theme="dark"] .resource-settings-panel{background:#101a2a;border-color:#35445d}
+@media(prefers-reduced-motion:no-preference){.theme-toggle{transition:background .2s ease,color .2s ease}}

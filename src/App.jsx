@@ -3,7 +3,7 @@ import {supabase} from './lib/supabase';
 import SubscriptionCenter from './SubscriptionCenter';
 import SystemHealth from './SystemHealth';
 import MyStudy from './MyStudy';
-import {GraduationCap,ShieldCheck,Users,Building2,BookOpen,FileText,UploadCloud,LogOut,Search,Clock3,ArrowRight,LockKeyhole,Menu,X,Plus,Check,AlertCircle,Bell,Settings,Download,Eye,Mail,RefreshCw,Layers,Inbox,Trash2,CheckCircle2,ChevronRight,School,CreditCard,Crown,Activity,Bookmark} from 'lucide-react';
+import {GraduationCap,ShieldCheck,Users,Building2,BookOpen,FileText,UploadCloud,LogOut,Search,Clock3,ArrowRight,LockKeyhole,Menu,X,Plus,Check,AlertCircle,Bell,Settings,Download,Eye,Mail,RefreshCw,Layers,Inbox,Trash2,CheckCircle2,ChevronRight,School,CreditCard,Crown,Activity,Bookmark,Moon,Sun,Send} from 'lucide-react';
 
 const ROLE={platform_admin:'Super Admin',college_admin:'College Admin',teacher:'Teacher',student:'Student'};
 const fmtDate=v=>v?new Date(v).toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'}):'—';

@@ -1067,3 +1067,9 @@ button:disabled{cursor:not-allowed;opacity:.58}
 .pdf-reader-scroll .pdf-page canvas{display:block;max-width:100%;height:auto!important;background:#fff;box-shadow:0 3px 16px rgba(25,40,70,.12)}
 .pdf-reader-scroll .pdf-page small{color:#8290a4;font-size:10px;padding:2px 0 8px}
 @media(max-width:600px){.pdf-reader-canvas.pdf-reader-scroll{padding:10px 6px 24px}.pdf-reader-scroll .pdf-page{margin-bottom:12px}}
+
+/* Cross-device PDF zoom: allow horizontal panning without shrinking the rendered page */
+.pdf-reader-canvas.pdf-reader-scroll{overflow-x:auto;touch-action:pan-x pan-y}
+.pdf-reader-scroll .pdf-page canvas{max-width:none;flex:none}
+.pdf-reader-toolbar{flex-wrap:wrap;gap:7px}
+.pdf-reader-toolbar button{flex-shrink:0}

@@ -1060,3 +1060,10 @@ button:disabled{cursor:not-allowed;opacity:.58}
 .member-home[data-theme="dark"] .pdf-reader>header,.member-home[data-theme="dark"] .pdf-reader-toolbar,.member-home[data-theme="dark"] .pdf-reader>footer{background:#172235;border-color:#33435c;color:#dce6f4}
 .member-home[data-theme="dark"] .pdf-reader-toolbar button,.member-home[data-theme="dark"] .pdf-reader>header button{background:#101827;border-color:#33435c;color:#dce6f4}
 @media(max-width:600px){.pdf-reader-backdrop{padding:0}.pdf-reader{height:100dvh;border-radius:0}.pdf-reader-canvas{padding:8px}.pdf-reader-toolbar{gap:8px}.pdf-reader-toolbar button{padding:6px 8px}}
+
+/* Continuous vertical PDF page scrolling */
+.pdf-reader-canvas.pdf-reader-scroll{display:block;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scroll-behavior:smooth;padding:18px 12px 28px}
+.pdf-reader-scroll .pdf-page{width:100%;display:flex;flex-direction:column;align-items:center;gap:6px;margin:0 auto 18px;scroll-margin-top:8px}
+.pdf-reader-scroll .pdf-page canvas{display:block;max-width:100%;height:auto!important;background:#fff;box-shadow:0 3px 16px rgba(25,40,70,.12)}
+.pdf-reader-scroll .pdf-page small{color:#8290a4;font-size:10px;padding:2px 0 8px}
+@media(max-width:600px){.pdf-reader-canvas.pdf-reader-scroll{padding:10px 6px 24px}.pdf-reader-scroll .pdf-page{margin-bottom:12px}}

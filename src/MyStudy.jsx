@@ -3,23 +3,24 @@ import {Bookmark,CalendarDays,Check,CheckCircle2,Clock3,Plus,Trash2,BookOpen,Arr
 
 export default function MyStudy({supabase,userId,materials,onOpen}){
  const [bookmarks,setBookmarks]=useState([]);
- const [tasks,setTasks]=useState([]);
+ const [tasks,setTasks]=useState([]); const [activity,setActivity]=useState([]);
  const [title,setTitle]=useState('');
  const [due,setDue]=useState('');
  const [busy,setBusy]=useState(false);
  const [error,setError]=useState('');
  const [notice,setNotice]=useState('');
  const load=async()=>{
-  const [b,t]=await Promise.all([
+  const [b,t,a]=await Promise.all([
    supabase.from('study_bookmarks').select('id,material_id,created_at').eq('user_id',userId).order('created_at',{ascending:false}),
-   supabase.from('study_tasks').select('*').eq('user_id',userId).order('completed_at',{ascending:true}).order('due_at',{ascending:true})
+   supabase.from('study_tasks').select('*').eq('user_id',userId).order('completed_at',{ascending:true}).order('due_at',{ascending:true}),
+   supabase.from('study_activity').select('material_id,opened_at').eq('user_id',userId).order('opened_at',{ascending:false}).limit(10)
   ]);
-  if(b.error||t.error){setError(b.error?.message||t.error?.message||'Could not load your study workspace.');return;}
-  setBookmarks(b.data||[]);setTasks(t.data||[]);
+  if(b.error||t.error||a.error){setError(b.error?.message||t.error?.message||a.error?.message||'Could not load your study workspace.');return;}
+  setBookmarks(b.data||[]);setTasks(t.data||[]);setActivity(a.data||[]);
  };
  useEffect(()=>{if(userId)load();},[userId]);
  const bookmarked=useMemo(()=>bookmarks.map(x=>materials.find(m=>m.id===x.material_id)).filter(Boolean),[bookmarks,materials]);
- const recent=useMemo(()=>materials.filter(x=>x.last_accessed_at).sort((a,b)=>new Date(b.last_accessed_at)-new Date(a.last_accessed_at)).slice(0,5),[materials]);
+ const recent=useMemo(()=>activity.map(a=>({material:materials.find(m=>m.id===a.material_id),opened_at:a.opened_at})).filter(x=>x.material),[activity,materials]);
  async function addTask(e){e.preventDefault();if(!title.trim())return;setBusy(true);setError('');const{error}=await supabase.from('study_tasks').insert({user_id:userId,title:title.trim(),due_at:due||null});setBusy(false);if(error){setError(error.message);return;}setTitle('');setDue('');setNotice('Study task added.');load();}
  async function toggleTask(task){const{error}=await supabase.from('study_tasks').update({completed_at:task.completed_at?null:new Date().toISOString()}).eq('id',task.id).eq('user_id',userId);if(error){setError(error.message);return;}load();}
  async function removeTask(task){const{error}=await supabase.from('study_tasks').delete().eq('id',task.id).eq('user_id',userId);if(error){setError(error.message);return;}load();}
@@ -32,7 +33,7 @@ export default function MyStudy({supabase,userId,materials,onOpen}){
     {bookmarked.length?bookmarked.map(m=><article className="study-resource" key={m.id}><div className="study-resource-copy"><b>{m.title}</b><small>{m.file_name}</small></div><button onClick={()=>onOpen(m)} aria-label="Open saved resource"><ArrowRight size={17}/></button><button onClick={()=>removeBookmark(m)} aria-label="Remove bookmark"><Trash2 size={16}/></button></article>):<div className="study-empty"><Bookmark/><b>No bookmarks yet</b><small>Save useful resources from the Library to find them here.</small></div>}
    </section>
    <section className="study-panel"><div className="study-panel-head"><div><Clock3/><div><b>Continue learning</b><small>Recently opened resources</small></div></div><span>{recent.length}</span></div>
-    {recent.length?recent.map(m=><article className="study-resource" key={m.id}><div className="study-resource-copy"><b>{m.title}</b><small>Last opened {new Date(m.last_accessed_at).toLocaleDateString()}</small></div><button onClick={()=>onOpen(m)} aria-label="Continue reading"><ArrowRight size={17}/></button></article>):<div className="study-empty"><BookOpen/><b>Nothing opened yet</b><small>Open a resource and it will appear here when access history is available.</small></div>}
+    {recent.length?recent.map(({material:m,opened_at})=><article className="study-resource" key={m.id}><div className="study-resource-copy"><b>{m.title}</b><small>Last opened {new Date(opened_at).toLocaleDateString()}</small></div><button onClick={()=>onOpen(m)} aria-label="Continue reading"><ArrowRight size={17}/></button></article>):<div className="study-empty"><BookOpen/><b>Nothing opened yet</b><small>Open a resource and it will appear here when access history is available.</small></div>}
    </section>
   </div>
   <section className="study-panel study-planner"><div className="study-panel-head"><div><CalendarDays/><div><b>Study planner</b><small>Personal tasks and study reminders</small></div></div><span>{tasks.filter(t=>!t.completed_at).length} pending</span></div>

@@ -1339,3 +1339,60 @@ button:disabled{cursor:not-allowed;opacity:.58}
 .aw-attendance{display:grid;gap:16px;min-width:0}.aw-attendance-setup{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.aw-attendance-months{display:grid;gap:12px;padding:15px;border:1px solid var(--border,#dbe2ea);border-radius:14px;background:var(--surface,#f7f9fc)}.aw-attendance-months>div:first-child{display:flex;flex-direction:column;gap:4px}.aw-attendance-months small{font-size:12px;color:var(--muted,#718096)}.aw-month-config{display:grid;grid-template-columns:repeat(6,minmax(75px,1fr));gap:8px}.aw-month-config label{display:grid;gap:6px;font-size:11px;font-weight:750;color:var(--muted,#718096)}.aw-month-config input{width:100%;min-width:0;height:40px;border:1px solid var(--border,#dbe2ea);border-radius:9px;padding:7px;background:var(--card,#fff);color:var(--text,#26344a)}.aw-attendance-actions{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.aw-attendance-actions>div{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.aw-import-label{position:relative;display:inline-flex;align-items:center;min-height:40px;padding:8px 12px;border:1px solid var(--border,#dbe2ea);border-radius:10px;cursor:pointer;font-size:12px;font-weight:700}.aw-import-label input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}.aw-attendance-table-wrap{width:100%;overflow:auto;border:1px solid var(--border,#dbe2ea);border-radius:12px;background:var(--card,#fff);-webkit-overflow-scrolling:touch}.aw-attendance-table{border-collapse:separate;border-spacing:0;min-width:100%;width:max-content;color:var(--text,#26344a);font-size:12px}.aw-attendance-table th,.aw-attendance-table td{padding:8px 7px;border-right:1px solid var(--border,#e2e8f0);border-bottom:1px solid var(--border,#e2e8f0);text-align:center;white-space:nowrap}.aw-attendance-table thead th{position:sticky;top:0;z-index:2;background:#edf2fa;font-weight:800}.aw-attendance-table thead tr:nth-child(2) th{top:34px;font-size:10px;color:#64748b}.aw-attendance-table th:first-child,.aw-attendance-table td:first-child{position:sticky;left:0;z-index:1;background:var(--card,#fff)}.aw-attendance-table th:nth-child(2),.aw-attendance-table td:nth-child(2){position:sticky;left:75px;z-index:1;background:var(--card,#fff);min-width:155px}.aw-attendance-table thead th:first-child,.aw-attendance-table thead th:nth-child(2){z-index:4;background:#edf2fa}.aw-attendance-table td input{width:68px;min-width:0;height:35px;padding:5px;border:1px solid var(--border,#dbe2ea);border-radius:7px;background:var(--surface,#f8fafc);color:var(--text,#26344a);text-align:center}.aw-attendance-table td:nth-child(2) input{width:145px;text-align:left}.aw-attendance-table .aw-attendance-total{font-weight:850;color:#4059b5;background:#f2f5ff}.member-home[data-theme="dark"] .aw-attendance-months{background:#121d2d;border-color:#35445d}.member-home[data-theme="dark"] .aw-month-config input,.member-home[data-theme="dark"] .aw-attendance-table-wrap{background:#172235;color:#e6edf8}.member-home[data-theme="dark"] .aw-attendance-table th,.member-home[data-theme="dark"] .aw-attendance-table td{border-color:#35445d}.member-home[data-theme="dark"] .aw-attendance-table thead th{background:#263653;color:#e6edf8}
 @media(max-width:650px){.aw-attendance-setup{grid-template-columns:1fr 1fr}.aw-month-config{grid-template-columns:repeat(3,minmax(70px,1fr))}.aw-attendance-actions{align-items:flex-start;flex-direction:column}.aw-attendance-actions>div{width:100%}}
 @media print{.academic-workstation .aw-attendance-setup,.academic-workstation .aw-attendance-months,.academic-workstation .aw-attendance-actions,.academic-workstation .aw-actions,.academic-workstation .aw-editor-head,.academic-workstation .aw-hero,.academic-workstation .aw-help{display:none!important}.academic-workstation .aw-attendance-table-wrap{overflow:visible!important;border:0!important}.academic-workstation .aw-attendance-table{width:100%!important;min-width:0!important;table-layout:auto;font-size:8pt}.academic-workstation .aw-attendance-table th,.academic-workstation .aw-attendance-table td{position:static!important;padding:5px 3px;white-space:normal;border:1px solid #64748b}.academic-workstation .aw-attendance-table td input{border:0!important;background:transparent!important;width:100%!important;height:auto!important;padding:0!important;color:#111!important}.academic-workstation .aw-attendance-table td:nth-child(2) input{width:100%!important}.academic-workstation .aw-attendance-table thead th{background:#edf2fa!important;color:#172033!important}}
+
+/* Mobile-first academic workstation fixes */
+@media(max-width:650px){
+ .academic-workstation{width:100%;max-width:100%;margin:12px auto 36px;padding:0 10px;overflow-x:hidden}
+ .aw-editor{padding:12px;border-radius:14px;min-width:0}
+ .aw-editor-head{align-items:flex-start;gap:10px;flex-wrap:wrap}
+ .aw-editor-head>button{flex:0 0 auto;min-width:82px}
+ .aw-editor-head>div{min-width:0;flex:1}
+ .aw-form-grid{grid-template-columns:minmax(0,1fr);gap:12px}
+ .aw-field input,.aw-field select,.aw-field textarea{font-size:16px;min-height:48px}
+ .aw-attendance{gap:13px;min-width:0}
+ .aw-attendance-setup{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:9px}
+ .aw-attendance-setup .aw-field:first-child{grid-column:1/-1}
+ .aw-attendance-months{padding:12px;gap:10px}
+ .aw-month-config{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .aw-month-config label{font-size:12px}
+ .aw-month-config input{height:46px;font-size:16px}
+ .aw-attendance-months>.secondary{width:100%;min-height:44px}
+ .aw-attendance-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;align-items:stretch}
+ .aw-attendance-actions>b{grid-column:1/-1}
+ .aw-attendance-actions>div{display:grid;grid-template-columns:1fr 1fr;width:100%;gap:8px}
+ .aw-attendance-actions .aw-field{grid-column:1/-1;width:100%;min-width:0!important}
+ .aw-attendance-actions button,.aw-attendance-actions .aw-import-label{width:100%;min-width:0;min-height:46px;justify-content:center;text-align:center;font-size:12px;padding:9px 7px}
+ .aw-attendance-table-wrap{display:none}
+ .aw-attendance-mobile-list{display:grid;gap:11px;min-width:0}
+ .aw-student-card{min-width:0;padding:12px;border:1px solid var(--border,#dbe2ea);border-radius:13px;background:var(--card,#fff);display:grid;gap:12px}
+ .aw-student-card-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+ .aw-student-card-head .aw-remove{margin:0;padding:8px 10px;border:1px solid #e7caca;border-radius:8px}
+ .aw-student-identity{display:grid;grid-template-columns:minmax(0,.72fr) minmax(0,1.5fr);gap:8px}
+ .aw-student-identity label,.aw-student-month-grid label{display:grid;gap:5px;min-width:0;font-size:12px;font-weight:700;color:var(--muted,#64748b)}
+ .aw-student-identity input,.aw-student-month-grid input{width:100%;min-width:0;height:44px;padding:8px;border:1px solid var(--border,#dbe2ea);border-radius:9px;background:var(--input,#fff);color:var(--text,#26344a);font-size:16px}
+ .aw-student-month-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .aw-student-month-grid label{grid-template-columns:minmax(0,1fr) 66px;align-items:center}
+ .aw-student-month-grid label span{display:flex;flex-direction:column;gap:2px;color:var(--text,#26344a)}
+ .aw-student-month-grid label small{font-size:10px;font-weight:500;color:var(--muted,#64748b)}
+ .aw-student-month-grid input{text-align:center}
+ .aw-student-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;padding-top:10px;border-top:1px solid var(--border,#e2e8f0)}
+ .aw-student-summary span{display:flex;flex-direction:column;gap:3px;font-size:11px;color:var(--muted,#64748b)}
+ .aw-student-summary b{font-size:14px;color:var(--text,#26344a)}
+ .aw-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+ .aw-actions button{min-width:0;min-height:52px;justify-content:center;padding:10px 8px;font-size:13px}
+ .aw-help{font-size:12px}
+ .aw-day-picker{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px}
+ .aw-day-picker button{min-width:0;padding:10px 2px;font-size:12px}
+ .aw-period-card{padding:12px}
+ .aw-period-add{width:100%;min-height:48px}
+ .aw-timetable-entry{padding:12px}
+ .aw-timetable-entry-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+ .aw-timetable-entry-actions button{min-height:48px}
+ .aw-tool-grid{grid-template-columns:1fr 1fr;gap:9px}
+ .aw-tool-card{min-height:150px;padding:13px}
+}
+.aw-attendance-mobile-list{display:none}
+.member-home[data-theme="dark"] .aw-student-card{background:#172235;border-color:#35445d}
+.member-home[data-theme="dark"] .aw-student-identity input,.member-home[data-theme="dark"] .aw-student-month-grid input{background:#101a2a;border-color:#35445d;color:#e6edf8}
+.member-home[data-theme="dark"] .aw-student-summary{border-color:#35445d}
+@media print{.aw-attendance-mobile-list{display:none!important}}

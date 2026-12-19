@@ -83,14 +83,36 @@ export default function AcademicWorkstation({supabase,user,profile,colleges=[],o
  try{
   staging=document.createElement('div');staging.style.cssText='position:fixed;left:-10000px;top:0;width:1100px;background:#fff;z-index:-1;';
   const clone=source.cloneNode(true);clone.style.cssText+=';display:block!important;visibility:visible!important;width:100%!important;max-width:100%!important;height:auto!important;min-height:0!important;margin:0!important;background:#fff!important;color:#111!important;';
-  staging.appendChild(clone);document.body.appendChild(staging);
-  const canvas=await html2canvas(clone,{scale:2,backgroundColor:'#ffffff',useCORS:true,logging:false,windowWidth:1100});
+  staging.appendChild(clone);
+  const pdfStyle=document.createElement('style');
+  pdfStyle.textContent=`
+   .aw-print-sheet{display:block!important;width:100%!important;max-width:none!important;margin:0!important;padding:18px 22px!important;background:#fff!important;color:#111!important;font-family:Arial,Helvetica,sans-serif!important;box-sizing:border-box!important}
+   .aw-print-header{display:block!important;text-align:center!important;margin:0 auto 24px!important;width:100%!important}
+   .aw-print-header h1{font-size:38px!important;line-height:1.15!important;font-weight:700!important;text-align:center!important;margin:0 0 18px!important;color:#111!important}
+   .aw-print-header p{font-size:21px!important;line-height:1.4!important;text-align:center!important;margin:6px 0!important;color:#444!important}
+   .aw-timetable-print-table{display:table!important;width:100%!important;max-width:none!important;table-layout:fixed!important;border-collapse:collapse!important;border-spacing:0!important;margin:0!important;background:#fff!important;color:#111!important}
+   .aw-timetable-print-table thead{display:table-header-group!important}
+   .aw-timetable-print-table tbody{display:table-row-group!important}
+   .aw-timetable-print-table tr{display:table-row!important}
+   .aw-timetable-print-table th,.aw-timetable-print-table td{display:table-cell!important;border:2px solid #111!important;padding:12px 8px!important;text-align:center!important;vertical-align:middle!important;font-size:17px!important;line-height:1.35!important;color:#111!important;white-space:normal!important;overflow-wrap:anywhere!important;background:#fff!important}
+   .aw-timetable-print-table thead th{font-weight:700!important;background:#f2f2f2!important}
+   .aw-timetable-print-table tbody th{font-weight:700!important;background:#f7f7f7!important}
+   .aw-timetable-print-table small{display:block!important;font-size:14px!important;font-weight:400!important;margin-top:5px!important}
+   .aw-timetable-print-table .aw-print-break-cell{font-weight:700!important;letter-spacing:.08em!important;background:#ededed!important}
+   .aw-print-timetable-entry{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:5px!important}
+   .aw-print-timetable-entry b{font-size:18px!important;font-weight:700!important}
+   .aw-print-timetable-entry small{font-size:14px!important;color:#444!important}
+   .aw-print-footer{text-align:right!important;margin-top:14px!important;font-size:14px!important;color:#555!important}
+  `;
+  staging.appendChild(pdfStyle);document.body.appendChild(staging);
+  const canvas=await html2canvas(clone,{scale:2,backgroundColor:'#ffffff',useCORS:true,logging:false,windowWidth:1400,width:1400});
   const image=canvas.toDataURL('image/jpeg',0.96);
-  const pdf=new jsPDF({orientation:canvas.width>=canvas.height?'landscape':'portrait',unit:'mm',format:'a4',compress:true});
+  const pdf=new jsPDF({orientation:'landscape',unit:'mm',format:'a4',compress:true});
   const pageWidth=pdf.internal.pageSize.getWidth(),pageHeight=pdf.internal.pageSize.getHeight(),margin=8;
   const usableWidth=pageWidth-margin*2,usableHeight=pageHeight-margin*2;
   const imageHeight=canvas.height*usableWidth/canvas.width;
-  if(imageHeight<=usableHeight){pdf.addImage(image,'JPEG',margin,margin,usableWidth,imageHeight);}
+  if(tool==='timetable'){const scale=Math.min(usableWidth/canvas.width,usableHeight/canvas.height);const w=canvas.width*scale,h=canvas.height*scale;pdf.addImage(image,'JPEG',(pageWidth-w)/2,(pageHeight-h)/2,w,h);}
+  else if(imageHeight<=usableHeight){pdf.addImage(image,'JPEG',margin,margin,usableWidth,imageHeight);}
   else{const sliceHeight=Math.floor(canvas.width*usableHeight/usableWidth);for(let y=0;y<canvas.height;y+=sliceHeight){const h=Math.min(sliceHeight,canvas.height-y);const pageCanvas=document.createElement('canvas');pageCanvas.width=canvas.width;pageCanvas.height=h;const ctx=pageCanvas.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,h);ctx.drawImage(canvas,0,y,canvas.width,h,0,0,canvas.width,h);if(y>0)pdf.addPage();pdf.addImage(pageCanvas.toDataURL('image/jpeg',0.96),'JPEG',margin,margin,usableWidth,h*usableWidth/canvas.width);}}
   const safeName=String(title||currentTool?.[1]||'Academic document').replace(/[^a-z0-9-_]+/gi,'_').replace(/^_+|_+$/g,'')||'Academic_document';
   const blob=pdf.output('blob');const objectUrl=URL.createObjectURL(blob);const anchor=document.createElement('a');anchor.href=objectUrl;anchor.download=safeName+'.pdf';anchor.style.display='none';document.body.appendChild(anchor);anchor.click();anchor.remove();window.setTimeout(()=>URL.revokeObjectURL(objectUrl),60000);onNotice?.('PDF file download started. Check your browser downloads.','success');

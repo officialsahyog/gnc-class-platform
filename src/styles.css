@@ -1453,3 +1453,29 @@ button:disabled{cursor:not-allowed;opacity:.58}
  .academic-workstation .aw-data-print-table thead th{background:#e9eff8!important}
  .academic-workstation .aw-data-print-table tr{break-inside:avoid;page-break-inside:avoid}
 }
+
+/* Weekly timetable matrix */
+.aw-week-matrix-wrap{width:100%;overflow-x:auto;margin:14px 0 18px;border:1px solid var(--border,#dbe2ea);border-radius:12px;-webkit-overflow-scrolling:touch}
+.aw-week-matrix{width:100%;min-width:760px;border-collapse:separate;border-spacing:0;background:var(--card,#fff);color:var(--text,#26344a);font-size:12px}
+.aw-week-matrix th,.aw-week-matrix td{padding:6px;border-right:1px solid var(--border,#e2e8f0);border-bottom:1px solid var(--border,#e2e8f0);text-align:center;vertical-align:middle}
+.aw-week-matrix thead th,.aw-week-matrix tbody th{background:var(--surface,#edf2fa);font-weight:800;white-space:nowrap}
+.aw-week-matrix tbody th{text-align:left;min-width:130px}
+.aw-matrix-cell{width:100%;min-width:82px;min-height:54px;padding:7px;border:1px dashed #a9bad3;border-radius:8px;background:rgba(69,105,190,.045);color:var(--text,#26344a);font-size:11px;cursor:pointer}
+.aw-matrix-cell.has-entry{border-style:solid;border-color:#8da5d8;background:#edf2ff;color:#263f87}
+.aw-matrix-cell b,.aw-matrix-cell small{display:block}
+.aw-matrix-cell small{font-size:10px;opacity:.75;margin-top:3px}
+.aw-data-print-sheet{display:none}
+@media(max-width:650px){
+ .aw-week-matrix-wrap{margin:10px -2px 15px;max-width:calc(100vw - 40px)}
+ .aw-week-matrix{min-width:720px;font-size:11px}
+ .aw-week-matrix th,.aw-week-matrix td{padding:4px}
+ .aw-matrix-cell{min-width:78px;min-height:48px;padding:5px;font-size:10px}
+ .aw-attendance .aw-form-grid{grid-template-columns:1fr 1fr}
+ .aw-attendance .aw-form-grid .aw-field:first-child{grid-column:1/-1}
+ .aw-table-tools .aw-row-count{max-width:none}
+}
+.member-home[data-theme="dark"] .aw-week-matrix{background:#172235;color:#e6edf8}
+.member-home[data-theme="dark"] .aw-week-matrix th,.member-home[data-theme="dark"] .aw-week-matrix td{border-color:#35445d}
+.member-home[data-theme="dark"] .aw-week-matrix thead th,.member-home[data-theme="dark"] .aw-week-matrix tbody th{background:#263653;color:#e6edf8}
+.member-home[data-theme="dark"] .aw-matrix-cell{background:#1c2a43;color:#e6edf8;border-color:#465a91}
+.member-home[data-theme="dark"] .aw-matrix-cell.has-entry{background:#29375d;color:#dbe3ff}

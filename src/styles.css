@@ -1522,3 +1522,23 @@ button:disabled{cursor:not-allowed;opacity:.58}
  .academic-workstation .aw-week-matrix{min-width:720px}
  .academic-workstation .aw-attendance-table{min-width:max-content}
 }
+
+
+/* Timetable status cells visibly reflect whole-week and per-day closures */
+.aw-matrix-cell.aw-matrix-status,
+.aw-matrix-cell.aw-matrix-status:disabled{
+ border:1px solid #d8ae56;
+ border-style:solid;
+ background:#fff6e5;
+ color:#805312;
+ opacity:1;
+ cursor:not-allowed;
+}
+.aw-matrix-cell.aw-matrix-status b{font-size:11px;line-height:1.3}
+.aw-matrix-cell.aw-matrix-status small{font-size:9px;opacity:.8}
+.member-home[data-theme="dark"] .aw-matrix-cell.aw-matrix-status,
+.member-home[data-theme="dark"] .aw-matrix-cell.aw-matrix-status:disabled{
+ background:#49371d;
+ border-color:#8b6c36;
+ color:#ffe0a0;
+}

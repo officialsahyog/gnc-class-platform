@@ -78,74 +78,70 @@ export default function AcademicWorkstation({supabase,user,profile,colleges=[],o
  const remove=async d=>{if(!canUseTools)return onNotice?.('Premium membership is required to manage academic documents.','error');if(!confirm('Delete this saved document?'))return;const{error}=await supabase.from('academic_documents').delete().eq('id',d.id);if(error)onNotice?.(error.message,'error');else{onNotice?.('Document deleted.','success');load();if(selectedDoc?.id===d.id)reset()}};
  const sourceReady=()=>true;
 const downloadPdf=async()=>{
- if(!sourceReady())return;
  setBusy(true);
  try{
-  const pdf=new jsPDF({orientation:tool==='timetable'?'landscape':'portrait',unit:'mm',format:'a4',compress:true});
+  const pageOrientation=tool==='timetable'||tool==='duty_roster'?'landscape':'portrait';
+  const pdf=new jsPDF({orientation:pageOrientation,unit:'mm',format:'a4',compress:true});
   const safeName=String(title||currentTool?.[1]||'Academic document').replace(/[^a-z0-9-_]+/gi,'_').replace(/^_+|_+$/g,'')||'Academic_document';
-  if(tool==='timetable'){
-   const pageW=pdf.internal.pageSize.getWidth(),pageH=pdf.internal.pageSize.getHeight();
-   const marginX=8,tableW=pageW-2*marginX,firstW=47,dayW=(tableW-firstW)/days.length;
-   const headerY=12,tableY=49,headH=15,rowH=18.2;
-   pdf.setTextColor(15,15,15);pdf.setFont('helvetica','bold');pdf.setFontSize(22);
-   pdf.text(title||'Weekly Timetable',pageW/2,headerY+2,{align:'center'});
-   pdf.setFont('helvetica','normal');pdf.setFontSize(11);
-   pdf.text((fields.course||'Course')+' · Semester / Year '+(fields.semester||'—'),pageW/2,headerY+12,{align:'center'});
-   pdf.setFontSize(10);pdf.text(weekRangeLabel(weekStart),pageW/2,headerY+19,{align:'center'});
-   const cell=(x,y,w,h,label,opts={})=>{
-    pdf.setFillColor(...(opts.fill||[255,255,255]));pdf.setDrawColor(20,20,20);pdf.setLineWidth(.45);pdf.rect(x,y,w,h,'FD');
-    if(label===null||label===undefined||label==='')return;
-    const lines=Array.isArray(label)?label:pdf.splitTextToSize(String(label),w-4);
-    const size=opts.size||9;const leading=opts.leading||size*.42;
-    pdf.setFont('helvetica',opts.bold?'bold':'normal');pdf.setFontSize(size);pdf.setTextColor(20,20,20);
-    const total=(lines.length-1)*leading;let ty=y+h/2-total/2+size*.12;
-    lines.forEach((line,i)=>pdf.text(String(line),x+w/2,ty+i*leading,{align:'center',maxWidth:w-3}));
-   };
-   cell(marginX,tableY,firstW,headH,['Period / Time'],{bold:true,size:9,fill:[240,240,240]});
-   days.forEach((d,di)=>cell(marginX+firstW+di*dayW,tableY,dayW,headH,[d,dateLabel(weekStart,di)],{bold:true,size:9,fill:[240,240,240],leading:4.2}));
-   slots.forEach((period,ri)=>{
-    const y=tableY+headH+ri*rowH;cell(marginX,y,firstW,rowH,formatPeriod(period),{bold:true,size:8.5,fill:[247,247,247]});
-    const isBreak=/lunch|break/i.test(period);
-    if(isBreak){cell(marginX+firstW,y,tableW-firstW,rowH,'LUNCH / BREAK',{bold:true,size:10,fill:[235,235,235]});return;}
-    days.forEach((d,di)=>{
-     const covered=entries.some(e=>e.day===d&&e.slot<ri&&ri<e.slot+(Number(e.span)||1));
-     if(covered)return;
-     const item=entries.find(e=>e.day===d&&e.slot===ri),status=statusForDay(d);
-     const spanRows=item?Math.max(1,Math.min(Number(item.span)||1,slots.length-ri)):1;
-     const h=rowH*spanRows,x=marginX+firstW+di*dayW;
-     if(status){cell(x,y,dayW,h,status,{size:9,fill:[255,255,255]});return;}
-     if(!item){cell(x,y,dayW,h,'');return;}
-     const lines=[];
-     if(item.kind==='Clinical')lines.push('CLINICAL');
-     else if(item.kind==='Practical')lines.push('PRACTICAL');
-     else if(item.kind==='Examination')lines.push('EXAMINATION');
-     else lines.push(item.subject||item.kind||'');
-     if(item.kind==='Practical'&&item.subject)lines.push(item.subject);
-     if(item.kind==='Clinical'&&item.faculty)lines.push('Duty teacher: '+item.faculty);
-     if(item.kind==='Examination'&&item.subject)lines.push(item.subject);
-     if(item.kind!=='Clinical'&&item.kind!=='Examination'&&item.faculty)lines.push(item.faculty);
-     if(item.kind!=='Clinical'&&item.room)lines.push(item.room);
-     if(spanRows>1)lines.push(spanRows+' consecutive periods');
-     pdf.setFillColor(255,255,255);pdf.setDrawColor(20,20,20);pdf.setLineWidth(.45);pdf.rect(x,y,dayW,h,'FD');
-     const lineHeight=4.5,totalHeight=(lines.length-1)*lineHeight;let ty=y+h/2-totalHeight/2+1.3;
-     lines.forEach((line,li)=>{pdf.setFont('helvetica',li===0?'bold':'normal');pdf.setFontSize(li===0?9.2:8);pdf.setTextColor(li===0?15:75,li===0?15:75,li===0?15:75);const wrapped=pdf.splitTextToSize(String(line),dayW-4);wrapped.forEach((part,pi)=>{pdf.text(part,x+dayW/2,ty+(li+pi)*lineHeight,{align:'center'});});ty+=(Math.max(1,wrapped.length)-1)*lineHeight;});
-    });
+  const pageW=pdf.internal.pageSize.getWidth(),pageH=pdf.internal.pageSize.getHeight();
+  const margin=12,contentW=pageW-margin*2;
+  const source=document.querySelector('.academic-workstation .aw-editor>.aw-print-sheet');
+  if(!source)throw new Error('Document content not found');
+  const clone=source.cloneNode(true);
+  const getStyle=(el)=>{try{return window.getComputedStyle(el)}catch{return null}};
+  const drawText=(raw,opts={})=>{
+   const text=String(raw||'').replace(/\\s+/g,' ').trim();if(!text)return;
+   const size=opts.size||10,weight=opts.bold?'bold':'normal',align=opts.align||'left';
+   pdf.setFont('helvetica',weight);pdf.setFontSize(size);pdf.setTextColor(...(opts.color||[25,25,25]));
+   const lines=pdf.splitTextToSize(text,opts.width||contentW);
+   const lineH=size*0.48;
+   const height=lines.length*lineH+(opts.gapAfter??3);
+   if(y+height>pageH-margin){pdf.addPage();y=margin;}
+   lines.forEach((line,i)=>{const x=align==='center'?pageW/2:align==='right'?pageW-margin:margin;pdf.text(line,x,y+i*lineH,{align});});
+   y+=height;
+  };
+  let y=margin;
+  const header=clone.querySelector('.aw-print-header');
+  if(header){
+   const hs=[...header.children];
+   hs.forEach((el,index)=>{
+    const tag=el.tagName.toLowerCase(),st=getStyle(el);
+    const text=el.innerText||el.textContent||'';
+    drawText(text,{size:tag==='h1'?20:tag==='h2'?15:tag==='h3'?12:10,bold:/^h[1-3]$/.test(tag),align:'center',gapAfter:index===hs.length-1?8:2,color:[25,25,25]});
    });
-   const footerY=tableY+headH+slots.length*rowH+7;
-   if(signatureNote.trim()){pdf.setFont('helvetica','normal');pdf.setFontSize(8);pdf.text(pdf.splitTextToSize(signatureNote,tableW),marginX,footerY);}
-   if(signatureBlocks.length){const count=signatureBlocks.length,w=tableW/count;signatureBlocks.forEach((b,i)=>{const x=marginX+i*w+w/2;pdf.setDrawColor(30,30,30);pdf.line(x-18,footerY+7,x+18,footerY+7);pdf.setFont('helvetica','bold');pdf.setFontSize(8);pdf.text(b.name||' ',x,footerY+12,{align:'center'});pdf.setFont('helvetica','normal');pdf.text(b.role||b.caption||'',x,footerY+16,{align:'center'});});}
-   pdf.setFont('helvetica','normal');pdf.setFontSize(7);pdf.setTextColor(90);pdf.text('GNC Class · Weekly Timetable',pageW-marginX,pageH-5,{align:'right'});
-  }else{
-   const source=document.querySelector('.academic-workstation .aw-editor>.aw-print-sheet');
-   if(!source)throw new Error('Document content not found');
-   const staging=document.createElement('div');staging.style.cssText='position:fixed;left:-10000px;top:0;width:1100px;background:#fff;z-index:-1;';
-   const clone=source.cloneNode(true);clone.style.cssText+=';display:block!important;visibility:visible!important;width:100%!important;height:auto!important;background:#fff!important;color:#111!important;';
-   staging.appendChild(clone);document.body.appendChild(staging);
-   try{const canvas=await html2canvas(clone,{scale:3,backgroundColor:'#ffffff',useCORS:true,logging:false,windowWidth:1100});const img=canvas.toDataURL('image/png');const pw=pdf.internal.pageSize.getWidth(),ph=pdf.internal.pageSize.getHeight(),m=8,uw=pw-2*m,uh=ph-2*m;const h=canvas.height*uw/canvas.width;const scale=Math.min(uw/canvas.width,uh/canvas.height);const w=canvas.width*scale,hh=canvas.height*scale;pdf.addImage(img,'PNG',(pw-w)/2,(ph-hh)/2,w,hh);}
-   finally{staging.remove();}
-  }
-  const blob=pdf.output('blob'),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=safeName+'.pdf';a.style.display='none';document.body.appendChild(a);a.click();a.remove();window.setTimeout(()=>URL.revokeObjectURL(url),60000);onNotice?.('PDF file download started. Check your browser downloads.','success');
- }catch(error){console.error('PDF export failed',error);onNotice?.('PDF download failed. Please try again.','error');}
+  }else if(title){drawText(title,{size:20,bold:true,align:'center',gapAfter:8});}
+  const renderTable=(table)=>{
+   const rows=[...table.querySelectorAll('tr')].map(tr=>[...tr.children].map(cell=>(cell.innerText||cell.textContent||'').replace(/\\s+/g,' ').trim()));
+   if(!rows.length)return;
+   const widths=rows[0].map(()=>contentW/rows[0].length);
+   if(y+14>pageH-margin){pdf.addPage();y=margin;}
+   autoTable(pdf,{startY:y,head:[rows[0]],body:rows.slice(1),theme:'grid',margin:{left:margin,right:margin,top:margin,bottom:margin},tableWidth:contentW,columnStyles:Object.fromEntries(widths.map((w,i)=>[i,{cellWidth:w}])),styles:{font:'helvetica',fontSize:8.5,cellPadding:2.2,overflow:'linebreak',valign:'middle',textColor:[25,25,25],lineColor:[45,45,45],lineWidth:.25},headStyles:{fontStyle:'bold',fillColor:[239,241,244],textColor:[15,15,15],lineColor:[30,30,30]},alternateRowStyles:{fillColor:[250,250,250]},didDrawPage:()=>{}});
+   y=pdf.lastAutoTable.finalY+6;
+  };
+  const walk=(node)=>{
+   [...node.children].forEach(el=>{
+    const tag=el.tagName.toLowerCase(),cls=el.className?.toString()||'';
+    if(tag==='table'){renderTable(el);return;}
+    if(['h1','h2','h3','h4','p','li'].includes(tag)){
+     const st=getStyle(el),raw=el.innerText||el.textContent||'';
+     const isHeading=/^h[1-4]$/.test(tag)||el.querySelector('b,strong')&&tag==='p';
+     drawText(raw,{size:tag==='h1'?18:tag==='h2'?14:tag==='h3'?12:tag==='h4'?11:10,bold:isHeading,align:st?.textAlign==='center'?'center':st?.textAlign==='right'?'right':'left',gapAfter:tag==='li'?2:4});
+     return;
+    }
+    if(cls.includes('aw-print-signature-line')){if(y+12>pageH-margin){pdf.addPage();y=margin;}pdf.setDrawColor(60);pdf.line(margin,y+4,margin+48,y+4);y+=7;return;}
+    if(tag==='footer'){drawText(el.innerText||el.textContent,{size:8,align:'right',color:[90,90,90],gapAfter:2});return;}
+    walk(el);
+   });
+  };
+  const content=clone.cloneNode(true);
+  content.querySelector('.aw-print-header')?.remove();
+  content.querySelector('.aw-print-footer')?.remove();
+  walk(content);
+  const blob=pdf.output('blob'),url=URL.createObjectURL(blob),a=document.createElement('a');
+  a.href=url;a.download=safeName+'.pdf';a.style.display='none';document.body.appendChild(a);a.click();a.remove();
+  window.setTimeout(()=>URL.revokeObjectURL(url),60000);
+  onNotice?.('High-quality PDF download started.','success');
+ }catch(error){console.error('Vector PDF export failed',error);onNotice?.('PDF generation failed. Please try again.','error');}
  finally{setBusy(false);}
 };
 const print=()=>{

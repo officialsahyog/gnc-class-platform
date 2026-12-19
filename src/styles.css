@@ -1687,10 +1687,10 @@ button:disabled{cursor:not-allowed;opacity:.58}
 }
 
 /* True merged cells for multi-period classes */
-.aw-week-matrix td[colspan]>button.aw-matrix-cell{display:block;width:100%;min-width:0;min-height:54px}
-.aw-week-matrix td[colspan]{background:rgba(69,105,190,.025)}
-.aw-week-matrix td[colspan]>button.has-entry{border-style:solid}
-.aw-timetable-print-table td[colspan]{background:#f7f9fd}
+.aw-week-matrix td[rowspan]>button.aw-matrix-cell{display:block;width:100%;min-width:0;min-height:54px}
+.aw-week-matrix td[rowspan]{background:rgba(69,105,190,.025)}
+.aw-week-matrix td[rowspan]>button.has-entry{border-style:solid}
+.aw-timetable-print-table td[rowspan]{background:#f7f9fd}
 .aw-timetable-print-table .aw-print-timetable-entry{min-width:0;overflow-wrap:anywhere}
 .aw-timetable-print-table .aw-print-timetable-entry small{display:block}
 
@@ -1714,5 +1714,5 @@ button:disabled{cursor:not-allowed;opacity:.58}
  }
  .academic-workstation .aw-timetable-print-sheet .aw-print-signature-area{margin-top:12px!important}
  .academic-workstation .aw-timetable-print-table{font-size:8pt!important}
- .academic-workstation .aw-timetable-print-table td[colspan]{background:#f7f9fd!important}
+ .academic-workstation .aw-timetable-print-table td[rowspan]{background:#f7f9fd!important}
 }

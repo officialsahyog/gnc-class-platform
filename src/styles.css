@@ -1244,3 +1244,23 @@ button:disabled{cursor:not-allowed;opacity:.58}
  .aw-print-table td small{display:block;font-size:7.5pt;line-height:1.35;color:#475569}
  .aw-print-footer{text-align:right;margin-top:12px;font-size:8pt;color:#64748b}
 }
+
+
+/* College timetable special-day controls */
+.aw-schedule-controls{display:grid;gap:9px;margin:0 0 14px;padding:12px;border:1px solid var(--border,#e2e8f0);border-radius:13px;background:var(--surface,#f7f9fc)}
+.aw-schedule-control-row{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.aw-schedule-control-row>b{font-size:12px;min-width:88px;color:var(--text,#26344a)}
+.aw-status-btn,.aw-status-clear,.aw-schedule-control-row select{min-height:36px;border:1px solid var(--border,#dbe2ea);border-radius:9px;padding:7px 10px;background:var(--card,#fff);font-size:12px;color:var(--text,#26344a)}
+.aw-status-btn{background:#fff1f0;border-color:#f0c2bc;color:#a43d35;font-weight:750}
+.aw-status-clear{color:var(--muted,#718096)}
+.aw-full-day-status{display:flex;align-items:center;flex-wrap:wrap;gap:9px;padding:17px;border:1px solid #d6b46a;border-radius:13px;background:#fff8e8;color:#714d12}
+.aw-full-day-status>b{font-size:16px}
+.aw-full-day-status span{font-size:12px;flex:1 1 100%;color:#876d3e}
+.aw-full-day-status button{border:0;background:transparent;color:#8b5b18;font-size:12px;font-weight:750}
+.member-home[data-theme="dark"] .aw-schedule-controls{background:#121d2d;border-color:#35445d}
+.member-home[data-theme="dark"] .aw-schedule-control-row>b{color:#e6edf8}
+.member-home[data-theme="dark"] .aw-status-btn,.member-home[data-theme="dark"] .aw-status-clear,.member-home[data-theme="dark"] .aw-schedule-control-row select{background:#172235;border-color:#35445d;color:#e6edf8}
+@media print{
+ .aw-schedule-controls,.aw-day-picker,.aw-full-day-status{display:none!important}
+ .aw-print-table td{white-space:normal}
+}

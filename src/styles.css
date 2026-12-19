@@ -1631,3 +1631,36 @@ button:disabled{cursor:not-allowed;opacity:.58}
  .aw-print-signature-grid{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(125px,1fr))!important;gap:20px 12px!important}
  .aw-print-signature-block{min-height:72px!important}
 }
+
+
+/* Keep a weekly timetable and its approval signatures together in one PDF page. */
+@media print{
+ @page{size:landscape;margin:8mm}
+ .academic-workstation .aw-editor>.aw-timetable-print-sheet{
+  display:block!important;position:relative!important;float:none!important;
+  width:100%!important;max-width:none!important;height:auto!important;
+  margin:0!important;padding:0!important;overflow:visible!important;
+  break-before:auto!important;break-after:auto!important;
+  break-inside:avoid!important;page-break-before:auto!important;
+  page-break-after:auto!important;page-break-inside:avoid!important;
+ }
+ .academic-workstation .aw-timetable-print-sheet .aw-print-header{margin:0 0 10px!important}
+ .academic-workstation .aw-timetable-print-sheet .aw-timetable-print-table{
+  display:table!important;width:100%!important;max-width:100%!important;
+  height:auto!important;margin:0!important;break-inside:avoid!important;
+  page-break-inside:avoid!important;table-layout:fixed!important;
+ }
+ .academic-workstation .aw-timetable-print-table thead{display:table-header-group!important}
+ .academic-workstation .aw-timetable-print-table tbody{display:table-row-group!important}
+ .academic-workstation .aw-timetable-print-table tr{
+  display:table-row!important;break-inside:avoid!important;
+  page-break-inside:avoid!important;
+ }
+ .academic-workstation .aw-timetable-print-table th,
+ .academic-workstation .aw-timetable-print-table td{height:auto!important;padding:5px 4px!important}
+ .academic-workstation .aw-timetable-print-sheet .aw-print-signature-area{
+  margin:20px 0 4px!important;break-inside:avoid!important;
+  page-break-inside:avoid!important;
+ }
+ .academic-workstation .aw-timetable-print-sheet .aw-print-footer{margin-top:8px!important}
+}

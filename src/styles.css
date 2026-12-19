@@ -1094,3 +1094,5 @@ button:disabled{cursor:not-allowed;opacity:.58}
 @media(max-width:760px){.aw-tool-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.aw-hero{padding:20px}.aw-hero-icon{display:none}.aw-editor,.aw-saved{padding:14px}.aw-form-grid{grid-template-columns:1fr}.aw-section-head{align-items:flex-start;flex-direction:column}}
 @media(max-width:420px){.aw-tool-grid{grid-template-columns:1fr}.aw-tool-card{min-height:145px}}
 @media print{body *{visibility:hidden!important}.academic-workstation,.academic-workstation *{visibility:visible!important}.academic-workstation{position:absolute;inset:0;max-width:none;margin:0;padding:0}.aw-hero,.aw-actions,.aw-editor-head,.aw-tool-grid,.aw-saved{display:none!important}.aw-editor{border:0;margin:0;padding:0}.aw-table-wrap{overflow:visible}.aw-table{min-width:0;font-size:9px}}
+
+.aw-premium-lock{max-width:680px;margin:55px auto;padding:36px 24px;text-align:center;border:1px solid var(--border,#dbe2ea);border-radius:20px;background:var(--card,#fff);color:var(--text,#24324a)}.aw-premium-lock>svg{color:#c28a25}.aw-premium-lock p{color:var(--muted,#718096);line-height:1.6;margin:12px auto 22px}

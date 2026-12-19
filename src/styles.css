@@ -1398,3 +1398,21 @@ button:disabled{cursor:not-allowed;opacity:.58}
 @media print{.aw-attendance-mobile-list{display:none!important}}
 
 @media(max-width:650px){.aw-attendance-mobile-list{display:grid!important}}
+
+/* Reliable attendance PDF / print layout: independent of editable screen table */
+@media print{
+ @page{size:landscape;margin:9mm}
+ .academic-workstation .aw-editor>.aw-attendance-print-sheet{display:block!important;visibility:visible!important;width:100%!important;max-width:none!important;break-inside:auto!important}
+ .academic-workstation .aw-attendance-print-sheet *{visibility:visible!important}
+ .academic-workstation .aw-attendance-print-sheet .aw-print-header{margin-bottom:10px}
+ .academic-workstation .aw-attendance-print-sheet .aw-print-header h1{font-size:17pt}
+ .academic-workstation .aw-attendance-print-table{width:100%!important;min-width:0!important;table-layout:auto!important;border-collapse:collapse!important;font-size:7pt!important}
+ .academic-workstation .aw-attendance-print-table th,.academic-workstation .aw-attendance-print-table td{border:1px solid #64748b!important;padding:4px 3px!important;text-align:center!important;white-space:normal!important;overflow-wrap:anywhere!important;position:static!important;color:#172033!important}
+ .academic-workstation .aw-attendance-print-table thead{display:table-header-group}
+ .academic-workstation .aw-attendance-print-table thead th{background:#e9eff8!important;font-weight:700!important}
+ .academic-workstation .aw-attendance-print-table th:first-child,.academic-workstation .aw-attendance-print-table th:nth-child(2){min-width:42px}
+ .academic-workstation .aw-attendance-print-table th small{display:block;font-size:6pt;font-weight:400;margin-top:2px}
+ .academic-workstation .aw-attendance-print-table td{height:auto!important}
+ .academic-workstation .aw-attendance-print-table tr{break-inside:avoid;page-break-inside:avoid}
+ .academic-workstation .aw-attendance-print-table td b{font-size:7pt}
+}

@@ -1416,3 +1416,40 @@ button:disabled{cursor:not-allowed;opacity:.58}
  .academic-workstation .aw-attendance-print-table tr{break-inside:avoid;page-break-inside:avoid}
  .academic-workstation .aw-attendance-print-table td b{font-size:7pt}
 }
+
+/* Table-first data entry for academic registers */
+.aw-table-first{display:grid;gap:14px}
+.aw-attendance-tools{display:flex;align-items:end;gap:10px;flex-wrap:wrap}
+.aw-attendance-tools>span{flex:1 1 100%}
+.aw-row-count{min-width:150px;max-width:220px}
+.aw-row-count input{min-height:42px}
+.aw-data-table-wrap{overflow-x:auto;max-width:100%;-webkit-overflow-scrolling:touch}
+.aw-data-table{width:100%;min-width:760px;table-layout:auto}
+.aw-data-table th{white-space:normal;vertical-align:middle}
+.aw-data-table td{min-width:110px}
+.aw-data-table td input,.aw-data-table td select{min-width:100px;width:100%;box-sizing:border-box;min-height:40px;padding:8px;border:1px solid var(--border,#dbe2ea);border-radius:8px;background:var(--input,#fff);color:var(--text,#26344a);font:inherit}
+.aw-data-table td select{min-width:125px}
+.aw-data-table td.aw-computed-cell{font-weight:800;color:#4059b5;white-space:nowrap}
+.aw-attendance-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.aw-attendance-summary span{padding:12px;border:1px solid var(--border,#dbe2ea);border-radius:10px;background:var(--surface,#f7f9fc);display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--muted,#64748b)}
+.aw-attendance-summary b{font-size:19px;color:var(--text,#26344a)}
+@media(max-width:650px){
+ .aw-attendance-tools{display:grid;grid-template-columns:1fr 1fr;align-items:stretch}
+ .aw-attendance-tools>span{grid-column:1/-1}
+ .aw-attendance-tools .aw-row-count{grid-column:1/-1;max-width:none}
+ .aw-attendance-tools button,.aw-attendance-tools .aw-import-label{min-width:0;width:100%;justify-content:center}
+ .aw-data-table-wrap{border:0;overflow:visible}
+ .aw-data-table{min-width:760px}
+ .aw-attendance-summary{gap:6px}
+ .aw-attendance-summary span{padding:9px;font-size:10px}
+ .aw-attendance-summary b{font-size:16px}
+}
+@media print{
+ .academic-workstation .aw-editor>.aw-data-print-sheet{display:block!important;visibility:visible!important;width:100%!important}
+ .academic-workstation .aw-data-print-sheet *{visibility:visible!important}
+ .academic-workstation .aw-data-print-table{width:100%!important;min-width:0!important;table-layout:auto!important;border-collapse:collapse!important;font-size:8pt!important}
+ .academic-workstation .aw-data-print-table th,.academic-workstation .aw-data-print-table td{border:1px solid #64748b!important;padding:5px 4px!important;text-align:center!important;white-space:normal!important;overflow-wrap:anywhere!important;color:#172033!important;position:static!important}
+ .academic-workstation .aw-data-print-table thead{display:table-header-group}
+ .academic-workstation .aw-data-print-table thead th{background:#e9eff8!important}
+ .academic-workstation .aw-data-print-table tr{break-inside:avoid;page-break-inside:avoid}
+}

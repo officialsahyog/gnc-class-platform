@@ -1264,3 +1264,73 @@ button:disabled{cursor:not-allowed;opacity:.58}
  .aw-schedule-controls,.aw-day-picker,.aw-full-day-status{display:none!important}
  .aw-print-table td{white-space:normal}
 }
+
+
+/* Prominent Academic Workstation entry point */
+.home-workspace-shortcuts .aw-featured-shortcut{
+  grid-column:1/-1;
+  min-height:112px;
+  padding:20px 22px;
+  border:1px solid #aebff1;
+  border-radius:18px;
+  background:linear-gradient(112deg,#eef2ff 0%,#f8faff 58%,#edf5ff 100%);
+  box-shadow:0 8px 24px rgba(63,87,164,.10);
+  display:flex;
+  align-items:center;
+  gap:16px;
+  text-align:left;
+  position:relative;
+  overflow:hidden;
+}
+.home-workspace-shortcuts .aw-featured-shortcut:before{
+  content:'';
+  position:absolute;
+  width:190px;height:190px;
+  right:42px;top:-105px;
+  border-radius:50%;
+  background:rgba(103,126,213,.09);
+  pointer-events:none;
+}
+.aw-featured-shortcut .aw-featured-icon{
+  width:58px;height:58px;flex:0 0 58px;
+  display:grid;place-items:center;
+  border-radius:16px;
+  background:#526bd0;color:#fff;
+}
+.aw-featured-shortcut .aw-featured-icon svg{width:27px;height:27px}
+.aw-featured-shortcut>div{display:flex;flex-direction:column;gap:5px;min-width:0;flex:1}
+.aw-featured-shortcut>div b{font-size:17px;font-weight:800;color:#25345b}
+.aw-featured-shortcut>div small{font-size:12px;line-height:1.5;color:#596987}
+.aw-featured-shortcut>div em{font-style:normal;font-size:11px;font-weight:800;color:#526bd0;margin-top:3px}
+.aw-featured-shortcut>svg{width:20px;height:20px;color:#526bd0;flex:none}
+.home-workspace-shortcuts .aw-featured-shortcut:hover,
+.home-workspace-shortcuts .aw-featured-shortcut.active{
+  border-color:#7189df;
+  box-shadow:0 10px 28px rgba(63,87,164,.17);
+  transform:translateY(-1px);
+}
+.home-workspace-shortcuts .aw-featured-shortcut.locked-shortcut .aw-featured-icon{background:#6b7280}
+.member-tabs button.member-tab-academic{
+  border:1px solid #aebff1;
+  background:#eef2ff;
+  color:#4058b4;
+  font-weight:800;
+}
+.member-tabs button.member-tab-academic.active{
+  background:#526bd0;color:#fff;border-color:#526bd0;
+}
+.member-home[data-theme="dark"] .home-workspace-shortcuts .aw-featured-shortcut{
+  background:linear-gradient(112deg,#202d4c,#1b2a40);
+  border-color:#53689f;
+}
+.member-home[data-theme="dark"] .aw-featured-shortcut>div b{color:#edf2ff}
+.member-home[data-theme="dark"] .aw-featured-shortcut>div small{color:#bac7df}
+.member-home[data-theme="dark"] .aw-featured-shortcut>div em{color:#b8c7ff}
+.member-home[data-theme="dark"] .member-tabs button.member-tab-academic{background:#202d4c;color:#cbd6ff;border-color:#53689f}
+@media(max-width:600px){
+ .home-workspace-shortcuts .aw-featured-shortcut{min-height:104px;padding:15px;gap:12px}
+ .aw-featured-shortcut .aw-featured-icon{width:49px;height:49px;flex-basis:49px;border-radius:14px}
+ .aw-featured-shortcut>div b{font-size:15px}
+ .aw-featured-shortcut>div small{font-size:11px}
+ .aw-featured-shortcut>svg{width:17px;height:17px}
+}

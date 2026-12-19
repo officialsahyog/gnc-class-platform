@@ -81,63 +81,110 @@ export default function AcademicWorkstation({supabase,user,profile,colleges=[],o
 const downloadPdf=async()=>{
  setBusy(true);
  try{
-  const pageOrientation=tool==='timetable'||tool==='duty_roster'?'landscape':'portrait';
-  const pdf=new jsPDF({orientation:pageOrientation,unit:'mm',format:'a4',compress:true});
+  const isTimetable=tool==='timetable';
+  const landscape=isTimetable||tool==='duty_roster';
+  const pdf=new jsPDF({orientation:landscape?'landscape':'portrait',unit:'mm',format:'a4',compress:true});
   const safeName=String(title||currentTool?.[1]||'Academic document').replace(/[^a-z0-9-_]+/gi,'_').replace(/^_+|_+$/g,'')||'Academic_document';
   const pageW=pdf.internal.pageSize.getWidth(),pageH=pdf.internal.pageSize.getHeight();
   const margin=12,contentW=pageW-margin*2;
-  const source=document.querySelector('.academic-workstation .aw-editor>.aw-print-sheet');
-  if(!source)throw new Error('Document content not found');
-  const clone=source.cloneNode(true);
-  const getStyle=(el)=>{try{return window.getComputedStyle(el)}catch{return null}};
-  const drawText=(raw,opts={})=>{
-   const text=String(raw||'').replace(/\\s+/g,' ').trim();if(!text)return;
-   const size=opts.size||10,weight=opts.bold?'bold':'normal',align=opts.align||'left';
-   pdf.setFont('helvetica',weight);pdf.setFontSize(size);pdf.setTextColor(...(opts.color||[25,25,25]));
-   const lines=pdf.splitTextToSize(text,opts.width||contentW);
-   const lineH=size*0.48;
-   const height=lines.length*lineH+(opts.gapAfter??3);
-   if(y+height>pageH-margin){pdf.addPage();y=margin;}
-   lines.forEach((line,i)=>{const x=align==='center'?pageW/2:align==='right'?pageW-margin:margin;pdf.text(line,x,y+i*lineH,{align});});
-   y+=height;
-  };
-  let y=margin;
-  const header=clone.querySelector('.aw-print-header');
-  if(header){
-   const hs=[...header.children];
-   hs.forEach((el,index)=>{
-    const tag=el.tagName.toLowerCase(),st=getStyle(el);
-    const text=el.innerText||el.textContent||'';
-    drawText(text,{size:tag==='h1'?20:tag==='h2'?15:tag==='h3'?12:10,bold:/^h[1-3]$/.test(tag),align:'center',gapAfter:index===hs.length-1?8:2,color:[25,25,25]});
-   });
-  }else if(title){drawText(title,{size:20,bold:true,align:'center',gapAfter:8});}
-  const renderTable=(table)=>{
-   const rows=[...table.querySelectorAll('tr')].map(tr=>[...tr.children].map(cell=>(cell.innerText||cell.textContent||'').replace(/\\s+/g,' ').trim()));
-   if(!rows.length)return;
-   const widths=rows[0].map(()=>contentW/rows[0].length);
-   if(y+14>pageH-margin){pdf.addPage();y=margin;}
-   autoTable(pdf,{startY:y,head:[rows[0]],body:rows.slice(1),theme:'grid',margin:{left:margin,right:margin,top:margin,bottom:margin},tableWidth:contentW,columnStyles:Object.fromEntries(widths.map((w,i)=>[i,{cellWidth:w}])),styles:{font:'helvetica',fontSize:8.5,cellPadding:2.2,overflow:'linebreak',valign:'middle',textColor:[25,25,25],lineColor:[45,45,45],lineWidth:.25},headStyles:{fontStyle:'bold',fillColor:[239,241,244],textColor:[15,15,15],lineColor:[30,30,30]},alternateRowStyles:{fillColor:[250,250,250]},didDrawPage:()=>{}});
-   y=pdf.lastAutoTable.finalY+6;
-  };
-  const walk=(node)=>{
-   [...node.children].forEach(el=>{
-    const tag=el.tagName.toLowerCase(),cls=el.className?.toString()||'';
-    if(tag==='table'){renderTable(el);return;}
-    if(['h1','h2','h3','h4','p','li','b','strong','span','small'].includes(tag)){
-     const st=getStyle(el),raw=el.innerText||el.textContent||'';
-     const isHeading=/^h[1-4]$/.test(tag)||el.querySelector('b,strong')&&tag==='p';
-     drawText(raw,{size:tag==='h1'?18:tag==='h2'?14:tag==='h3'?12:tag==='h4'?11:tag==='small'?8:10,bold:isHeading||tag==='b'||tag==='strong',align:st?.textAlign==='center'?'center':st?.textAlign==='right'?'right':'left',gapAfter:tag==='li'?2:4});
-     return;
+  if(isTimetable){
+   const tableX=8,tableW=pageW-16,timeW=46,dayW=(tableW-timeW)/days.length;
+   const titleY=11,tableY=43,headH=15,rowH=18.1;
+   pdf.setTextColor(15,15,15);pdf.setFont('helvetica','bold');pdf.setFontSize(22);
+   pdf.text(title||'Weekly Timetable',pageW/2,titleY,{align:'center'});
+   pdf.setFont('helvetica','normal');pdf.setFontSize(11);
+   pdf.text((fields.course||'Course')+' · Semester / Year '+(fields.semester||'—'),pageW/2,titleY+10,{align:'center'});
+   pdf.setFontSize(10);pdf.text(weekRangeLabel(weekStart),pageW/2,titleY+17,{align:'center'});
+   const drawCell=(x,y,w,h,lines,opts={})=>{
+    pdf.setFillColor(...(opts.fill||[255,255,255]));pdf.setDrawColor(20,20,20);pdf.setLineWidth(.45);pdf.rect(x,y,w,h,'FD');
+    if(lines===null||lines===undefined||lines==='')return;
+    const arr=(Array.isArray(lines)?lines:String(lines).split('\n')).flatMap(v=>pdf.splitTextToSize(String(v),w-5));
+    const size=opts.size||9,lh=opts.lineH||size*.48,total=(arr.length-1)*lh;
+    pdf.setFont('helvetica',opts.bold?'bold':'normal');pdf.setFontSize(size);pdf.setTextColor(...(opts.color||[25,25,25]));
+    let ty=y+h/2-total/2+size*.12;
+    arr.forEach((line,i)=>pdf.text(line,x+w/2,ty+i*lh,{align:'center',maxWidth:w-4}));
+   };
+   drawCell(tableX,tableY,timeW,headH,'Period / Time',{bold:true,size:9,fill:[240,240,240]});
+   days.forEach((d,i)=>drawCell(tableX+timeW+i*dayW,tableY,dayW,headH,[d,dateLabel(weekStart,i)],{bold:true,size:9,fill:[240,240,240],lineH:4.4}));
+   slots.forEach((period,ri)=>{
+    const y=tableY+headH+ri*rowH;
+    drawCell(tableX,y,timeW,rowH,formatPeriod(period),{bold:true,size:8.7,fill:[247,247,247]});
+    if(/lunch|break/i.test(period)){
+     drawCell(tableX+timeW,y,tableW-timeW,rowH,'LUNCH / BREAK',{bold:true,size:10,fill:[235,235,235]});return;
     }
-    if(cls.includes('aw-print-signature-line')){if(y+12>pageH-margin){pdf.addPage();y=margin;}pdf.setDrawColor(60);pdf.line(margin,y+4,margin+48,y+4);y+=7;return;}
-    if(tag==='footer'){drawText(el.innerText||el.textContent,{size:8,align:'right',color:[90,90,90],gapAfter:2});return;}
-    walk(el);
+    days.forEach((d,di)=>{
+     const x=tableX+timeW+di*dayW;
+     const covered=entries.some(e=>e.day===d&&Number(e.slot)<ri&&ri<Number(e.slot)+(Number(e.span)||1));
+     if(covered)return;
+     const item=entries.find(e=>e.day===d&&Number(e.slot)===ri);
+     const status=statusForDay(d);
+     if(status){drawCell(x,y,dayW,rowH,status,{size:9});return;}
+     if(!item){drawCell(x,y,dayW,rowH,'');return;}
+     const span=Math.max(1,Math.min(Number(item.span)||1,slots.length-ri));
+     const h=rowH*span;
+     const lines=[];
+     if(item.kind==='Clinical')lines.push({t:'CLINICAL',b:true});
+     else if(item.kind==='Practical')lines.push({t:'PRACTICAL',b:true});
+     else if(item.kind==='Examination')lines.push({t:'EXAMINATION',b:true});
+     else lines.push({t:item.subject||item.kind||'',b:true});
+     if(item.kind==='Clinical'&&item.faculty)lines.push({t:'Duty teacher: '+item.faculty});
+     else if(item.kind==='Practical'&&item.subject)lines.push({t:item.subject});
+     else if(item.kind==='Examination'&&item.subject)lines.push({t:item.subject});
+     else if(item.faculty)lines.push({t:item.faculty});
+     if(item.room)lines.push({t:item.room});
+     if(span>1)lines.push({t:span+' consecutive periods'});
+     drawCell(x,y,dayW,h,'',{});
+     const total=lines.length*4.3;let ty=y+h/2-total/2+2;
+     lines.forEach((line,li)=>{pdf.setFont('helvetica',line.b?'bold':'normal');pdf.setFontSize(line.b?9.2:8.4);pdf.setTextColor(line.b?20:80,line.b?20:80,line.b?20:80);const wrapped=pdf.splitTextToSize(line.t,dayW-5);wrapped.forEach((part,pi)=>pdf.text(part,x+dayW/2,ty+(li+pi)*4.3,{align:'center'}));ty+=(Math.max(1,wrapped.length)-1)*4.3;});
+    });
    });
-  };
-  const content=clone.cloneNode(true);
-  content.querySelector('.aw-print-header')?.remove();
-  content.querySelector('.aw-print-footer')?.remove();
-  walk(content);
+   const footerY=tableY+headH+slots.length*rowH+5;
+   if(signatureNote.trim()&&footerY<pageH-15){pdf.setFont('helvetica','normal');pdf.setFontSize(8);pdf.text(pdf.splitTextToSize(signatureNote,tableW),tableX,footerY);}
+   if(signatureBlocks.length&&footerY<pageH-18){const w=tableW/signatureBlocks.length;signatureBlocks.forEach((b,i)=>{const x=tableX+i*w+w/2;pdf.setDrawColor(30);pdf.line(x-17,footerY+6,x+17,footerY+6);pdf.setFont('helvetica','bold');pdf.setFontSize(8);pdf.text(b.name||' ',x,footerY+11,{align:'center'});pdf.setFont('helvetica','normal');pdf.text(b.role||b.caption||'',x,footerY+15,{align:'center'});});}
+   pdf.setFont('helvetica','normal');pdf.setFontSize(7);pdf.setTextColor(90);pdf.text('GNC Class · Weekly Timetable',pageW-8,pageH-4,{align:'right'});
+  }else{
+   const source=document.querySelector('.academic-workstation .aw-editor>.aw-print-sheet');
+   if(!source)throw new Error('Document content not found');
+   const clone=source.cloneNode(true);
+   let y=margin;
+   const addText=(raw,opts={})=>{
+    const text=String(raw||'').replace(/\\s+/g,' ').trim();if(!text)return;
+    const size=opts.size||10,align=opts.align||'left';
+    pdf.setFont('helvetica',opts.bold?'bold':'normal');pdf.setFontSize(size);pdf.setTextColor(...(opts.color||[25,25,25]));
+    const lines=pdf.splitTextToSize(text,opts.width||contentW),lineH=size*.48,height=lines.length*lineH+(opts.gapAfter??3);
+    if(y+height>pageH-margin){pdf.addPage();y=margin;}
+    lines.forEach((line,i)=>{const x=align==='center'?pageW/2:align==='right'?pageW-margin:margin;pdf.text(line,x,y+i*lineH,{align});});
+    y+=height;
+   };
+   const header=clone.querySelector('.aw-print-header');
+   if(header){[...header.children].forEach((el,i)=>{const tag=el.tagName.toLowerCase();addText(el.innerText||el.textContent,{size:tag==='h1'?20:tag==='h2'?15:tag==='h3'?12:10,bold:/^h[1-3]$/.test(tag),align:'center',gapAfter:i===header.children.length-1?8:2});});}
+   else if(title)addText(title,{size:20,bold:true,align:'center',gapAfter:8});
+   const renderTable=(table)=>{
+    const rows=[...table.querySelectorAll('tr')].map(tr=>[...tr.children].map(cell=>(cell.innerText||cell.textContent||'').replace(/\\s+/g,' ').trim()));
+    if(!rows.length)return;
+    const cols=Math.max(...rows.map(r=>r.length)),width=contentW/cols;
+    if(y+14>pageH-margin){pdf.addPage();y=margin;}
+    autoTable(pdf,{startY:y,head:[rows[0]],body:rows.slice(1),theme:'grid',margin:{left:margin,right:margin,top:margin,bottom:margin},tableWidth:contentW,styles:{font:'helvetica',fontSize:9,cellPadding:2.8,overflow:'linebreak',valign:'middle',textColor:[25,25,25],lineColor:[45,45,45],lineWidth:.3,minCellHeight:7},headStyles:{fontStyle:'bold',fontSize:9.5,fillColor:[239,241,244],textColor:[15,15,15],lineColor:[30,30,30]},alternateRowStyles:{fillColor:[250,250,250]},rowPageBreak:'avoid'});
+    y=pdf.lastAutoTable.finalY+7;
+   };
+   const walk=(node)=>{
+    [...node.children].forEach(el=>{
+     const tag=el.tagName.toLowerCase(),cls=el.className?.toString()||'';
+     if(tag==='table'){renderTable(el);return;}
+     if(tag==='footer'){addText(el.innerText||el.textContent,{size:8,align:'right',color:[90,90,90]});return;}
+     if(cls.includes('aw-print-signature-line')){if(y+12>pageH-margin){pdf.addPage();y=margin;}pdf.setDrawColor(60);pdf.line(margin,y+4,margin+48,y+4);y+=9;return;}
+     if(['h1','h2','h3','h4','p','li'].includes(tag)){
+      const isHeading=/^h[1-4]$/.test(tag)||!!el.querySelector('b,strong');
+      const st=window.getComputedStyle(el);
+      addText(el.innerText||el.textContent,{size:tag==='h1'?18:tag==='h2'?14:tag==='h3'?12:tag==='h4'?11:10,bold:isHeading,align:st.textAlign==='center'?'center':st.textAlign==='right'?'right':'left',gapAfter:tag==='li'?2:4});
+      return;
+     }
+     if(['b','strong','span','small'].includes(tag)){addText(el.innerText||el.textContent,{size:tag==='small'?8:10,bold:tag==='b'||tag==='strong',gapAfter:2});return;}
+     walk(el);
+    });
+   };
+   const content=clone.cloneNode(true);content.querySelector('.aw-print-header')?.remove();content.querySelector('.aw-print-footer')?.remove();walk(content);
+  }
   const blob=pdf.output('blob'),url=URL.createObjectURL(blob),a=document.createElement('a');
   a.href=url;a.download=safeName+'.pdf';a.style.display='none';document.body.appendChild(a);a.click();a.remove();
   window.setTimeout(()=>URL.revokeObjectURL(url),60000);

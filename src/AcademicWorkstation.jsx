@@ -1,6 +1,7 @@
 import {useEffect,useMemo,useState} from 'react';
 import html2canvas from 'html2canvas';
 import {jsPDF} from 'jspdf';
+import autoTable from 'jspdf-autotable';
 import {CalendarDays,Hospital,Users,ClipboardList,FileText,BookOpen,ClipboardCheck,GraduationCap,CalendarRange,Plus,Save,Printer,Download,Trash2,ArrowLeft,RefreshCw,AlertTriangle,CheckCircle2,LockKeyhole} from 'lucide-react';
 
 const TOOLS=[

@@ -1664,3 +1664,24 @@ button:disabled{cursor:not-allowed;opacity:.58}
  }
  .academic-workstation .aw-timetable-print-sheet .aw-print-footer{margin-top:8px!important}
 }
+
+/* Date-aware timetable and compact clinical duty display */
+.aw-week-date-control{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:12px;margin:16px 0 8px;padding:12px;border:1px solid var(--border,#dbe2ea);border-radius:13px;background:var(--surface,#f5f7fb)}
+.aw-week-date-control .aw-field{margin:0;min-width:0}
+.aw-week-date-control>span{padding:0 2px 10px;color:var(--muted,#718096);font-size:12px;font-weight:750;white-space:nowrap}
+.aw-day-picker button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:5px 2px}
+.aw-day-picker button small{font-size:9px;font-weight:600;line-height:1.2;opacity:.85;white-space:nowrap}
+.aw-week-matrix thead th span{display:block}
+.aw-week-matrix .aw-matrix-date{display:block;margin-top:3px;font-size:9px;font-weight:600;color:var(--muted,#718096);white-space:nowrap}
+.aw-matrix-cell.aw-matrix-status{white-space:normal}
+.aw-print-day-date{display:block;margin-top:3px;font-size:7pt;font-weight:500}
+.aw-timetable-print-table .aw-print-day-date{color:#334155}
+@media(max-width:650px){
+ .aw-week-date-control{grid-template-columns:1fr;gap:5px;padding:10px}
+ .aw-week-date-control>span{padding:0 2px 2px;white-space:normal}
+ .aw-day-picker button small{font-size:8px}
+}
+@media print{
+ .aw-week-date-control,.aw-day-picker,.aw-schedule-controls{display:none!important}
+ .aw-timetable-print-table .aw-print-day-date{font-size:7pt;line-height:1.2}
+}

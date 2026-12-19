@@ -93,7 +93,7 @@ export default function AcademicWorkstation({supabase,user,profile,colleges=[],o
   if(imageHeight<=usableHeight){pdf.addImage(image,'JPEG',margin,margin,usableWidth,imageHeight);}
   else{const sliceHeight=Math.floor(canvas.width*usableHeight/usableWidth);for(let y=0;y<canvas.height;y+=sliceHeight){const h=Math.min(sliceHeight,canvas.height-y);const pageCanvas=document.createElement('canvas');pageCanvas.width=canvas.width;pageCanvas.height=h;const ctx=pageCanvas.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,h);ctx.drawImage(canvas,0,y,canvas.width,h,0,0,canvas.width,h);if(y>0)pdf.addPage();pdf.addImage(pageCanvas.toDataURL('image/jpeg',0.96),'JPEG',margin,margin,usableWidth,h*usableWidth/canvas.width);}}
   const safeName=String(title||currentTool?.[1]||'Academic document').replace(/[^a-z0-9-_]+/gi,'_').replace(/^_+|_+$/g,'')||'Academic_document';
-  pdf.save(safeName+'.pdf');onNotice?.('PDF downloaded successfully.','success');
+  const blob=pdf.output('blob');const objectUrl=URL.createObjectURL(blob);const anchor=document.createElement('a');anchor.href=objectUrl;anchor.download=safeName+'.pdf';anchor.style.display='none';document.body.appendChild(anchor);anchor.click();anchor.remove();window.setTimeout(()=>URL.revokeObjectURL(objectUrl),60000);onNotice?.('PDF file download started. Check your browser downloads.','success');
  }catch(error){console.error('PDF export failed',error);onNotice?.('PDF download failed. Please try Print / Save PDF.','error');}
  finally{staging?.remove();setBusy(false);}
 };

@@ -1219,3 +1219,28 @@ button:disabled{cursor:not-allowed;opacity:.58}
 .member-home[data-theme="dark"] .aw-period-card.is-break{background:#121d2d}
 .member-home[data-theme="dark"] .aw-period-add{background:#202d48;border-color:#536a9c;color:#cbd8ff}
 .member-home[data-theme="dark"] .aw-timetable-heading>span{background:#29375d;color:#dbe3ff}
+
+
+.aw-print-sheet{display:none}
+@media print{
+ @page{size:landscape;margin:12mm}
+ body *{visibility:hidden!important}
+ .academic-workstation,.academic-workstation *{visibility:visible!important}
+ .academic-workstation{position:absolute!important;inset:0!important;width:100%!important;max-width:none!important;margin:0!important;padding:0!important;background:#fff!important;color:#172033!important}
+ .academic-workstation .aw-hero,.academic-workstation .aw-actions,.academic-workstation .aw-editor-head,.academic-workstation .aw-tool-grid,.academic-workstation .aw-saved{display:none!important}
+ .academic-workstation .aw-editor{display:block!important;border:0!important;border-radius:0!important;box-shadow:none!important;margin:0!important;padding:0!important;background:#fff!important}
+ .academic-workstation .aw-editor>*{display:none!important}
+ .academic-workstation .aw-editor>.aw-print-sheet{display:block!important;visibility:visible!important;width:100%!important}
+ .academic-workstation .aw-print-sheet *{visibility:visible!important}
+ .aw-print-header{text-align:center;margin:0 0 18px}
+ .aw-print-header h1{font-size:21pt;margin:0 0 6px;color:#172033}
+ .aw-print-header p{font-size:11pt;margin:0;color:#475569}
+ .aw-print-table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:9pt;color:#172033}
+ .aw-print-table th,.aw-print-table td{border:1px solid #64748b;padding:8px 5px;text-align:center;vertical-align:middle;overflow-wrap:anywhere}
+ .aw-print-table thead th,.aw-print-table tbody th{background:#edf2f7!important;font-weight:700}
+ .aw-print-table tbody th{width:13%;font-size:8.5pt}
+ .aw-print-table td{height:58px}
+ .aw-print-table td b{display:block;font-size:9pt;margin-bottom:3px}
+ .aw-print-table td small{display:block;font-size:7.5pt;line-height:1.35;color:#475569}
+ .aw-print-footer{text-align:right;margin-top:12px;font-size:8pt;color:#64748b}
+}

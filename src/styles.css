@@ -1489,3 +1489,37 @@ button:disabled{cursor:not-allowed;opacity:.58}
  .academic-workstation .aw-document-print-sheet .aw-data-print-table th,.academic-workstation .aw-document-print-sheet .aw-data-print-table td{border:1px solid #64748b!important;padding:6px 4px!important;color:#172033!important;text-align:center!important}
  .academic-workstation .aw-document-print-sheet .aw-data-print-table thead{display:table-header-group}
 }
+
+
+/* Restore natural page scrolling and independently swipeable data tables on touch screens */
+@media(max-width:760px){
+ .academic-workstation{
+  width:100%;max-width:100%;min-width:0;
+  overflow-x:clip!important;
+  overflow-y:visible!important;
+  height:auto!important;max-height:none!important;
+  touch-action:pan-y;
+ }
+ .academic-workstation .aw-editor,
+ .academic-workstation .aw-table-first,
+ .academic-workstation .aw-form-grid{min-width:0;max-width:100%}
+ .academic-workstation .aw-table-wrap,
+ .academic-workstation .aw-data-table-wrap,
+ .academic-workstation .aw-week-matrix-wrap,
+ .academic-workstation .aw-attendance-table-wrap{
+  display:block!important;
+  width:100%;max-width:100%;
+  overflow-x:auto!important;
+  overflow-y:hidden!important;
+  -webkit-overflow-scrolling:touch;
+  overscroll-behavior-x:contain;
+  touch-action:pan-x pan-y;
+ }
+ .academic-workstation .aw-table,
+ .academic-workstation .aw-data-table,
+ .academic-workstation .aw-week-matrix,
+ .academic-workstation .aw-attendance-table{width:max-content;min-width:100%}
+ .academic-workstation .aw-data-table{min-width:760px}
+ .academic-workstation .aw-week-matrix{min-width:720px}
+ .academic-workstation .aw-attendance-table{min-width:max-content}
+}

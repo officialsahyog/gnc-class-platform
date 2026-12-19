@@ -1507,7 +1507,6 @@ button:disabled{cursor:not-allowed;opacity:.58}
  .academic-workstation .aw-data-table-wrap,
  .academic-workstation .aw-week-matrix-wrap,
  .academic-workstation .aw-attendance-table-wrap{
-  display:block!important;
   width:100%;max-width:100%;
   overflow-x:auto!important;
   overflow-y:hidden!important;

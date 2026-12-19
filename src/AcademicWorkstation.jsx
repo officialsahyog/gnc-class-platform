@@ -1,4 +1,6 @@
 import {useEffect,useMemo,useState} from 'react';
+import html2canvas from 'html2canvas';
+import {jsPDF} from 'jspdf';
 import {CalendarDays,Hospital,Users,ClipboardList,FileText,BookOpen,ClipboardCheck,GraduationCap,CalendarRange,Plus,Save,Printer,Download,Trash2,ArrowLeft,RefreshCw,AlertTriangle,CheckCircle2,LockKeyhole} from 'lucide-react';
 
 const TOOLS=[
@@ -74,7 +76,28 @@ export default function AcademicWorkstation({supabase,user,profile,colleges=[],o
  }catch(e){onNotice?.(e.message||'Could not save this document.','error')}finally{setBusy(false)}};
  const openDoc=(d)=>{if(!canUseTools)return onNotice?.('Premium membership is required to open and edit academic documents.','error');setSelectedDoc(d);if(isPlatformAdmin)setSelectedCollege(d.college_id);setEditing(d.id);setTool(d.document_type);setTitle(d.title);const p=d.payload||{};setFields(x=>({...x,...p}));setSignatureBlocks(Array.isArray(p.signature_blocks)?p.signature_blocks:[]);setSignatureNote(p.signature_note||'');setSlots((p.slots||defaultSlots).map(formatPeriod));if(d.document_type==='timetable')setWeekStart(mondayISO(p.week_start||new Date()));setWeekStatus('');setDayStatuses(Object.fromEntries(days.map(d=>[d,(p.day_statuses&&p.day_statuses[d])||p.week_status||''])));setEntries(p.entries||p.theory_entries||p.attendance_rows||p.duties||p.marks_rows||p.calendar_events||[]);if(d.document_type==='attendance'){setAttendanceSession(p.attendance_session||'2026-27');const rangeMonths=monthsForRange(p.semesterStart||'',p.semesterEnd||'');setAttendanceMonths(rangeMonths.length?rangeMonths:(p.attendance_months||[]));setAttendanceWorking(p.attendance_working_days||{});setAttendanceStudents(p.attendance_students||[]);setAttendanceStudentCount(Number(p.attendance_student_count??p.attendance_students?.length??0))}setShowTimetableEditor(false);if(d.document_type==='master_rotation'){setGroups(p.groups||groups);setDepartments(p.departments||departments);setWeeks(p.weeks||4);setRotationRows(p.rotation_rows||[]);setRotationStart(p.start_date||'');setInstructors(p.instructors||'')}};
  const remove=async d=>{if(!canUseTools)return onNotice?.('Premium membership is required to manage academic documents.','error');if(!confirm('Delete this saved document?'))return;const{error}=await supabase.from('academic_documents').delete().eq('id',d.id);if(error)onNotice?.(error.message,'error');else{onNotice?.('Document deleted.','success');load();if(selectedDoc?.id===d.id)reset()}};
- const print=()=>{
+ const downloadPdf=async()=>{
+ const source=document.querySelector('.academic-workstation .aw-editor>.aw-print-sheet');
+ if(!source){onNotice?.('Document content is not ready for PDF export.','error');return;}
+ setBusy(true);let staging;
+ try{
+  staging=document.createElement('div');staging.style.cssText='position:fixed;left:-10000px;top:0;width:1100px;background:#fff;z-index:-1;';
+  const clone=source.cloneNode(true);clone.style.cssText+=';display:block!important;visibility:visible!important;width:100%!important;max-width:100%!important;height:auto!important;min-height:0!important;margin:0!important;background:#fff!important;color:#111!important;';
+  staging.appendChild(clone);document.body.appendChild(staging);
+  const canvas=await html2canvas(clone,{scale:2,backgroundColor:'#ffffff',useCORS:true,logging:false,windowWidth:1100});
+  const image=canvas.toDataURL('image/jpeg',0.96);
+  const pdf=new jsPDF({orientation:canvas.width>=canvas.height?'landscape':'portrait',unit:'mm',format:'a4',compress:true});
+  const pageWidth=pdf.internal.pageSize.getWidth(),pageHeight=pdf.internal.pageSize.getHeight(),margin=8;
+  const usableWidth=pageWidth-margin*2,usableHeight=pageHeight-margin*2;
+  const imageHeight=canvas.height*usableWidth/canvas.width;
+  if(imageHeight<=usableHeight){pdf.addImage(image,'JPEG',margin,margin,usableWidth,imageHeight);}
+  else{const sliceHeight=Math.floor(canvas.width*usableHeight/usableWidth);for(let y=0;y<canvas.height;y+=sliceHeight){const h=Math.min(sliceHeight,canvas.height-y);const pageCanvas=document.createElement('canvas');pageCanvas.width=canvas.width;pageCanvas.height=h;const ctx=pageCanvas.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,h);ctx.drawImage(canvas,0,y,canvas.width,h,0,0,canvas.width,h);if(y>0)pdf.addPage();pdf.addImage(pageCanvas.toDataURL('image/jpeg',0.96),'JPEG',margin,margin,usableWidth,h*usableWidth/canvas.width);}}
+  const safeName=String(title||currentTool?.[1]||'Academic document').replace(/[^a-z0-9-_]+/gi,'_').replace(/^_+|_+$/g,'')||'Academic_document';
+  pdf.save(safeName+'.pdf');onNotice?.('PDF downloaded successfully.','success');
+ }catch(error){console.error('PDF export failed',error);onNotice?.('PDF download failed. Please try Print / Save PDF.','error');}
+ finally{staging?.remove();setBusy(false);}
+};
+const print=()=>{
   const source=document.querySelector('.academic-workstation .aw-editor>.aw-print-sheet');
   if(!source){window.print();return;}
   const printWindow=window.open('','_blank');
@@ -201,7 +224,7 @@ html body .academic-workstation .aw-print-sheet .aw-print-footer{color:#333!impo
  <header className="aw-print-header"><h1>{title||'Academic Register'}</h1><p>{fields.course||'Course'} · Semester / Year {fields.semester||'—'} · {tool==='attendance'?'Attendance date: '+(fields.date||'—')+' · Group: '+(fields.studentGroup||'—'):tool==='duty_roster'?'Duty roster':tool==='marks'?'Subject: '+(fields.subject||'—'):'Academic calendar'}</p></header>
  <table className="aw-print-table aw-data-print-table"><thead><tr>{TABLE_SCHEMAS[tool].map(c=><th key={c[0]}>{c[1]}</th>)}{tool==='marks'&&<th>Percentage</th>}</tr></thead><tbody>{entries.map((r,i)=><tr key={r.id||i}>{TABLE_SCHEMAS[tool].map(c=><td key={c[0]}>{c[2]==='select'?(r[c[0]]||'P'):r[c[0]]||'—'}</td>)}{tool==='marks'&&<td>{Number(r.maxMarks)>0&&r.marksObtained!==''?(Number(r.marksObtained)/Number(r.maxMarks)*100).toFixed(2)+'%':'—'}</td>}</tr>)}</tbody></table>{(signatureBlocks.length>0||signatureNote.trim())&&<div className="aw-print-signature-area">{signatureNote.trim()&&<p className="aw-print-signature-note">{signatureNote}</p>}{signatureBlocks.length>0&&<div className="aw-print-signature-grid">{signatureBlocks.map((block,index)=><div className="aw-print-signature-block" key={block.id||index}><div className="aw-print-signature-line"></div><b>{block.name||' '}</b>{block.role&&<span>{block.role}</span>}{block.caption&&<small>{block.caption}</small>}</div>)}</div>}</div>}<footer className="aw-print-footer">GNC Class · {entries.length} records</footer></div>}
  
- <div className="aw-actions"><button type="button" className="secondary aw-download-pdf" onClick={print}><Download size={15}/> Download PDF</button><button className="secondary" onClick={print}><Printer size={15}/> Print preview</button><button className="secondary" onClick={exportTable}><Download size={15}/> Export CSV</button><button className="primary" disabled={busy||isPlatformAdmin&&!collegeId} onClick={()=>save('draft')}><Save size={15}/>{busy?'Saving…':'Save draft'}</button><button className="primary" disabled={busy||isPlatformAdmin&&!collegeId} onClick={()=>save('published')}><CheckCircle2 size={15}/> Publish</button></div>
+ <div className="aw-actions"><button type="button" className="secondary aw-download-pdf" disabled={busy} onClick={downloadPdf}><Download size={15}/> {busy?'Preparing PDF…':'Download PDF'}</button><button className="secondary" onClick={print}><Printer size={15}/> Print preview</button><button className="secondary" onClick={exportTable}><Download size={15}/> Export CSV</button><button className="primary" disabled={busy||isPlatformAdmin&&!collegeId} onClick={()=>save('draft')}><Save size={15}/>{busy?'Saving…':'Save draft'}</button><button className="primary" disabled={busy||isPlatformAdmin&&!collegeId} onClick={()=>save('published')}><CheckCircle2 size={15}/> Publish</button></div>
  <div className="aw-help"><AlertTriangle size={15}/> Publishing means the document is marked as approved for your college workspace; verify dates, allocations and institutional rules before sharing.</div>
  </div></>}
  </section>

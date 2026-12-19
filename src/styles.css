@@ -1542,3 +1542,49 @@ button:disabled{cursor:not-allowed;opacity:.58}
  border-color:#8b6c36;
  color:#ffe0a0;
 }
+
+
+/* Question Paper Maker: responsive question builder and print-ready exam sheet */
+.aw-question-builder{display:grid;gap:18px;min-width:0}
+.aw-question-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.aw-question-summary>div{border:1px solid var(--aw-border,#dbe3ee);border-radius:14px;padding:13px;background:var(--aw-soft,#f5f7fb);display:grid;gap:4px;min-width:0}
+.aw-question-summary small{font-size:12px;color:var(--aw-muted,#718096)}
+.aw-question-summary b{font-size:22px;color:var(--aw-text,#26364d)}
+.aw-question-warning{border:1px solid #e6b65d;background:#fff8e8;color:#815313;border-radius:12px;padding:12px;margin:0}
+.aw-question-add,.aw-question-section{border:1px solid var(--aw-border,#dbe3ee);border-radius:16px;padding:16px;display:grid;gap:12px;min-width:0}
+.aw-question-add h3,.aw-question-list h3{margin:0}
+.aw-question-add>button{margin-right:8px}
+.aw-question-list{display:grid;gap:12px;min-width:0}
+.aw-question-section h4{margin:0 0 4px}
+.aw-question-section h4 small{font-weight:500;color:var(--aw-muted,#718096)}
+.aw-question-card{border:1px solid var(--aw-border,#dbe3ee);border-radius:13px;padding:13px;display:grid;gap:10px;min-width:0}
+.aw-question-card-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.aw-question-card-top span{color:var(--aw-muted,#718096);font-size:13px;flex:1}
+.aw-question-card textarea{width:100%;min-height:76px;resize:vertical}
+.aw-question-print-sheet{display:none}
+.aw-question-print-sheet .aw-print-header{text-align:center}
+.aw-question-print-sheet .aw-print-header h1{font-size:20px;margin:0 0 8px}
+.aw-question-print-sheet .aw-print-header h2{font-size:18px;margin:0 0 8px}
+.aw-question-print-sheet .aw-print-header p{margin:4px 0}
+.aw-question-print-instructions{border:1px solid #777;padding:10px;margin:14px 0}
+.aw-question-print-instructions p{margin:5px 0;white-space:pre-wrap}
+.aw-question-print-section{margin:16px 0;break-inside:auto}
+.aw-question-print-section h3{text-align:center;border-bottom:1px solid #555;padding-bottom:5px}
+.aw-question-print-section ol{padding-left:26px}
+.aw-question-print-section li{padding:7px 0;break-inside:avoid}
+.aw-question-print-row{display:flex;justify-content:space-between;gap:16px;align-items:flex-start}
+.aw-question-print-row b{white-space:nowrap}
+.aw-question-print-choice{margin:5px 0 3px;white-space:pre-wrap}
+.aw-question-print-section li small{color:#555}
+@media(max-width:600px){
+ .aw-question-summary{grid-template-columns:1fr 1fr}
+ .aw-question-summary>div:last-child{grid-column:1/-1}
+ .aw-question-add,.aw-question-section{padding:12px}
+ .aw-question-print-row{display:block}
+}
+@media print{
+ .aw-question-print-sheet{display:block!important;position:relative!important;width:100%!important;max-width:none!important;margin:0!important;padding:0!important;background:#fff!important;color:#111!important;font-size:11pt!important}
+ .aw-question-print-sheet *{color:#111!important;box-shadow:none!important}
+ .aw-question-print-sheet .aw-print-header{margin-bottom:18px}
+ .aw-question-print-sheet .aw-print-footer{margin-top:28px}
+}

@@ -88,7 +88,29 @@ export default function AcademicWorkstation({supabase,user,profile,colleges=[],o
   editor.appendChild(sheet);
   wrapper.appendChild(editor);
   printWindow.document.open();
-  printWindow.document.write('<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+String(title||currentTool?.[1]||'Academic document').replace(/[<>&"]/g,'')+'</title>'+styles+'<style>@page{size:landscape;margin:12mm}html,body{background:#fff!important;color:#172033!important;margin:0;padding:0}.academic-workstation{display:block!important;position:static!important;width:100%!important;max-width:none!important;margin:0!important;padding:0!important}.aw-editor{display:block!important;border:0!important;margin:0!important;padding:0!important}.aw-print-sheet{display:block!important;visibility:visible!important;width:100%!important}.aw-print-sheet *{visibility:visible!important}</style></head><body>'+wrapper.outerHTML+'</body></html>');
+  printWindow.document.write('<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+String(title||currentTool?.[1]||'Academic document').replace(/[<>&"]/g,'')+'</title>'+styles+'<style>
+@page{size:A4 landscape;margin:10mm}
+html,body{background:#fff!important;color:#111!important;margin:0!important;padding:0!important;-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
+.academic-workstation{display:block!important;position:static!important;width:100%!important;max-width:none!important;margin:0!important;padding:0!important;background:#fff!important;color:#111!important}
+.aw-editor{display:block!important;border:0!important;margin:0!important;padding:0!important;background:#fff!important}
+.aw-print-sheet{display:block!important;visibility:visible!important;width:100%!important;max-width:100%!important;box-sizing:border-box!important;background:#fff!important;color:#111!important}
+.aw-print-sheet *{visibility:visible!important;box-sizing:border-box!important}
+html body .academic-workstation .aw-print-sheet table{width:100%!important;max-width:100%!important;border:1px solid #111!important;border-collapse:collapse!important;border-spacing:0!important;table-layout:fixed!important;background:#fff!important;color:#111!important}
+html body .academic-workstation .aw-print-sheet table thead,
+html body .academic-workstation .aw-print-sheet table tbody{display:table-row-group!important}
+html body .academic-workstation .aw-print-sheet table thead{display:table-header-group!important}
+html body .academic-workstation .aw-print-sheet table tr{display:table-row!important;break-inside:avoid!important;page-break-inside:avoid!important}
+html body .academic-workstation .aw-print-sheet table th,
+html body .academic-workstation .aw-print-sheet table td{display:table-cell!important;border:1px solid #111!important;border-style:solid!important;border-color:#111!important;outline:0.25px solid #111!important;outline-offset:-0.25px!important;padding:6px 5px!important;text-align:center!important;vertical-align:middle!important;white-space:normal!important;overflow-wrap:anywhere!important;word-break:normal!important;background:#fff!important;color:#111!important;min-width:0!important}
+html body .academic-workstation .aw-print-sheet table thead th{font-weight:700!important;background:#f1f1f1!important}
+html body .academic-workstation .aw-print-sheet table tbody th{font-weight:700!important;background:#f7f7f7!important}
+html body .academic-workstation .aw-print-sheet .aw-print-header{text-align:center!important;margin:0 0 12px!important}
+html body .academic-workstation .aw-print-sheet .aw-print-header h1{color:#111!important}
+html body .academic-workstation .aw-print-sheet .aw-print-header p{color:#333!important}
+html body .academic-workstation .aw-print-sheet .aw-print-signature-area{break-inside:avoid!important;page-break-inside:avoid!important}
+html body .academic-workstation .aw-print-sheet .aw-print-signature-line{border-bottom:1px solid #111!important}
+html body .academic-workstation .aw-print-sheet .aw-print-footer{color:#333!important}
+</style></head><body>'+wrapper.outerHTML+'</body></html>');
   printWindow.document.close();
   const runPrint=()=>{printWindow.focus();printWindow.print();};
   printWindow.onload=()=>{if(printWindow.document.fonts?.ready)printWindow.document.fonts.ready.then(runPrint).catch(runPrint);else runPrint();};

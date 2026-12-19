@@ -41,7 +41,8 @@ function download(name,text,type='text/csv'){const blob=new Blob([text],{type});
 export default function AcademicWorkstation({supabase,user,profile,colleges=[],onNotice,canUseTools=true}){
  const [tool,setTool]=useState(''),[docs,setDocs]=useState([]),[busy,setBusy]=useState(false),[editing,setEditing]=useState(null),[title,setTitle]=useState(''),[collegeName,setCollegeName]=useState(profile?.college_name||''),[selectedCollege,setSelectedCollege]=useState(profile?.college_id||'');
  const [slots,setSlots]=useState(defaultSlots),[day,setDay]=useState('Monday'),[slot,setSlot]=useState(0),[span,setSpan]=useState(1),[entry,setEntry]=useState({subject:'',faculty:'',room:'',kind:'Lecture'}),[entries,setEntries]=useState([]);
- const [showTimetableEditor,setShowTimetableEditor]=useState(false);\n const [repeatDays,setRepeatDays]=useState([]);
+ const [showTimetableEditor,setShowTimetableEditor]=useState(false);
+ const [repeatDays,setRepeatDays]=useState([]);
  const [weekStart,setWeekStart]=useState(()=>mondayISO(new Date()));
  const [attendanceMonths,setAttendanceMonths]=useState([]);
  const [attendanceWorking,setAttendanceWorking]=useState({});

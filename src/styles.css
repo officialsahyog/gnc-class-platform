@@ -1100,3 +1100,65 @@ button:disabled{cursor:not-allowed;opacity:.58}
 .aw-table input,.aw-table select{width:100%;min-width:90px;box-sizing:border-box;border:1px solid var(--border,#dbe2ea);border-radius:7px;padding:7px;background:var(--input,#fff);color:inherit;font:inherit}.aw-cell-editor{display:grid;gap:6px;min-width:145px}.aw-cell-editor input,.aw-cell-editor select{min-width:0}.aw-table td{vertical-align:top}.aw-remove{white-space:nowrap}
 
 .aw-table-tools{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:18px 0 10px;padding:13px 15px;border:1px solid #9bb8d7;border-left:4px solid #3478bd;border-radius:12px;background:var(--surface,#f3f7fc)}.aw-table-tools span{display:grid;gap:3px}.aw-table-tools b{font-size:14px}.aw-table-tools small{font-size:12px;color:var(--muted,#64748b);line-height:1.45}.aw-add-cell{width:100%;min-width:105px;padding:10px 6px;border:1px dashed #6b9acb;border-radius:8px;background:rgba(52,120,189,.07);color:#2866a4;font-weight:700;cursor:pointer}.aw-add-cell:hover{background:rgba(52,120,189,.15)}.aw-cell-editor input:focus,.aw-cell-editor select:focus,.aw-table input:focus,.aw-table select:focus{outline:2px solid #3986ce;outline-offset:1px}
+
+
+/* GNC Class responsive workspace refresh — compact, coordinator-friendly */
+.member-home .unified-hero{display:none!important}
+.member-home .home-workspace-shortcuts{max-width:1180px;margin:22px auto 24px;gap:12px}
+.member-home .home-shortcut{min-height:88px;padding:17px 19px;border-radius:18px;box-shadow:0 5px 18px rgba(27,48,84,.045)}
+.member-home .home-shortcut>span{width:46px;height:46px;flex-basis:46px;border-radius:14px}
+.member-home .home-shortcut b{font-size:15px;letter-spacing:-.2px}
+.member-home .home-shortcut small{font-size:12px;line-height:1.45}
+.member-home .member-area{max-width:1180px;margin:0 auto 40px;padding:0 24px}
+.member-home .member-tabs{display:flex;flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;gap:8px;padding:0 0 13px;border-bottom:1px solid #e8edf5}
+.member-home .member-tabs::-webkit-scrollbar{display:none}
+.member-home .member-tabs button{flex:0 0 auto;white-space:nowrap;min-height:42px;padding:10px 14px;font-size:12px;border:1px solid #e7ebf3;background:#fff;border-radius:12px}
+.member-home .member-tabs button.active{background:#eef2ff;border-color:#d8defe;color:#5546bd}
+.member-home .member-role-platform_admin .subscription-home-shortcut,
+.member-home .member-role-college_admin .subscription-home-shortcut{display:none}
+.member-home .member-role-platform_admin .home-workspace-shortcuts,
+.member-home .member-role-college_admin .home-workspace-shortcuts{grid-template-columns:repeat(2,minmax(0,1fr))}
+.member-home .unified-nav{min-height:70px;height:auto;padding-top:10px;padding-bottom:10px}
+.member-home .brand{font-size:23px}
+.member-home .theme-toggle{border:1px solid #e3e8f1;border-radius:11px;padding:9px 11px}
+.academic-workstation{max-width:1180px;margin:0 auto}
+.academic-workstation .aw-hero{padding:22px 25px;border-radius:20px;margin-bottom:18px}
+.academic-workstation .aw-hero h2{font-size:clamp(22px,3vw,30px);line-height:1.18}
+.academic-workstation .aw-hero p{font-size:14px;max-width:620px}
+.academic-workstation .aw-tool-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.academic-workstation .aw-tool-card{min-height:150px;padding:16px;border-radius:15px;gap:7px}
+.academic-workstation .aw-tool-card b{font-size:14px}
+.academic-workstation .aw-tool-card small{font-size:12px;line-height:1.45}
+.academic-workstation .aw-saved,.academic-workstation .aw-editor{border-radius:16px}
+.academic-workstation .aw-field{font-size:13px}
+.academic-workstation .aw-actions{display:flex;flex-wrap:wrap;gap:9px}
+.academic-workstation .aw-actions button{min-height:42px}
+@media(max-width:760px){
+ .member-home .unified-nav{padding-left:16px;padding-right:16px;min-height:64px}
+ .member-home .unified-nav-actions{gap:8px}
+ .member-home .member-greeting{display:none}
+ .member-home .home-workspace-shortcuts{grid-template-columns:1fr;margin:14px auto 18px;padding:0 15px;gap:9px}
+ .member-home .home-shortcut{min-height:72px;padding:13px 14px;border-radius:15px}
+ .member-home .member-area{padding:0 14px;margin-bottom:28px}
+ .member-home .member-tabs{margin:0 -2px 10px;padding-bottom:10px}
+ .member-home .member-tabs button{min-height:40px;padding:9px 11px;font-size:11px}
+ .member-home .member-role-platform_admin .home-workspace-shortcuts,.member-home .member-role-college_admin .home-workspace-shortcuts{grid-template-columns:1fr}
+ .academic-workstation .aw-hero{padding:18px;border-radius:16px}
+ .academic-workstation .aw-tool-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .academic-workstation .aw-tool-card{min-height:130px;padding:13px;border-radius:14px}
+ .academic-workstation .aw-tool-card>span{width:36px;height:36px;border-radius:10px}
+ .academic-workstation .aw-tool-card b{font-size:13px}
+ .academic-workstation .aw-tool-card small{font-size:11px}
+ .academic-workstation .aw-saved,.academic-workstation .aw-editor{padding:13px;margin-top:14px}
+ .academic-workstation .aw-saved-row{flex-wrap:wrap}
+ .academic-workstation .aw-saved-row>div{flex:1 1 100%}
+ .academic-workstation .aw-actions{display:grid;grid-template-columns:1fr 1fr}
+}
+@media(max-width:380px){
+ .academic-workstation .aw-tool-grid{grid-template-columns:1fr}
+ .academic-workstation .aw-tool-card{min-height:112px}
+ .member-home .unified-nav-actions .nav-login{font-size:12px;padding:7px}
+}
+.member-home[data-theme="dark"] .member-tabs button{background:#172235;border-color:#2a3850;color:#d6e0ef}
+.member-home[data-theme="dark"] .member-tabs button.active{background:#29375d;border-color:#5366a5;color:#fff}
+.member-home[data-theme="dark"] .theme-toggle{border-color:#35445d}

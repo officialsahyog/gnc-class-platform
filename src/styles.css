@@ -1162,3 +1162,60 @@ button:disabled{cursor:not-allowed;opacity:.58}
 .member-home[data-theme="dark"] .member-tabs button{background:#172235;border-color:#2a3850;color:#d6e0ef}
 .member-home[data-theme="dark"] .member-tabs button.active{background:#29375d;border-color:#5366a5;color:#fff}
 .member-home[data-theme="dark"] .theme-toggle{border-color:#35445d}
+
+
+/* Mobile-first timetable builder */
+.aw-period-settings{margin:4px 0 22px;border:1px solid var(--border,#e2e8f0);border-radius:14px;background:var(--card,#fff);padding:0 15px}
+.aw-period-settings summary{min-height:52px;display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer;font-weight:750;color:var(--text,#26344a);list-style:none}
+.aw-period-settings summary::-webkit-details-marker{display:none}
+.aw-period-settings summary:after{content:'＋';font-size:20px;color:#6479d7}
+.aw-period-settings[open] summary:after{content:'−'}
+.aw-period-settings summary span{margin-left:auto;color:var(--muted,#718096);font-size:12px;font-weight:600}
+.aw-period-settings>.aw-field{padding:4px 0 12px}
+.aw-timetable-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:18px 0 13px}
+.aw-timetable-heading>div{display:flex;flex-direction:column;gap:4px}
+.aw-timetable-heading b{font-size:17px}
+.aw-timetable-heading small{color:var(--muted,#718096);font-size:12px}
+.aw-timetable-heading>span{white-space:nowrap;border-radius:20px;background:#eef2ff;color:#5268bd;padding:7px 10px;font-size:11px;font-weight:750}
+.aw-day-picker{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin:0 0 14px}
+.aw-day-picker button{min-height:43px;border:1px solid var(--border,#e2e8f0);border-radius:11px;background:var(--card,#fff);color:var(--muted,#718096);font-weight:750;font-size:12px}
+.aw-day-picker button.active{background:#526bd0;color:white;border-color:#526bd0;box-shadow:0 3px 9px #526bd033}
+.aw-period-list{display:flex;flex-direction:column;gap:9px}
+.aw-period-card{display:grid;grid-template-columns:minmax(108px,.7fr) minmax(0,1.5fr);align-items:center;gap:12px;padding:13px;border:1px solid var(--border,#e2e8f0);border-radius:14px;background:var(--card,#fff);min-width:0}
+.aw-period-card.has-class{border-color:#c9d5f7;background:linear-gradient(120deg,#f7f8ff,#fff)}
+.aw-period-card.is-break{background:var(--surface,#f5f7fb)}
+.aw-period-time{display:flex;flex-direction:column;gap:5px;min-width:0}
+.aw-period-time b{font-size:12px;line-height:1.35;overflow-wrap:anywhere}
+.aw-period-time small,.aw-period-content small{font-size:11px;color:var(--muted,#718096);line-height:1.4}
+.aw-period-content{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0}
+.aw-period-content>div:first-child{display:flex;flex-direction:column;gap:4px;min-width:0}
+.aw-period-content>div:first-child b{font-size:13px;overflow-wrap:anywhere}
+.aw-period-actions{display:flex;align-items:center;gap:8px;flex:none}
+.aw-inline-edit{border:0;background:transparent;color:#526bd0;font-size:12px;font-weight:750;padding:8px}
+.aw-period-add{display:flex;align-items:center;justify-content:center;gap:7px;min-height:42px;width:100%;border:1px dashed #91a9df;border-radius:10px;background:#f4f7ff;color:#3765a4;font-size:12px;font-weight:750}
+.aw-timetable-entry{margin-top:15px;padding:16px;border:1px solid #b8c9ef;border-radius:15px;background:var(--card,#fff);box-shadow:0 5px 20px rgba(35,62,110,.06)}
+.aw-timetable-entry-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+.aw-timetable-entry-head>div{display:flex;flex-direction:column;gap:4px}
+.aw-timetable-entry-head b{font-size:15px}
+.aw-timetable-entry-head small{font-size:12px;color:var(--muted,#718096)}
+.aw-timetable-entry-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:13px}
+.aw-timetable-entry .aw-form-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(max-width:600px){
+ .academic-workstation .aw-editor{padding:14px}
+ .aw-day-picker{gap:4px}
+ .aw-day-picker button{min-height:42px;padding:0 2px;font-size:11px}
+ .aw-period-card{grid-template-columns:1fr;gap:9px;padding:12px}
+ .aw-period-time{flex-direction:row;align-items:center;justify-content:space-between;gap:8px}
+ .aw-period-time b{font-size:12px}
+ .aw-period-content{align-items:flex-start}
+ .aw-period-content>div:first-child b{font-size:13px}
+ .aw-period-add{min-height:40px}
+ .aw-timetable-entry .aw-form-grid{grid-template-columns:1fr}
+ .aw-timetable-heading{align-items:flex-start}
+ .aw-timetable-heading>span{font-size:10px}
+}
+.member-home[data-theme="dark"] .aw-period-settings,.member-home[data-theme="dark"] .aw-period-card,.member-home[data-theme="dark"] .aw-timetable-entry{background:#172235;border-color:#35445d;color:#e6edf8}
+.member-home[data-theme="dark"] .aw-period-card.has-class{background:#202d48;border-color:#465a91}
+.member-home[data-theme="dark"] .aw-period-card.is-break{background:#121d2d}
+.member-home[data-theme="dark"] .aw-period-add{background:#202d48;border-color:#536a9c;color:#cbd8ff}
+.member-home[data-theme="dark"] .aw-timetable-heading>span{background:#29375d;color:#dbe3ff}

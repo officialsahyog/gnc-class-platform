@@ -14,8 +14,8 @@ const TOOLS=[
 ];
 const days=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
 const defaultSlots=['9:00 AM–10:00 AM','10:00 AM–11:00 AM','11:00 AM–12:00 PM','12:00 PM–1:00 PM Lunch','1:00 PM–2:00 PM','2:00 PM–3:00 PM','3:00 PM–4:00 PM'];
-const formatClock=(value)=>{const m=String(value||'').trim().match(/^(\d{1,2}):(\d{2})$/);if(!m)return value;const h=Number(m[1]),min=m[2];return (h%12||12)+':'+min+' '+(h>=12?'PM':'AM')};
-const formatPeriod=(value)=>String(value||'').replace(/(\d{1,2}:\d{2})/g,formatClock);
+const formatClock=(value)=>{const m=String(value||'').trim().match(/^(\d{1,2}):(\d{2})(?:\s*(AM|PM))?$/i);if(!m)return value;let h=Number(m[1]);const suffix=m[3]?.toUpperCase();if(suffix)return (h%12||12)+':'+m[2]+' '+suffix;return (h%12||12)+':'+m[2]+' '+(h>=12?'PM':'AM')};
+const formatPeriod=(value)=>String(value||'').replace(/(\d{1,2}:\d{2}(?:\s*(?:AM|PM))?)/gi,formatClock);
 const TABLE_SCHEMAS={
  attendance:[['rollNo','Roll number','text'],['studentName','Student name','text'],['status','Attendance (P/A)','select'],['remarks','Remarks','text']],
  duty_roster:[['teacher','Staff / faculty','text'],['duty','Duty / responsibility','text'],['venue','Venue / department','text'],['date','Duty date','date'],['startTime','Start time','time'],['endTime','End time','time'],['notes','Remarks','text']],
@@ -84,12 +84,7 @@ export default function AcademicWorkstation({supabase,user,profile,colleges=[],o
   <div className="aw-schedule-control-row"><b>Whole week</b><button type="button" className="aw-status-btn" onClick={()=>{setWeekStatus('Vacation');setDayStatuses({});setEntries([]);setShowTimetableEditor(false)}}>Set full week vacation</button><button type="button" className="aw-status-clear" onClick={()=>{setWeekStatus('');setDayStatuses({})}}>Clear status</button></div>
   <div className="aw-schedule-control-row"><b>{day} only</b><select aria-label="Set selected day status" value={dayStatuses[day]||''} onChange={e=>{const v=e.target.value;setDayStatuses(x=>({...x,[day]:v}));if(v)setEntries(x=>x.filter(en=>en.day!==day));setShowTimetableEditor(false)}}><option value="">Normal schedule</option><option>Vacation</option><option>Holiday</option><option>GH</option><option>Examination</option><option>College Activity</option></select></div>
  </div>
- {weekStatus||dayStatuses[day]?<div className="aw-full-day-status"><b>{weekStatus||dayStatuses[day]}</b><span>{weekStatus?'Applied to Monday–Saturday':'Applied to all periods on '+day}</span><button type="button" onClick={()=>{if(weekStatus)setWeekStatus('');else setDayStatuses(x=>({...x,[day]:''}))}}>Remove status</button></div>:<div className="aw-period-list">
-  {slots.map((period,i)=>{const cell=entries.find(e=>e.day===day&&i>=e.slot&&i<e.slot+e.span);const isBreak=/lunch|break/i.test(period);if(cell&&i!==cell.slot)return null;return <article className={'aw-period-card '+(isBreak?'is-break ':'')+(cell?'has-class':'')} key={day+i}>
-   <div className="aw-period-time"><b>{formatPeriod(period)}</b><small>{isBreak?'Break time':cell?.kind||'Free period'}</small></div>
-   {cell?<div className="aw-period-content"><div><b>{cell.subject||'Untitled class'}</b><small>{[cell.faculty,cell.room].filter(Boolean).join(' · ')||'Faculty / room not added'}</small></div><div className="aw-period-actions"><button type="button" className="aw-inline-edit" onClick={()=>{setSlot(i);setEntry({subject:cell.subject||'',faculty:cell.faculty||'',room:cell.room||'',kind:cell.kind||'Lecture'});setSpan(cell.span||1);setShowTimetableEditor(true)}}>Edit</button><button type="button" className="aw-remove" onClick={()=>removeEntry(cell.id)}>Remove</button></div></div>:isBreak?<div className="aw-period-content"><b>{period.split(/\s+/).slice(-1)[0]}</b></div>:<button type="button" className="aw-period-add" onClick={()=>{setSlot(i);setSpan(1);setEntry({subject:'',faculty:'',room:'',kind:'Lecture'});setShowTimetableEditor(true)}}><Plus size={16}/> Add class</button>}
-  </article>})}
- </div>}
+ {weekStatus||dayStatuses[day]?<div className="aw-full-day-status"><b>{weekStatus||dayStatuses[day]}</b><span>{weekStatus?'Applied to Monday–Saturday':'Applied to all periods on '+day}</span><button type="button" onClick={()=>{if(weekStatus)setWeekStatus('');else setDayStatuses(x=>({...x,[day]:''}))}}>Remove status</button></div>:null}
 
  <div className="aw-print-sheet">
   <header className="aw-print-header"><h1>{title||'Weekly Timetable'}</h1><p>{fields.course} · Semester / Year {fields.semester}</p></header>

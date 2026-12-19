@@ -67,7 +67,14 @@ export default function AcademicWorkstation({supabase,user,profile,colleges=[],o
    {cell?<div className="aw-period-content"><div><b>{cell.subject||'Untitled class'}</b><small>{[cell.faculty,cell.room].filter(Boolean).join(' · ')||'Faculty / room not added'}</small></div><div className="aw-period-actions"><button type="button" className="aw-inline-edit" onClick={()=>{setSlot(i);setEntry({subject:cell.subject||'',faculty:cell.faculty||'',room:cell.room||'',kind:cell.kind||'Lecture'});setSpan(cell.span||1);setShowTimetableEditor(true)}}>Edit</button><button type="button" className="aw-remove" onClick={()=>removeEntry(cell.id)}>Remove</button></div></div>:isBreak?<div className="aw-period-content"><b>{period.split(/\s+/).slice(-1)[0]}</b></div>:<button type="button" className="aw-period-add" onClick={()=>{setSlot(i);setSpan(1);setEntry({subject:'',faculty:'',room:'',kind:'Lecture'});setShowTimetableEditor(true)}}><Plus size={16}/> Add class</button>}
   </article>})}
  </div>
- {showTimetableEditor&&<div className="aw-timetable-entry">
+
+ <div className="aw-print-sheet">
+  <header className="aw-print-header"><h1>{title||'Weekly Timetable'}</h1><p>{fields.course} · Semester / Year {fields.semester}</p></header>
+  <table className="aw-print-table"><thead><tr><th>Period / Time</th>{days.map(d=><th>{d}</th>)}</tr></thead>
+   <tbody>{slots.map((period,i)=><tr><th>{period}</th>{days.map(d=>{const e=entries.find(x=>x.day===d&&x.slot===i);const covered=entries.some(x=>x.day===d&&x.slot<i&&i<x.slot+(x.span||1));return <td>{covered?'—':e?<><b>{e.subject||'—'}</b>{e.kind&&<small>{e.kind}</small>}{e.faculty&&<small>{e.faculty}</small>}{e.room&&<small>{e.room}</small>}</>:/lunch|break/i.test(period)?'Break':'—'}</td>})}</tr>)}</tbody>
+  </table>
+  <footer className="aw-print-footer">GNC Class · Academic Timetable</footer>
+ </div> {showTimetableEditor&&<div className="aw-timetable-entry">
   <div className="aw-timetable-entry-head"><div><b>{entries.some(e=>e.day===day&&e.slot===Number(slot))?'Edit class':'Add a class'}</b><small>{day} · {slots[Number(slot)]}</small></div><button type="button" className="aw-inline-edit" onClick={()=>setShowTimetableEditor(false)}>Close</button></div>
   <div className="aw-form-grid">
    <label className="aw-field">Subject / activity<input autoFocus value={entry.subject} onChange={e=>setEntry(v=>({...v,subject:e.target.value}))} placeholder="e.g. Medical Surgical Nursing"/></label>

@@ -1096,3 +1096,5 @@ button:disabled{cursor:not-allowed;opacity:.58}
 @media print{body *{visibility:hidden!important}.academic-workstation,.academic-workstation *{visibility:visible!important}.academic-workstation{position:absolute;inset:0;max-width:none;margin:0;padding:0}.aw-hero,.aw-actions,.aw-editor-head,.aw-tool-grid,.aw-saved{display:none!important}.aw-editor{border:0;margin:0;padding:0}.aw-table-wrap{overflow:visible}.aw-table{min-width:0;font-size:9px}}
 
 .aw-premium-lock{max-width:680px;margin:55px auto;padding:36px 24px;text-align:center;border:1px solid var(--border,#dbe2ea);border-radius:20px;background:var(--card,#fff);color:var(--text,#24324a)}.aw-premium-lock>svg{color:#c28a25}.aw-premium-lock p{color:var(--muted,#718096);line-height:1.6;margin:12px auto 22px}
+
+.aw-table input,.aw-table select{width:100%;min-width:90px;box-sizing:border-box;border:1px solid var(--border,#dbe2ea);border-radius:7px;padding:7px;background:var(--input,#fff);color:inherit;font:inherit}.aw-cell-editor{display:grid;gap:6px;min-width:145px}.aw-cell-editor input,.aw-cell-editor select{min-width:0}.aw-table td{vertical-align:top}.aw-remove{white-space:nowrap}

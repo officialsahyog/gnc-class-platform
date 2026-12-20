@@ -82,7 +82,7 @@ const downloadPdf=async()=>{
  setBusy(true);
  try{
   const isTimetable=tool==='timetable';
-  const landscape=isTimetable||tool==='duty_roster';
+  const landscape=isTimetable||tool==='duty_roster'||tool==='attendance';
   const pdf=new jsPDF({orientation:landscape?'landscape':'portrait',unit:'mm',format:'a4',compress:true});
   const safeName=String(title||currentTool?.[1]||'Academic document').replace(/[^a-z0-9-_]+/gi,'_').replace(/^_+|_+$/g,'')||'Academic_document';
   const pageW=pdf.internal.pageSize.getWidth(),pageH=pdf.internal.pageSize.getHeight();
@@ -179,7 +179,24 @@ const downloadPdf=async()=>{
      const tag=el.tagName.toLowerCase(),cls=el.className?.toString()||'';
      if(tag==='table'){renderTable(el);return;}
      if(tag==='footer'){addText(el.innerText||el.textContent,{size:8,align:'right',color:[90,90,90]});return;}
-     if(cls.includes('aw-print-signature-line')){if(y+12>pageH-margin){pdf.addPage();y=margin;}pdf.setDrawColor(60);pdf.line(margin,y+4,margin+48,y+4);y+=9;return;}
+     if(cls.includes('aw-print-signature-area')){
+      if(y+30>pageH-margin){pdf.addPage();y=margin;}
+      const note=el.querySelector('.aw-print-signature-note');
+      if(note?.textContent?.trim())addText(note.textContent,{size:9,gapAfter:5});
+      const blocks=[...el.querySelectorAll('.aw-print-signature-block')],count=Math.max(1,blocks.length),gap=10,blockW=(contentW-gap*(count-1))/count;
+      blocks.forEach((block,i)=>{
+       const x=margin+i*(blockW+gap),center=x+blockW/2,top=y+5;
+       pdf.setDrawColor(60);pdf.setLineWidth(.3);pdf.line(x+blockW*.12,top+8,x+blockW*.88,top+8);
+       pdf.setFont('helvetica','bold');pdf.setFontSize(9);pdf.setTextColor(25);pdf.text(block.querySelector('b')?.textContent?.trim()||' ',center,top+13,{align:'center',maxWidth:blockW});
+       pdf.setFont('helvetica','normal');pdf.setFontSize(8);
+       const role=block.querySelector('span')?.textContent?.trim()||'';
+       if(role)pdf.text(pdf.splitTextToSize(role,blockW-3),center,top+18,{align:'center'});
+       const caption=block.querySelector('small')?.textContent?.trim()||'';
+       if(caption)pdf.text(pdf.splitTextToSize(caption,blockW-3),center,top+22,{align:'center'});
+      });
+      y+=blocks.length?34:0;return;
+     }
+     if(cls.includes('aw-print-signature-line'))return;
      if(['h1','h2','h3','h4','p','li'].includes(tag)){
       const isHeading=/^h[1-4]$/.test(tag)||!!el.querySelector('b,strong');
       const st=window.getComputedStyle(el);
@@ -193,10 +210,15 @@ const downloadPdf=async()=>{
    const content=clone.cloneNode(true);content.querySelector('.aw-print-header')?.remove();content.querySelector('.aw-print-footer')?.remove();walk(content);
    }
   }
-  const blob=pdf.output('blob'),url=URL.createObjectURL(blob),a=document.createElement('a');
-  a.href=url;a.download=safeName+'.pdf';a.style.display='none';document.body.appendChild(a);a.click();a.remove();
-  window.setTimeout(()=>URL.revokeObjectURL(url),60000);
-  onNotice?.('High-quality PDF download started.','success');
+  const blob=pdf.output('blob'),url=URL.createObjectURL(blob);
+  const a=document.createElement('a');a.href=url;a.download=safeName+'.pdf';a.rel='noopener';a.style.cssText='position:fixed;left:-9999px;top:0;';
+  document.body.appendChild(a);
+  try{a.click();}catch(downloadError){console.warn('Anchor download fallback',downloadError);}
+  a.remove();
+  // iOS Safari may ignore the download attribute for Blob URLs after async PDF generation.
+  // Keep the PDF URL alive longer so the user can open it and use Share > Save to Files.
+  window.setTimeout(()=>URL.revokeObjectURL(url),5*60*1000);
+  onNotice?.('PDF prepared. If iPhone opens the PDF preview, use Share → Save to Files.','success');
  }catch(error){console.error('Vector PDF export failed',error);onNotice?.('PDF generation failed. Please try again.','error');}
  finally{setBusy(false);}
 };

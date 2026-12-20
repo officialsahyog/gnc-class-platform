@@ -143,9 +143,16 @@ const downloadPdf=async()=>{
    if(signatureBlocks.length&&footerY<pageH-18){const w=tableW/signatureBlocks.length;signatureBlocks.forEach((b,i)=>{const x=tableX+i*w+w/2;pdf.setDrawColor(30);pdf.line(x-17,footerY+6,x+17,footerY+6);pdf.setFont('helvetica','bold');pdf.setFontSize(8);pdf.text(b.name||' ',x,footerY+11,{align:'center'});pdf.setFont('helvetica','normal');pdf.text(b.role||b.caption||'',x,footerY+15,{align:'center'});});}
    pdf.setFont('helvetica','normal');pdf.setFontSize(7);pdf.setTextColor(90);pdf.text('GNC Class · Weekly Timetable',pageW-8,pageH-4,{align:'right'});
   }else{
-   const source=document.querySelector('.academic-workstation .aw-editor>.aw-print-sheet');
-   if(!source)throw new Error('Document content not found');
-   const clone=source.cloneNode(true);
+   const source=document.querySelector('.academic-workstation .aw-editor>.aw-print-sheet')||document.querySelector('.academic-workstation .aw-print-sheet');
+   const clone=source?.cloneNode(true);
+   if(!clone){
+    addText(title||currentTool?.[1]||'Academic Document',{size:20,bold:true,align:'center',gapAfter:8});
+    addText('Course: '+(fields.course||'—')+'    Semester / Year: '+(fields.semester||'—'),{align:'center',gapAfter:8});
+    const fieldRows=Object.entries(fields||{}).filter(([k,v])=>v!==''&&v!==null&&v!==undefined).map(([k,v])=>[k.replace(/([A-Z])/g,' $1').replace(/^./,s=>s.toUpperCase()),String(v)]);
+    if(fieldRows.length)autoTable(pdf,{startY:y,head:[['Field','Details']],body:fieldRows,theme:'grid',margin:{left:margin,right:margin,top:margin,bottom:margin},styles:{font:'helvetica',fontSize:9,cellPadding:3,overflow:'linebreak',valign:'middle'},headStyles:{fontStyle:'bold',fillColor:[239,241,244],textColor:[15,15,15]}});
+    y=pdf.lastAutoTable?.finalY?pdf.lastAutoTable.finalY+7:y;
+    if(entries?.length){const cols=[...new Set(entries.flatMap(r=>Object.keys(r).filter(k=>k!=='id')))];autoTable(pdf,{startY:y,head:[cols.map(k=>k.replace(/([A-Z])/g,' $1'))],body:entries.map(r=>cols.map(k=>String(r[k]??'—'))),theme:'grid',margin:{left:margin,right:margin,top:margin,bottom:margin},styles:{font:'helvetica',fontSize:8,cellPadding:2.5,overflow:'linebreak',valign:'middle'},headStyles:{fontStyle:'bold',fillColor:[239,241,244],textColor:[15,15,15]},horizontalPageBreak:true,horizontalPageBreakRepeat:0});}
+   }else{
    let y=margin;
    const addText=(raw,opts={})=>{
     const text=String(raw||'').replace(/\\s+/g,' ').trim();if(!text)return;
@@ -184,6 +191,7 @@ const downloadPdf=async()=>{
     });
    };
    const content=clone.cloneNode(true);content.querySelector('.aw-print-header')?.remove();content.querySelector('.aw-print-footer')?.remove();walk(content);
+   }
   }
   const blob=pdf.output('blob'),url=URL.createObjectURL(blob),a=document.createElement('a');
   a.href=url;a.download=safeName+'.pdf';a.style.display='none';document.body.appendChild(a);a.click();a.remove();

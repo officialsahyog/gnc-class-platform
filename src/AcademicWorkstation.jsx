@@ -42,7 +42,7 @@ const uid=()=>Math.random().toString(36).slice(2,10);
 const csv=(rows)=>rows.map(r=>r.map(v=>'"'+String(v??'').replaceAll('"','""')+'"').join(',')).join('\n');
 function download(name,text,type='text/csv'){const blob=new Blob([text],{type});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();URL.revokeObjectURL(a.href)}
 export default function AcademicWorkstation({supabase,user,profile,colleges=[],onNotice,canUseTools=true}){
- const [tool,setTool]=useState(''),[docs,setDocs]=useState([]),[busy,setBusy]=useState(false),[editing,setEditing]=useState(null),[title,setTitle]=useState(''),[collegeName,setCollegeName]=useState(profile?.college_name||''),[selectedCollege,setSelectedCollege]=useState(profile?.college_id||'');
+ const [tool,setTool]=useState(''),[docs,setDocs]=useState([]),[busy,setBusy]=useState(false),[pendingPdf,setPendingPdf]=useState(null),[editing,setEditing]=useState(null),[title,setTitle]=useState(''),[collegeName,setCollegeName]=useState(profile?.college_name||''),[selectedCollege,setSelectedCollege]=useState(profile?.college_id||'');
  const [slots,setSlots]=useState(defaultSlots),[day,setDay]=useState('Monday'),[slot,setSlot]=useState(0),[span,setSpan]=useState(1),[entry,setEntry]=useState({subject:'',faculty:'',room:'',kind:'Lecture'}),[entries,setEntries]=useState([]);
  const [showTimetableEditor,setShowTimetableEditor]=useState(false);
  const [repeatDays,setRepeatDays]=useState([]);
@@ -249,17 +249,30 @@ const downloadPdf=async()=>{
    const content=clone.cloneNode(true);content.querySelector('.aw-print-header')?.remove();content.querySelector('.aw-print-footer')?.remove();walk(content);
    }
   }
-  const blob=pdf.output('blob'),url=URL.createObjectURL(blob);
-  const a=document.createElement('a');a.href=url;a.download=safeName+'.pdf';a.rel='noopener';a.style.cssText='position:fixed;left:-9999px;top:0;';
-  document.body.appendChild(a);
-  try{a.click();}catch(downloadError){console.warn('Anchor download fallback',downloadError);}
-  a.remove();
-  // iOS Safari may ignore the download attribute for Blob URLs after async PDF generation.
-  // Keep the PDF URL alive longer so the user can open it and use Share > Save to Files.
-  window.setTimeout(()=>URL.revokeObjectURL(url),5*60*1000);
-  onNotice?.('PDF prepared. If iPhone opens the PDF preview, use Share → Save to Files.','success');
+  const blob=pdf.output('blob');
+  const file=new File([blob],safeName+'.pdf',{type:'application/pdf'});
+  const isIOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+  if(isIOS){setPendingPdf(file);onNotice?.('PDF is ready. Tap Share / Save PDF, then choose Save to Files.','success');}
+  else{
+   const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=safeName+'.pdf';a.rel='noopener';a.style.cssText='position:fixed;left:-9999px;top:0;';
+   document.body.appendChild(a);a.click();a.remove();window.setTimeout(()=>URL.revokeObjectURL(url),60000);
+   onNotice?.('PDF download started. Check your Downloads folder.','success');
+  }
  }catch(error){console.error('Vector PDF export failed',error);onNotice?.('PDF generation failed. Please try again.','error');}
  finally{setBusy(false);}
+};
+const sharePdf=async()=>{
+ if(!pendingPdf)return;
+ try{
+  if(navigator.share&&(!navigator.canShare||navigator.canShare({files:[pendingPdf]}))){
+   await navigator.share({files:[pendingPdf],title:pendingPdf.name});
+  }else{
+   const url=URL.createObjectURL(pendingPdf),opened=window.open(url,'_blank');
+   if(!opened){const link=document.createElement('a');link.href=url;link.target='_blank';link.rel='noopener';document.body.appendChild(link);link.click();link.remove();}
+   window.setTimeout(()=>URL.revokeObjectURL(url),5*60*1000);
+   onNotice?.('PDF opened. Use Safari Share and choose Save to Files.','success');
+  }
+ }catch(error){if(error?.name!=='AbortError'){console.error('PDF share failed',error);onNotice?.('Could not open the iOS share sheet. Please try again.','error');}}
 };
 const print=()=>{
   const source=document.querySelector('.academic-workstation .aw-editor>.aw-print-sheet');
@@ -388,7 +401,7 @@ html body .academic-workstation .aw-print-sheet .aw-print-footer{color:#333!impo
  <header className="aw-print-header"><h1>{title||'Academic Register'}</h1><p>{fields.course||'Course'} · Semester / Year {fields.semester||'—'} · {tool==='attendance'?'Attendance date: '+(fields.date||'—')+' · Group: '+(fields.studentGroup||'—'):tool==='duty_roster'?'Duty roster':tool==='marks'?'Subject: '+(fields.subject||'—'):'Academic calendar'}</p></header>
  <table className="aw-print-table aw-data-print-table"><thead><tr>{TABLE_SCHEMAS[tool].map(c=><th key={c[0]}>{c[1]}</th>)}{tool==='marks'&&<th>Percentage</th>}</tr></thead><tbody>{entries.map((r,i)=><tr key={r.id||i}>{TABLE_SCHEMAS[tool].map(c=><td key={c[0]}>{c[2]==='select'?(r[c[0]]||'P'):r[c[0]]||'—'}</td>)}{tool==='marks'&&<td>{Number(r.maxMarks)>0&&r.marksObtained!==''?(Number(r.marksObtained)/Number(r.maxMarks)*100).toFixed(2)+'%':'—'}</td>}</tr>)}</tbody></table>{(signatureBlocks.length>0||signatureNote.trim())&&<div className="aw-print-signature-area">{signatureNote.trim()&&<p className="aw-print-signature-note">{signatureNote}</p>}{signatureBlocks.length>0&&<div className="aw-print-signature-grid">{signatureBlocks.map((block,index)=><div className="aw-print-signature-block" key={block.id||index}><div className="aw-print-signature-line"></div><b>{block.name||' '}</b>{block.role&&<span>{block.role}</span>}{block.caption&&<small>{block.caption}</small>}</div>)}</div>}</div>}<footer className="aw-print-footer">GNC Class · {entries.length} records</footer></div>}
  
- <div className="aw-actions"><button type="button" className="secondary aw-download-pdf" disabled={busy} onClick={downloadPdf}><Download size={15}/> {busy?'Preparing PDF…':'Download PDF'}</button><button className="secondary" onClick={print}><Printer size={15}/> Print preview</button><button className="secondary" onClick={exportTable}><Download size={15}/> Export CSV</button><button className="primary" disabled={busy||isPlatformAdmin&&!collegeId} onClick={()=>save('draft')}><Save size={15}/>{busy?'Saving…':'Save draft'}</button><button className="primary" disabled={busy||isPlatformAdmin&&!collegeId} onClick={()=>save('published')}><CheckCircle2 size={15}/> Publish</button></div>
+ <div className="aw-actions"><button type="button" className="secondary aw-download-pdf" disabled={busy} onClick={downloadPdf}><Download size={15}/> {busy?'Preparing PDF…':'Download PDF'}</button>{pendingPdf&&<button type="button" className="primary aw-share-pdf" onClick={sharePdf}><Download size={15}/> Share / Save PDF</button>}<button className="secondary" onClick={print}><Printer size={15}/> Print preview</button><button className="secondary" onClick={exportTable}><Download size={15}/> Export CSV</button><button className="primary" disabled={busy||isPlatformAdmin&&!collegeId} onClick={()=>save('draft')}><Save size={15}/>{busy?'Saving…':'Save draft'}</button><button className="primary" disabled={busy||isPlatformAdmin&&!collegeId} onClick={()=>save('published')}><CheckCircle2 size={15}/> Publish</button></div>
  <div className="aw-help"><AlertTriangle size={15}/> Publishing means the document is marked as approved for your college workspace; verify dates, allocations and institutional rules before sharing.</div>
  </div></>}
  </section>

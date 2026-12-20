@@ -142,6 +142,45 @@ const downloadPdf=async()=>{
    if(signatureNote.trim()&&footerY<pageH-15){pdf.setFont('helvetica','normal');pdf.setFontSize(8);pdf.text(pdf.splitTextToSize(signatureNote,tableW),tableX,footerY);}
    if(signatureBlocks.length&&footerY<pageH-18){const w=tableW/signatureBlocks.length;signatureBlocks.forEach((b,i)=>{const x=tableX+i*w+w/2;pdf.setDrawColor(30);pdf.line(x-17,footerY+6,x+17,footerY+6);pdf.setFont('helvetica','bold');pdf.setFontSize(8);pdf.text(b.name||' ',x,footerY+11,{align:'center'});pdf.setFont('helvetica','normal');pdf.text(b.role||b.caption||'',x,footerY+15,{align:'center'});});}
    pdf.setFont('helvetica','normal');pdf.setFontSize(7);pdf.setTextColor(90);pdf.text('GNC Class · Weekly Timetable',pageW-8,pageH-4,{align:'right'});
+  }else if(tool==='attendance'){
+   const left=10,right=10,tableW=pageW-left-right;
+   pdf.setTextColor(18,18,18);pdf.setFont('helvetica','bold');pdf.setFontSize(20);
+   pdf.text(title||'Attendance Register',pageW/2,14,{align:'center'});
+   pdf.setFont('helvetica','normal');pdf.setFontSize(10);
+   pdf.text((fields.course||'Course')+' · Semester / Year '+(fields.semester||'—')+' · Academic session '+attendanceSession,pageW/2,23,{align:'center'});
+   const dateRange=[fields.semesterStart,fields.semesterEnd].filter(Boolean).join(' to ');
+   if(dateRange)pdf.text(dateRange,pageW/2,29,{align:'center'});
+   const monthHeaders=attendanceMonths.map(m=>m+'\n'+(attendanceWorking[m]??0)+' working days');
+   const head=[['Roll No.','Student name',...monthHeaders,'Total present','Working days','Attendance %']];
+   const body=attendanceStudents.map(st=>{
+    const present=attendanceMonths.reduce((n,m)=>n+Math.max(0,Number(st.present?.[m])||0),0);
+    const working=attendanceMonths.reduce((n,m)=>n+Math.max(0,Number(attendanceWorking[m])||0),0);
+    return [st.rollNo||'—',st.studentName||'—',...attendanceMonths.map(m=>st.present?.[m]??'—'),present,working,working?(present/working*100).toFixed(2)+'%':'—'];
+   });
+   const colCount=head[0].length;
+   const fixed={0:14,1:36};
+   const monthCols=attendanceMonths.map((_,i)=>i+2);
+   const fixedTotal=14+36+monthCols.length*19+19+19+18;
+   const monthW=Math.max(13,(tableW-(14+36+19+19+18))/Math.max(1,monthCols.length));
+   const columnStyles={0:{cellWidth:14},1:{cellWidth:36},...Object.fromEntries(monthCols.map(i=>[i,{cellWidth:monthW}])),[colCount-3]:{cellWidth:19},[colCount-2]:{cellWidth:19},[colCount-1]:{cellWidth:18}};
+   autoTable(pdf,{startY:36,head,body,theme:'grid',margin:{left,right,top:12,bottom:14},tableWidth:'auto',columnStyles,styles:{font:'helvetica',fontSize:8.5,cellPadding:3.2,overflow:'linebreak',valign:'middle',halign:'center',textColor:[20,20,20],lineColor:[45,45,45],lineWidth:.3,minCellHeight:9},headStyles:{fontStyle:'bold',fontSize:8,fillColor:[237,240,244],textColor:[15,15,15],lineColor:[35,35,35],minCellHeight:14},alternateRowStyles:{fillColor:[250,250,250]},rowPageBreak:'avoid',showHead:'everyPage'});
+   let signY=(pdf.lastAutoTable?.finalY||36)+17;
+   if(signatureNote.trim()){if(signY>pageH-32){pdf.addPage();signY=24;}pdf.setFont('helvetica','normal');pdf.setFontSize(8.5);pdf.text(pdf.splitTextToSize(signatureNote,tableW),left,signY-7);}
+   if(signatureBlocks.length){
+    if(signY>pageH-30){pdf.addPage();signY=24;}
+    const gap=18,blockW=(tableW-gap*(signatureBlocks.length-1))/signatureBlocks.length;
+    signatureBlocks.forEach((block,i)=>{
+     const x=left+i*(blockW+gap),center=x+blockW/2;
+     pdf.setDrawColor(65,65,65);pdf.setLineWidth(.35);pdf.line(x+4,signY,x+blockW-4,signY);
+     pdf.setFont('helvetica','bold');pdf.setFontSize(9);pdf.setTextColor(25,25,25);
+     const name=block.name||' ';pdf.text(pdf.splitTextToSize(name,blockW-8),center,signY+5,{align:'center'});
+     pdf.setFont('helvetica','normal');pdf.setFontSize(8);
+     const role=block.role||'';if(role)pdf.text(pdf.splitTextToSize(role,blockW-8),center,signY+10,{align:'center'});
+     const caption=block.caption||'';if(caption)pdf.text(pdf.splitTextToSize(caption,blockW-8),center,signY+15,{align:'center'});
+    });
+   }
+   pdf.setFont('helvetica','normal');pdf.setFontSize(7);pdf.setTextColor(100);
+   for(let page=1;page<=pdf.getNumberOfPages();page++){pdf.setPage(page);pdf.text('GNC Class · Attendance Register · '+attendanceStudents.length+' students',pageW-right,pageH-5,{align:'right'});}
   }else{
    const source=document.querySelector('.academic-workstation .aw-editor>.aw-print-sheet')||document.querySelector('.academic-workstation .aw-print-sheet');
    const clone=source?.cloneNode(true);

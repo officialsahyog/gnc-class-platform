@@ -1731,3 +1731,19 @@ button:disabled{cursor:not-allowed;opacity:.58}
 .aw-roster-quick-guide p{margin:0;font-size:12px;font-weight:700;color:#526a9a}
 .member-home[data-theme="dark"] .aw-roster-quick-guide{background:#1d2b46;border-color:#526a9a;color:#e0e9fb}
 .member-home[data-theme="dark"] .aw-roster-quick-guide p{color:#b8c9ef}
+
+
+/* Combined subject-wise marks entry matrix */
+.aw-marks-matrix{display:grid;gap:14px;margin:18px 0;padding:16px;border:1px solid var(--aw-border,#dbe3ee);border-radius:15px;background:var(--card,#fff)}
+.aw-marks-matrix-head h3{margin:0 0 5px;color:var(--aw-text,#26364d)}
+.aw-marks-matrix-head p,.aw-marks-matrix .aw-help{margin:0;color:var(--aw-muted,#718096);font-size:12px;line-height:1.5}
+.aw-matrix-controls{display:flex;align-items:end;gap:12px;flex-wrap:wrap;padding:12px;border-radius:12px;background:var(--aw-soft,#f5f7fb)}
+.aw-matrix-controls .aw-field{margin:0;min-width:150px;flex:1}
+.aw-matrix-columns{display:grid;gap:9px}
+.aw-matrix-column{display:grid;grid-template-columns:minmax(130px,1.5fr) minmax(110px,1fr) minmax(90px,.6fr) auto;gap:8px;align-items:center}
+.aw-matrix-column input,.aw-matrix-column select{min-width:0;width:100%;padding:10px;border:1px solid var(--aw-border,#dbe3ee);border-radius:9px;background:var(--card,#fff);color:var(--aw-text,#26364d)}
+.aw-combined-marks-table{min-width:760px!important}
+.aw-combined-marks-table th small{display:block;font-size:10px;font-weight:600;opacity:.75;margin-top:3px}
+.aw-combined-marks-table td input{min-width:80px;width:100%;box-sizing:border-box}
+@media(max-width:650px){.aw-marks-matrix{padding:12px}.aw-matrix-controls{align-items:stretch}.aw-matrix-controls button{width:100%}.aw-matrix-column{grid-template-columns:1fr 1fr}.aw-matrix-column button{justify-self:start}}
+.member-home[data-theme="dark"] .aw-marks-matrix{background:#172235;border-color:#35445d}

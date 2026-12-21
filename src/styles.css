@@ -1884,3 +1884,93 @@ button:disabled{cursor:not-allowed;opacity:.58}
 .student-empty-state small{font-size:12px}
 .student-data-note{margin:0;padding:12px 14px;border-radius:12px;background:var(--surface-soft,#f4f6fa);font-size:12px;line-height:1.55;color:var(--muted,#77869d)}
 @media(max-width:760px){.student-dashboard{padding:14px;gap:17px}.student-dashboard-welcome{align-items:flex-start;flex-direction:column}.student-stat-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.student-stat-grid article{padding:13px}.student-quick-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.student-quick-grid button{padding:13px;grid-template-columns:25px 1fr 15px}.student-section-heading h2{font-size:18px}}
+
+
+/* GNC Class member UI refinement: restrained, institutional, less template-like */
+.member-home{
+  --gnc-ink:#20344d;--gnc-muted:#68788c;--gnc-line:#dfe5ec;--gnc-paper:#ffffff;--gnc-accent:#365f9b;
+  background:#f4f6f8!important;color:var(--gnc-ink);
+  font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+}
+.member-home .unified-nav{
+  background:#fff!important;backdrop-filter:none!important;
+  border-bottom:1px solid #e3e8ee;box-shadow:none;
+  min-height:76px;padding-left:clamp(16px,4vw,48px);padding-right:clamp(16px,4vw,48px);
+}
+.member-home .brand{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-weight:750;letter-spacing:-1.1px;color:#20344d}
+.member-home .theme-toggle{background:#fff;border:1px solid #dce3eb;border-radius:9px;box-shadow:none}
+.member-home .unified-nav-actions .nav-login{color:#52647a;font-weight:600}
+.member-home .home-workspace-shortcuts{
+  max-width:1180px;margin:22px auto 16px;padding:0 clamp(16px,3vw,28px);
+  display:block;
+}
+.member-home .home-shortcut{
+  min-height:76px;padding:14px 17px;gap:14px;
+  border:1px solid #dce3eb;border-radius:11px;
+  background:#fff!important;color:#20344d;box-shadow:none!important;
+  transition:border-color .15s ease,background .15s ease;
+}
+.member-home .home-shortcut:hover{transform:none;border-color:#9aacc1;box-shadow:none}
+.member-home .home-shortcut.active{background:#fff!important;border-color:#7895b7;box-shadow:inset 3px 0 #365f9b!important}
+.member-home .home-shortcut.library-shortcut{background:#fff!important;border-color:#dce3eb}
+.member-home .home-shortcut>span{
+  width:42px;height:42px;flex-basis:42px;border-radius:9px;
+  background:#edf2f7;color:#365f9b;
+}
+.member-home .home-shortcut>span svg{width:20px;height:20px}
+.member-home .home-shortcut b{font:650 15px/1.25 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;letter-spacing:-.15px;color:#20344d}
+.member-home .home-shortcut small{font-size:12px;line-height:1.45;color:#6d7c8f}
+.member-home .home-shortcut>svg{width:17px;height:17px;color:#60758e}
+.member-home .member-area{
+  max-width:1180px;margin:0 auto 30px;padding:0 clamp(16px,3vw,28px);
+  border:0;border-radius:0;background:transparent;box-shadow:none;
+}
+.member-home .member-tabs{
+  gap:4px;padding:0 0 0;border-bottom:1px solid #dce3eb;
+  margin:0 0 16px!important;
+}
+.member-home .member-tabs button{
+  min-height:46px;padding:11px 14px;border:0!important;border-radius:0!important;
+  border-bottom:2px solid transparent!important;background:transparent!important;
+  color:#66778b;font-size:13px;font-weight:600;box-shadow:none!important;
+}
+.member-home .member-tabs button:hover{background:#edf1f5!important;color:#294b75}
+.member-home .member-tabs button.active{
+  color:#294f7e!important;border-bottom-color:#365f9b!important;background:transparent!important;
+}
+.member-home .footer{
+  margin-top:26px;padding:18px 0 24px;border-top:1px solid #e1e6ec;
+  color:#8995a4;font-size:11px;background:transparent;
+}
+.member-home .footer span{color:#8995a4}
+.member-home .member-area .content{padding-top:16px}
+.member-home .panel,.member-home .role-workspace,.member-home .library-page{
+  box-shadow:none;
+}
+.member-home .role-workspace-head h2,.member-home .section-title h2,
+.member-home .library-page-title h2{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;letter-spacing:-.45px}
+.member-home button{transition:background-color .14s ease,border-color .14s ease,color .14s ease}
+.member-home button:hover{transform:none}
+.member-home[data-theme="dark"]{background:#101923!important;color:#e4ebf3}
+.member-home[data-theme="dark"] .unified-nav{background:#141f2c!important;border-color:#2a3747}
+.member-home[data-theme="dark"] .home-shortcut,
+.member-home[data-theme="dark"] .home-shortcut.library-shortcut{background:#172332!important;border-color:#2b3a4d;color:#e4ebf3}
+.member-home[data-theme="dark"] .home-shortcut b{color:#e4ebf3}
+.member-home[data-theme="dark"] .home-shortcut small{color:#a3b0c0}
+.member-home[data-theme="dark"] .member-tabs{border-color:#2a3747}
+.member-home[data-theme="dark"] .member-tabs button{background:transparent!important;border-color:transparent!important;color:#a7b5c6}
+.member-home[data-theme="dark"] .member-tabs button.active{background:transparent!important;border-bottom-color:#8eadd2!important;color:#dce9f8}
+.member-home[data-theme="dark"] .footer{border-color:#2a3747}
+@media(max-width:760px){
+  .member-home .unified-nav{min-height:64px;padding:0 14px}
+  .member-home .brand{font-size:21px}
+  .member-home .unified-nav-actions{gap:6px}
+  .member-home .unified-nav-actions .nav-login{font-size:12px;padding:8px}
+  .member-home .home-workspace-shortcuts{margin:14px auto 12px;padding:0 14px}
+  .member-home .home-shortcut{min-height:68px;padding:12px 13px;border-radius:10px}
+  .member-home .home-shortcut>span{width:38px;height:38px;flex-basis:38px}
+  .member-home .member-area{padding:0 14px;margin-bottom:22px}
+  .member-home .member-tabs{gap:2px;margin-bottom:12px!important}
+  .member-home .member-tabs button{min-height:43px;padding:10px 12px;font-size:12px}
+  .member-home .footer{margin-top:20px;padding:15px 0 20px;display:flex;flex-wrap:wrap;gap:5px 16px}
+}

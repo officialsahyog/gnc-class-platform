@@ -1847,3 +1847,40 @@ button:disabled{cursor:not-allowed;opacity:.58}
 .aw-schedule-control-row input[aria-label="Custom full-day status name"]{width:100%;min-width:160px;min-height:40px;padding:9px 11px;border:1px solid var(--border,#dfe6f1);border-radius:10px;background:var(--card,#fff);color:var(--text,#26344a);font:inherit;font-size:13px}
 .aw-full-day-status{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
 .aw-full-day-status b{font-weight:800}
+
+
+/* Student academic dashboard */
+.student-dashboard{display:grid;gap:22px;padding:clamp(16px,3vw,28px);max-width:1180px;margin:0 auto}
+.student-dashboard-welcome{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:clamp(20px,4vw,32px);border:1px solid var(--border,#e1e7f0);border-radius:22px;background:linear-gradient(125deg,#f1f4ff,#fff 62%,#fbf1ff)}
+.student-dashboard-welcome h1{margin:8px 0;font-size:clamp(25px,4vw,36px);line-height:1.15;color:var(--text,#263852)}
+.student-dashboard-welcome p{margin:0;color:var(--muted,#77869d);font-size:14px}
+.student-dashboard-welcome .secondary{display:flex;align-items:center;gap:8px;white-space:nowrap}
+.student-stat-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.student-stat-grid article{display:grid;grid-template-columns:40px 1fr;align-items:center;column-gap:10px;padding:17px;border:1px solid var(--border,#e1e7f0);border-radius:17px;background:var(--card,#fff)}
+.student-stat-grid article>span{grid-row:span 2;display:grid;place-items:center;width:40px;height:40px;border-radius:13px;background:#eef1ff;color:#596bd1}
+.student-stat-grid article>span svg{width:19px;height:19px}
+.student-stat-grid article>b{font-size:24px;line-height:1.1;color:var(--text,#263852)}
+.student-stat-grid article>small{font-size:11px;color:var(--muted,#77869d)}
+.student-dashboard-section{display:grid;gap:13px}
+.student-section-heading{display:flex;align-items:end;justify-content:space-between;gap:12px}
+.student-section-heading h2{margin:5px 0 0;font-size:21px;color:var(--text,#263852)}
+.student-quick-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.student-quick-grid button{display:grid;grid-template-columns:30px 1fr 18px;align-items:center;column-gap:9px;row-gap:5px;text-align:left;padding:17px;border:1px solid var(--border,#e1e7f0);border-radius:16px;background:var(--card,#fff);color:var(--text,#263852);cursor:pointer}
+.student-quick-grid button>svg:first-child{grid-row:span 2;color:#6574d7;width:22px;height:22px}
+.student-quick-grid button>b{font-size:14px}
+.student-quick-grid button>small{grid-column:2;color:var(--muted,#77869d);font-size:11px;line-height:1.4}
+.student-quick-grid button>svg:last-child{grid-column:3;grid-row:1/3;width:17px;color:#77869d}
+.student-recent-list{overflow:hidden;border:1px solid var(--border,#e1e7f0);border-radius:16px;background:var(--card,#fff)}
+.student-recent-list article{display:flex;align-items:center;gap:12px;padding:14px 16px;border-bottom:1px solid var(--border,#e1e7f0)}
+.student-recent-list article:last-child{border-bottom:0}
+.student-file-icon{display:grid;place-items:center;flex:0 0 38px;height:38px;border-radius:11px;background:#eef1ff;color:#5b6bd1}
+.student-recent-list article>div{display:grid;gap:4px;flex:1;min-width:0}
+.student-recent-list article b{font-size:13px;color:var(--text,#263852);overflow-wrap:anywhere}
+.student-recent-list article small{font-size:11px;color:var(--muted,#77869d)}
+.student-recent-list article button{border:0;background:transparent;color:#6675d4;padding:7px}
+.student-empty-state{display:grid;justify-items:center;gap:7px;padding:28px 16px;border:1px dashed var(--border,#d9e1ef);border-radius:16px;color:var(--muted,#77869d);text-align:center}
+.student-empty-state svg{width:28px;height:28px;color:#6878d8}
+.student-empty-state b{color:var(--text,#263852)}
+.student-empty-state small{font-size:12px}
+.student-data-note{margin:0;padding:12px 14px;border-radius:12px;background:var(--surface-soft,#f4f6fa);font-size:12px;line-height:1.55;color:var(--muted,#77869d)}
+@media(max-width:760px){.student-dashboard{padding:14px;gap:17px}.student-dashboard-welcome{align-items:flex-start;flex-direction:column}.student-stat-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.student-stat-grid article{padding:13px}.student-quick-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.student-quick-grid button{padding:13px;grid-template-columns:25px 1fr 15px}.student-section-heading h2{font-size:18px}}

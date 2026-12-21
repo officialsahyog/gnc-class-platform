@@ -232,8 +232,8 @@ const downloadPdf=async()=>{
    addLine((fields.examType||'Examination')+' · '+(fields.course||'Course')+' · Semester / Year '+(fields.semester||'—'),{size:10,align:'center',gapAfter:3});
    addLine('Subject: '+(fields.subject||'—')+(fields.subjectCode?' ('+fields.subjectCode+')':''),{size:10,align:'center',gapAfter:5});
    addLine('Date: '+(fields.date||'—')+'     Duration: '+(fields.duration||'—')+'     Maximum marks: '+(fields.maxMarks||'—'),{size:9,align:'center',gapAfter:7});
-   addLine('Name: ____________________________________     Roll No.: __________________',{size:10,gapAfter:7});
-   if(fields.instructions){addLine('GENERAL INSTRUCTIONS',{size:11,bold:true,gapAfter:2});String(fields.instructions).split(/\\r?\\n/).filter(Boolean).forEach((line,i)=>addLine((i+1)+'. '+line,{size:9,gapAfter:2}));y+=4;}
+   addLine('Name: ______________________________     Roll No.: ______________     Enrollment No.: ______________',{size:10,gapAfter:7});
+   if(fields.instructions){addLine('GENERAL INSTRUCTIONS',{size:11,bold:true,gapAfter:2});String(fields.instructions).split(/\\r?\\n/).map(line=>line.replace(/^\\s*(?:\\d+|[A-Za-z])[.)、-]\\s*/, '').trim()).filter(Boolean).forEach((line,i)=>addLine((i+1)+'. '+line,{size:9,gapAfter:2}));y+=4;}
    const sectionNames=[...new Set(entries.map(r=>clean(r.section)||'Questions'))];
    sectionNames.forEach(section=>{
     const sectionRows=entries.filter(r=>(clean(r.section)||'Questions')===section);
@@ -405,7 +405,7 @@ html body .academic-workstation .aw-question-print-sheet{font-family:Arial,sans-
 html body .academic-workstation .aw-question-print-sheet .aw-print-header h1{font-size:20pt!important;margin:0 0 4px!important}
 html body .academic-workstation .aw-question-print-sheet .aw-print-header h2{font-size:15pt!important;margin:0 0 8px!important}
 html body .academic-workstation .aw-question-print-meta{display:flex!important;justify-content:space-between!important;gap:12px!important;margin:10px 0!important;padding:8px 0!important;border-top:1px solid #777!important;border-bottom:1px solid #777!important}
-html body .academic-workstation .aw-question-print-student{display:flex!important;justify-content:space-between!important;gap:18px!important;margin:12px 0 18px!important;padding:8px 0!important;border-bottom:1px solid #aaa!important}
+html body .academic-workstation .aw-question-print-student{display:flex!important;justify-content:space-between!important;gap:10px!important;margin:10px 0 14px!important;padding:7px 0!important;border-bottom:1px solid #aaa!important;font-size:9.5pt!important}
 html body .academic-workstation .aw-question-print-instructions{margin:12px 0 18px!important;padding:10px 12px!important;border:1px solid #bbb!important;border-radius:4px!important}
 html body .academic-workstation .aw-question-print-section{margin:18px 0 22px!important;break-inside:auto!important}
 html body .academic-workstation .aw-question-print-section h3{font-size:13pt!important;margin:0 0 10px!important;padding:7px 9px!important;background:#eef2f7!important;border-left:4px solid #243b53!important;break-after:avoid!important}
@@ -521,7 +521,7 @@ html body .academic-workstation .aw-print-sheet .aw-print-footer{color:#333!impo
  <footer className="aw-print-footer">GNC Class · {currentTool?.[1]||'Academic document'}</footer>
  </div>}
  {tool==='question_paper'&&<div className="aw-print-sheet aw-question-print-sheet">
- <header className="aw-print-header"><h1>{collegeName||'GNC HALDWANI'}</h1><h2>{title||'Question Paper'}</h2><p>{fields.examType||'Examination'} · {fields.course||'Course'} · Semester / Year {fields.semester||'—'}</p><p><b>Subject:</b> {fields.subject||'—'} {fields.subjectCode?'('+fields.subjectCode+')':''}</p><div className="aw-question-print-meta"><span><b>Date:</b> {fields.date||'—'}</span><span><b>Duration:</b> {fields.duration||'—'}</span><span><b>Maximum marks:</b> {fields.maxMarks||'—'}</span></div><div className="aw-question-print-student"><span>Name: ______________________________</span><span>Roll No.: ______________</span></div></header>
+ <header className="aw-print-header"><h1>{collegeName||'GNC HALDWANI'}</h1><h2>{title||'Question Paper'}</h2><p>{fields.examType||'Examination'} · {fields.course||'Course'} · Semester / Year {fields.semester||'—'}</p><p><b>Subject:</b> {fields.subject||'—'} {fields.subjectCode?'('+fields.subjectCode+')':''}</p><div className="aw-question-print-meta"><span><b>Date:</b> {fields.date||'—'}</span><span><b>Duration:</b> {fields.duration||'—'}</span><span><b>Maximum marks:</b> {fields.maxMarks||'—'}</span></div><div className="aw-question-print-student"><span>Name: __________________________</span><span>Roll No.: ____________</span><span>Enrollment No.: ____________</span></div></header>
  {fields.instructions&&<div className="aw-question-print-instructions"><b>General instructions</b><p>{fields.instructions}</p></div>}
  {[...new Set(entries.map(r=>r.section))].map(section=><section className="aw-question-print-section" key={section}><h3>{section}</h3><ol>{entries.filter(r=>r.section===section).map((r,i)=><li key={r.id}><div className="aw-question-print-row"><span className="aw-question-print-number">Q{entries.indexOf(r)+1}.</span><span className="aw-question-print-text"><b>{r.type||'Question'}:</b> {r.question}</span><b className="aw-question-print-marks">[{r.marks} marks]</b></div>
 {r.type==='MCQ'&&<ol type="A" className="aw-question-print-options">{(r.options||[]).map(o=><li key={o.label}>{o.text}</li>)}</ol>}

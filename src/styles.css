@@ -1841,3 +1841,9 @@ button:disabled{cursor:not-allowed;opacity:.58}
 .aw-lunch-common p{margin:8px 0 0}
 .aw-lunch-settings>.aw-help{display:block;margin:12px 0 0;font-size:12px;line-height:1.55;color:var(--muted,#718096)}
 @media(max-width:520px){.aw-lunch-settings{padding:13px}.aw-lunch-grid{grid-template-columns:1fr}.aw-lunch-mode button{font-size:11px;padding:7px 5px}}
+
+
+/* Full-day timetable event naming */
+.aw-schedule-control-row input[aria-label="Custom full-day status name"]{width:100%;min-width:160px;min-height:40px;padding:9px 11px;border:1px solid var(--border,#dfe6f1);border-radius:10px;background:var(--card,#fff);color:var(--text,#26344a);font:inherit;font-size:13px}
+.aw-full-day-status{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.aw-full-day-status b{font-weight:800}

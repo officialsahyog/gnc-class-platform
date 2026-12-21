@@ -1,3 +1,4 @@
+// Weekly lunch UX release trigger
 // Emergency cache-bypass release: keep this app entry change in the Pages deployment path.
 import {useCallback,useEffect,useMemo,useRef,useState} from 'react';
 import {supabase} from './lib/supabase';

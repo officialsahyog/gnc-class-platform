@@ -10,7 +10,7 @@ import {GraduationCap,ShieldCheck,Users,Building2,BookOpen,FileText,UploadCloud,
 const ROLE={platform_admin:'Super Admin',college_admin:'College Admin',teacher:'Teacher',student:'Student'};
 const TAB_ROUTES={'Home':'/','Dashboard':'/dashboard','Overview':'/overview','Student Dashboard':'/student','Teacher Section':'/teacher','My Academic Workspace':'/my-academic-workspace','Academic Workstation':'/academic-workstation','Library':'/library','My Study':'/my-study','Student Uploads':'/student-uploads','People & approvals':'/people','Material reports':'/material-reports','College applications':'/college-applications','Colleges':'/colleges','Analytics':'/analytics','Subscription':'/subscription','Notifications':'/notifications','Settings':'/settings','System Health':'/system-health','Security & controls':'/security'};
 const ROUTE_TABS=Object.fromEntries(Object.entries(TAB_ROUTES).map(([tab,path])=>[path,tab]));
-const tabFromPath=()=>ROUTE_TABS[window.location.pathname.replace(/\\/$/,'')||'/']||'Home';
+const tabFromPath=()=>ROUTE_TABS[window.location.pathname.replace(/\/$/,'')||'/']||'Home';
 const defaultTabForRole=role=>role==='platform_admin'?'Dashboard':role==='college_admin'?'Overview':role==='teacher'?'Teacher Section':role==='student'?'Student Dashboard':'Settings';
 const fmtDate=v=>v?new Date(v).toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'}):'—';
 const fmtSize=n=>n>1048576?(n/1048576).toFixed(1)+' MB':Math.max(1,Math.round((n||0)/1024))+' KB';

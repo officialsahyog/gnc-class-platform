@@ -1997,3 +1997,20 @@ button:disabled{cursor:not-allowed;opacity:.58}
 .aw-day-picker>button{flex:0 0 86px;min-width:86px}
 .aw-day-picker>button small{white-space:nowrap;font-size:10px;letter-spacing:-.15px}
 @media(max-width:600px){.aw-multi-day-tools{padding:12px;border-radius:12px}.aw-multi-day-checks{grid-template-columns:repeat(3,minmax(0,1fr))}.aw-multi-day-actions{align-items:stretch}.aw-multi-day-actions button,.aw-multi-day-copy button{width:100%}.aw-multi-day-copy{align-items:stretch;flex-direction:column}.aw-day-picker{margin-right:-2px}.aw-day-picker>button{flex-basis:82px;min-width:82px}}
+
+
+/* Simple weekly lunch setting with optional day-wise overrides */
+.aw-lunch-settings .aw-lunch-heading{align-items:flex-start}
+.aw-lunch-settings .aw-lunch-common{margin-top:14px}
+.aw-lunch-settings .aw-lunch-common label{display:grid;gap:8px;font-weight:650;color:#26364c}
+.aw-lunch-settings .aw-lunch-common select{width:100%;min-height:48px;border:1px solid #d7e0eb;border-radius:12px;padding:10px 13px;background:#fff;color:#26364c}
+.aw-lunch-settings .aw-lunch-common p{margin:9px 0 0;font-size:13px;line-height:1.55;color:#718096}
+.aw-lunch-advanced{margin-top:15px;border-top:1px solid #e1e7ef;padding-top:13px}
+.aw-lunch-advanced summary{display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer;list-style:none;color:#4d6380;font-size:13px;font-weight:650}
+.aw-lunch-advanced summary::-webkit-details-marker{display:none}
+.aw-lunch-advanced summary:after{content:'+';font-size:19px;color:#4968c8}
+.aw-lunch-advanced[open] summary:after{content:'−'}
+.aw-lunch-advanced summary span{font-size:11px;font-weight:500;color:#8794a5}
+.aw-lunch-advanced .aw-lunch-grid{margin-top:13px}
+.aw-lunch-advanced .aw-help{margin:9px 0 0}
+@media(max-width:600px){.aw-lunch-settings .aw-lunch-common select{min-height:46px}.aw-lunch-advanced summary{min-height:38px}}

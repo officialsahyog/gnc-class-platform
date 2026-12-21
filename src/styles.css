@@ -1822,3 +1822,22 @@ button:disabled{cursor:not-allowed;opacity:.58}
 .member-home[data-theme="dark"] .platform-note{background:#1d2b46;border-color:#405477;color:#c4d2ef}
 @media(max-width:850px){.platform-admin-area{padding:15px 14px 28px!important}.platform-kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.platform-dashboard-grid{grid-template-columns:1fr}.platform-quick-actions{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.platform-welcome{align-items:flex-start;flex-direction:column;padding:19px}.platform-welcome>.primary{width:100%;justify-content:center}.platform-kpi-grid>article{padding:14px}.platform-kpi-grid b{font-size:25px}.platform-security-grid{grid-template-columns:1fr}.platform-security-grid p{min-height:0}.platform-panel{padding:15px}.platform-college-row .status{font-size:9px;padding:5px 7px}.platform-admin-area>.member-tabs{margin-left:-2px;margin-right:-2px}}
+
+
+/* Clear, mobile-friendly lunch schedule controls */
+.aw-lunch-settings{display:block;margin:18px 0 22px;padding:16px;border:1px solid var(--border,#dfe6f1);border-radius:18px;background:var(--card,#fff);min-width:0}
+.aw-lunch-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+.aw-lunch-heading>div{display:flex;flex-direction:column;gap:4px;min-width:0}
+.aw-lunch-heading b{font-size:16px;color:var(--text,#26344a)}
+.aw-lunch-heading small,.aw-lunch-common p{font-size:12px;line-height:1.55;color:var(--muted,#718096)}
+.aw-lunch-badge{flex:0 0 auto;border-radius:20px;padding:6px 10px;background:#eef2ff;color:#5268bd;font-size:11px;font-weight:750}
+.aw-lunch-mode{display:grid;grid-template-columns:1fr 1fr;gap:7px;padding:4px;border-radius:12px;background:#f2f5fa;margin-bottom:14px}
+.aw-lunch-mode button{min-height:42px;padding:8px 10px;border:1px solid transparent;border-radius:9px;background:transparent;color:#64748b;font-size:12px;font-weight:700;cursor:pointer}
+.aw-lunch-mode button.active{background:#fff;border-color:#dce4f3;color:#5268bd;box-shadow:0 1px 3px #152b4912}
+.aw-lunch-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.aw-lunch-grid label,.aw-lunch-common label{display:flex;flex-direction:column;gap:6px;min-width:0;color:var(--text,#26344a);font-size:12px;font-weight:700}
+.aw-lunch-grid select,.aw-lunch-common select{width:100%;min-width:0;max-width:100%;min-height:42px;padding:8px 30px 8px 10px;border:1px solid var(--border,#dfe6f1);border-radius:10px;background:var(--card,#fff);color:var(--text,#26344a);font-size:13px;font-weight:500}
+.aw-lunch-common{padding:12px;border:1px solid #e3e9f5;border-radius:12px;background:#f8faff}
+.aw-lunch-common p{margin:8px 0 0}
+.aw-lunch-settings>.aw-help{display:block;margin:12px 0 0;font-size:12px;line-height:1.55;color:var(--muted,#718096)}
+@media(max-width:520px){.aw-lunch-settings{padding:13px}.aw-lunch-grid{grid-template-columns:1fr}.aw-lunch-mode button{font-size:11px;padding:7px 5px}}

@@ -234,21 +234,36 @@ const downloadPdf=async()=>{
    addLine('Date: '+(fields.date||'—')+'     Duration: '+(fields.duration||'—')+'     Maximum marks: '+(fields.maxMarks||'—'),{size:9,align:'center',gapAfter:7});
    addLine('Name: ____________________________________     Roll No.: __________________',{size:10,gapAfter:7});
    if(fields.instructions){addLine('GENERAL INSTRUCTIONS',{size:11,bold:true,gapAfter:2});String(fields.instructions).split(/\\r?\\n/).filter(Boolean).forEach((line,i)=>addLine((i+1)+'. '+line,{size:9,gapAfter:2}));y+=4;}
-   const grouped=[...new Set(entries.map(r=>clean(r.section)||'Questions'))];
-   grouped.forEach(section=>{
-    if(y+14>pageH-margin){pdf.addPage();y=margin;}
-    pdf.setFillColor(237,241,246);pdf.setDrawColor(70,85,100);pdf.rect(margin,y,contentW,8,'FD');pdf.setFont('helvetica','bold');pdf.setFontSize(11);pdf.setTextColor(25,35,45);pdf.text(section,margin+3,y+5.5);y+=13;
-    entries.filter(r=>(clean(r.section)||'Questions')===section).forEach(r=>{
-     const qno=entries.indexOf(r)+1,question=clean(r.question),type=clean(r.type)||'Question',marks=Number(r.marks)||0;
-     pdf.setFont('helvetica','bold');pdf.setFontSize(10);const prefix='Q'+qno+'. '+type+': ';const prefixW=pdf.getTextWidth(prefix);const questionLines=pdf.splitTextToSize(question,Math.max(25,contentW-prefixW-20));const qHeight=Math.max(5,questionLines.length*5)+5;
-     if(y+qHeight>pageH-margin){pdf.addPage();y=margin;}
-     pdf.setFont('helvetica','bold');pdf.setFontSize(10);pdf.setTextColor(25,25,25);pdf.text(prefix,margin,y);
-     pdf.setFont('helvetica','normal');pdf.text(questionLines,margin+prefixW,y,{maxWidth:contentW-prefixW-20});
-     pdf.setFont('helvetica','bold');pdf.text('['+marks+' marks]',pageW-margin,y,{align:'right'});y+=qHeight;
-     if(type==='MCQ'&&Array.isArray(r.options)){
-      r.options.forEach((option,index)=>{const label=String.fromCharCode(65+index)+'. ',optText=clean(option.text);pdf.setFont('helvetica','normal');pdf.setFontSize(9);const labelW=pdf.getTextWidth(label);const lines=pdf.splitTextToSize(optText,contentW/2-labelW-8);const h=Math.max(5,lines.length*4.5)+1;if(y+h>pageH-margin){pdf.addPage();y=margin;}const col=index%2,row=Math.floor(index/2),x=margin+col*(contentW/2);if(row>0&&index%2===0)y+=0;pdf.setFont('helvetica','bold');pdf.text(label,x+5,y);pdf.setFont('helvetica','normal');pdf.text(lines,x+5+labelW,y);if(index%2===1||index===r.options.length-1)y+=h;});
-     }
-     if(clean(r.choice)){addLine('Instruction: '+r.choice,{size:9,gapAfter:3});}
+   const sectionNames=[...new Set(entries.map(r=>clean(r.section)||'Questions'))];
+   sectionNames.forEach(section=>{
+    const sectionRows=entries.filter(r=>(clean(r.section)||'Questions')===section);
+    const typeNames=[...new Set(sectionRows.map(r=>clean(r.type)||'Question'))];
+    typeNames.forEach(type=>{
+     const typedRows=sectionRows.filter(r=>(clean(r.type)||'Question')===type);
+     const instructions=[...new Set(typedRows.map(r=>clean(r.choice)).filter(Boolean))];
+     const header=typeNames.length===1?section+' · '+type:section+' · '+type;
+     if(y+24>pageH-margin){pdf.addPage();y=margin;}
+     pdf.setFillColor(237,241,246);pdf.setDrawColor(70,85,100);pdf.rect(margin,y,contentW,8,'FD');pdf.setFont('helvetica','bold');pdf.setFontSize(11);pdf.setTextColor(25,35,45);pdf.text(header,margin+3,y+5.5);y+=11;
+     if(instructions.length){
+      const instructionText='Instruction: '+instructions.join(' · ');
+      pdf.setFont('helvetica','italic');pdf.setFontSize(9);pdf.setTextColor(55,65,75);
+      const instructionLines=pdf.splitTextToSize(instructionText,contentW);
+      const instructionHeight=instructionLines.length*4.5+3;
+      if(y+instructionHeight>pageH-margin){pdf.addPage();y=margin;}
+      pdf.text(instructionLines,margin,y);y+=instructionHeight;
+     }else y+=2;
+     typedRows.forEach(r=>{
+      const qno=entries.indexOf(r)+1,question=clean(r.question),marks=Number(r.marks)||0;
+      pdf.setFont('helvetica','bold');pdf.setFontSize(10);const prefix='Q'+qno+'. ';const prefixW=pdf.getTextWidth(prefix);const questionLines=pdf.splitTextToSize(question,Math.max(25,contentW-prefixW-20));const qHeight=Math.max(5,questionLines.length*5)+5;
+      if(y+qHeight>pageH-margin){pdf.addPage();y=margin;}
+      pdf.setFont('helvetica','bold');pdf.setFontSize(10);pdf.setTextColor(25,25,25);pdf.text(prefix,margin,y);
+      pdf.setFont('helvetica','normal');pdf.text(questionLines,margin+prefixW,y,{maxWidth:contentW-prefixW-20});
+      pdf.setFont('helvetica','bold');pdf.text('['+marks+' marks]',pageW-margin,y,{align:'right'});y+=qHeight;
+      if((clean(r.type)||'Question')==='MCQ'&&Array.isArray(r.options)){
+       r.options.forEach((option,index)=>{const label=String.fromCharCode(65+index)+'. ',optText=clean(option.text);pdf.setFont('helvetica','normal');pdf.setFontSize(9);const labelW=pdf.getTextWidth(label);const lines=pdf.splitTextToSize(optText,contentW/2-labelW-8);const h=Math.max(5,lines.length*4.5)+1;if(y+h>pageH-margin){pdf.addPage();y=margin;}const col=index%2,x=margin+col*(contentW/2);pdf.setFont('helvetica','bold');pdf.text(label,x+5,y);pdf.setFont('helvetica','normal');pdf.text(lines,x+5+labelW,y);if(index%2===1||index===r.options.length-1)y+=h;});
+      }
+      y+=3;
+     });
      y+=3;
     });
    });

@@ -141,10 +141,10 @@ const downloadPdf=async()=>{
       let lunchSpan=1;while(di+lunchSpan<days.length&&targetDaysForLunch(days[di+lunchSpan],ri,lunchSlots))lunchSpan++;
       drawCell(x,y,dayW*lunchSpan,rowH,'LUNCH\n'+formatPeriod(period),{bold:true,size:9,fill:[235,235,235]});return;
      }
+     const status=statusForDay(d);
+     if(status){const customName=statusNameForDay(d);drawCell(x,y,dayW,rowH,customName?[customName,status]:status,{size:9,bold:true,fill:[255,247,230]});return;}
      const covered=entries.some(e=>e.day===d&&Number(e.slot)<ri&&ri<Number(e.slot)+(Number(e.span)||1));if(covered)return;
      const item=entries.find(e=>e.day===d&&Number(e.slot)===ri);
-     const status=statusForDay(d);
-     if(status){drawCell(x,y,dayW,rowH,statusLabelForDay(d),{size:9,bold:true,fill:[255,247,230]});return;}
      if(!item){drawCell(x,y,dayW,rowH,'');return;}
      const span=Math.max(1,Math.min(Number(item.span)||1,slots.length-ri));
      const h=rowH*span;

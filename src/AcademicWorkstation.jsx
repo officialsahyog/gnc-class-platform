@@ -142,7 +142,14 @@ const downloadPdf=async()=>{
       drawCell(x,y,dayW*lunchSpan,rowH,'LUNCH\n'+formatPeriod(period),{bold:true,size:9,fill:[235,235,235]});return;
      }
      const status=statusForDay(d);
-     if(status){const customName=statusNameForDay(d);drawCell(x,y,dayW,rowH,customName?[customName,status]:status,{size:9,bold:true,fill:[255,247,230]});return;}
+     if(status){
+      const statusKey=statusLabelForDay(d);
+      if(ri>0&&!/lunch|break/i.test(slots[ri-1])&&statusForDay(d)===statusForDay(d)&&!targetDaysForLunch(d,ri-1,lunchSlots))return;
+      let statusSpan=1;
+      while(ri+statusSpan<slots.length&&!/lunch|break/i.test(slots[ri+statusSpan])&&!targetDaysForLunch(d,ri+statusSpan,lunchSlots)&&statusForDay(d)===statusForDay(d))statusSpan++;
+      const customName=statusNameForDay(d);
+      drawCell(x,y,dayW,rowH*statusSpan,customName?[customName,status]:status,{size:10,bold:true,fill:[255,247,230]});return;
+     }
      const covered=entries.some(e=>e.day===d&&Number(e.slot)<ri&&ri<Number(e.slot)+(Number(e.span)||1));if(covered)return;
      const item=entries.find(e=>e.day===d&&Number(e.slot)===ri);
      if(!item){drawCell(x,y,dayW,rowH,'');return;}

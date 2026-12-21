@@ -227,13 +227,13 @@ const downloadPdf=async()=>{
    const addLine=(raw,opts={})=>{const value=clean(raw);if(!value)return;const size=opts.size||10;pdf.setFont('helvetica',opts.bold?'bold':'normal');pdf.setFontSize(size);pdf.setTextColor(25,25,25);const lines=pdf.splitTextToSize(value,opts.width||contentW);const lineH=size*.48;const needed=lines.length*lineH+(opts.gapAfter??3);if(y+needed>pageH-margin){pdf.addPage();y=margin;}const x=opts.align==='center'?pageW/2:opts.align==='right'?pageW-margin:margin;pdf.text(lines,x,y,{align:opts.align||'left'});y+=needed;};
    let y=margin;
    const institution=clean(collegeName||'GNC HALDWANI'),paperTitle=clean(title);
-   addLine(institution,{size:20,bold:true,align:'center',gapAfter:3});
+   addLine(institution.toUpperCase(),{size:16,bold:true,align:'center',gapAfter:5});
    if(paperTitle&&paperTitle.toLowerCase()!==institution.toLowerCase())addLine(paperTitle,{size:15,bold:true,align:'center',gapAfter:4});
-   addLine((fields.examType||'Examination')+' · '+(fields.course||'Course')+' · Semester / Year '+(fields.semester||'—'),{size:10,align:'center',gapAfter:3});
-   addLine('Subject: '+(fields.subject||'—')+(fields.subjectCode?' ('+fields.subjectCode+')':''),{size:10,align:'center',gapAfter:5});
-   addLine('Date: '+(fields.date||'—')+'     Duration: '+(fields.duration||'—')+'     Maximum marks: '+(fields.maxMarks||'—'),{size:9,align:'center',gapAfter:7});
-   addLine('Name: ______________________________     Roll No.: ______________     Enrollment No.: ______________',{size:10,gapAfter:7});
-   if(fields.instructions){addLine('GENERAL INSTRUCTIONS',{size:11,bold:true,gapAfter:2});String(fields.instructions).split(/\\r?\\n/).map(line=>line.replace(/^\\s*(?:\\d+|[A-Za-z])[.)、-]\\s*/, '').trim()).filter(Boolean).forEach((line,i)=>addLine((i+1)+'. '+line,{size:9,gapAfter:2}));y+=4;}
+   addLine((fields.examType||'Examination').toUpperCase()+'  |  '+(fields.course||'Course')+'  |  Semester / Year '+(fields.semester||'—'),{size:10,bold:true,align:'center',gapAfter:4});
+   addLine('Subject: '+(fields.subject||'—')+(fields.subjectCode?' ('+fields.subjectCode+')':''),{size:10,bold:true,align:'center',gapAfter:6});
+   addLine('Date: '+(fields.date||'—')+'     Time: '+(fields.duration||'—')+'     Maximum Marks: '+(fields.maxMarks||'—'),{size:9,align:'center',gapAfter:8});
+   addLine('Name: ____________________________________________',{size:10,gapAfter:3});addLine('Roll No.: __________________________     Enrollment No.: __________________________',{size:10,gapAfter:8});
+   if(fields.instructions){addLine('GENERAL INSTRUCTIONS',{size:11,bold:true,gapAfter:2});String(fields.instructions).split(/\\r?\\n/).map(line=>line.replace(/^\\s*\\d+[.)]\\s*/, '').trim()).filter(Boolean).forEach((line,i)=>addLine((i+1)+'. '+line,{size:9,gapAfter:2}));y+=4;}
    const sectionNames=[...new Set(entries.map(r=>clean(r.section)||'Questions'))];
    sectionNames.forEach(section=>{
     const sectionRows=entries.filter(r=>(clean(r.section)||'Questions')===section);
@@ -243,9 +243,9 @@ const downloadPdf=async()=>{
      const instructions=[...new Set(typedRows.map(r=>clean(r.choice)).filter(Boolean))];
      const header=typeNames.length===1?section+' · '+type:section+' · '+type;
      if(y+24>pageH-margin){pdf.addPage();y=margin;}
-     pdf.setFillColor(237,241,246);pdf.setDrawColor(70,85,100);pdf.rect(margin,y,contentW,8,'FD');pdf.setFont('helvetica','bold');pdf.setFontSize(11);pdf.setTextColor(25,35,45);pdf.text(header,margin+3,y+5.5);y+=11;
+     pdf.setDrawColor(90,90,90);pdf.setLineWidth(.25);pdf.setFont('helvetica','bold');pdf.setFontSize(10);pdf.setTextColor(20,20,20);pdf.text(header.toUpperCase(),margin,y+4);pdf.line(margin,y+6,pageW-margin,y+6);y+=10;
      if(instructions.length){
-      const instructionText='Instruction: '+instructions.join(' · ');
+      const instructionText='Instruction: '+instructions.join('; ');
       pdf.setFont('helvetica','italic');pdf.setFontSize(9);pdf.setTextColor(55,65,75);
       const instructionLines=pdf.splitTextToSize(instructionText,contentW);
       const instructionHeight=instructionLines.length*4.5+3;
@@ -258,7 +258,7 @@ const downloadPdf=async()=>{
       if(y+qHeight>pageH-margin){pdf.addPage();y=margin;}
       pdf.setFont('helvetica','bold');pdf.setFontSize(10);pdf.setTextColor(25,25,25);pdf.text(prefix,margin,y);
       pdf.setFont('helvetica','normal');pdf.text(questionLines,margin+prefixW,y,{maxWidth:contentW-prefixW-20});
-      pdf.setFont('helvetica','bold');pdf.text('['+marks+' marks]',pageW-margin,y,{align:'right'});y+=qHeight;
+      pdf.setFont('helvetica','bold');pdf.text('['+marks+' '+(marks===1?'Mark':'Marks')+']',pageW-margin,y,{align:'right'});y+=qHeight;
       if((clean(r.type)||'Question')==='MCQ'&&Array.isArray(r.options)){
        r.options.forEach((option,index)=>{const label=String.fromCharCode(65+index)+'. ',optText=clean(option.text);pdf.setFont('helvetica','normal');pdf.setFontSize(9);const labelW=pdf.getTextWidth(label);const lines=pdf.splitTextToSize(optText,contentW/2-labelW-8);const h=Math.max(5,lines.length*4.5)+1;if(y+h>pageH-margin){pdf.addPage();y=margin;}const col=index%2,x=margin+col*(contentW/2);pdf.setFont('helvetica','bold');pdf.text(label,x+5,y);pdf.setFont('helvetica','normal');pdf.text(lines,x+5+labelW,y);if(index%2===1||index===r.options.length-1)y+=h;});
       }

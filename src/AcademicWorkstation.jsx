@@ -233,7 +233,7 @@ const downloadPdf=async()=>{
    addLine('Subject: '+(fields.subject||'—')+(fields.subjectCode?' ('+fields.subjectCode+')':''),{size:10,bold:true,align:'center',gapAfter:6});
    addLine('Date: '+(fields.date||'—')+'     Time: '+(fields.duration||'—')+'     Maximum Marks: '+(fields.maxMarks||'—'),{size:9,align:'center',gapAfter:8});
    addLine('Name: ____________________________________________',{size:10,gapAfter:3});addLine('Roll No.: __________________________     Enrollment No.: __________________________',{size:10,gapAfter:8});
-   if(fields.instructions){addLine('GENERAL INSTRUCTIONS',{size:11,bold:true,gapAfter:2});String(fields.instructions).split(/\\r?\\n/).map(line=>line.replace(/^\\s*\\d+[.)]\\s*/, '').trim()).filter(Boolean).forEach((line,i)=>addLine((i+1)+'. '+line,{size:9,gapAfter:2}));y+=4;}
+   if(fields.instructions){addLine('GENERAL INSTRUCTIONS',{size:11,bold:true,gapAfter:2});String(fields.instructions).split(/\r?\n/).map(line=>line.replace(/^\s*\d+[.)]\s*/, '').trim()).filter(Boolean).forEach((line,i)=>addLine((i+1)+'. '+line,{size:9,gapAfter:2}));y+=4;}
    const sectionNames=[...new Set(entries.map(r=>clean(r.section)||'Questions'))];
    sectionNames.forEach(section=>{
     const sectionRows=entries.filter(r=>(clean(r.section)||'Questions')===section);
@@ -241,7 +241,7 @@ const downloadPdf=async()=>{
     typeNames.forEach(type=>{
      const typedRows=sectionRows.filter(r=>(clean(r.type)||'Question')===type);
      const instructions=[...new Set(typedRows.map(r=>clean(r.choice)).filter(Boolean))];
-     const header=typeNames.length===1?section+' · '+type:section+' · '+type;
+     const header=(section+' - '+type).toUpperCase();
      if(y+24>pageH-margin){pdf.addPage();y=margin;}
      pdf.setDrawColor(90,90,90);pdf.setLineWidth(.25);pdf.setFont('helvetica','bold');pdf.setFontSize(10);pdf.setTextColor(20,20,20);pdf.text(header.toUpperCase(),margin,y+4);pdf.line(margin,y+6,pageW-margin,y+6);y+=10;
      if(instructions.length){

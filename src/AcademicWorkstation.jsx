@@ -136,6 +136,11 @@ const downloadPdf=async()=>{
      const x=tableX+timeW+di*dayW;
      const covered=entries.some(e=>e.day===d&&Number(e.slot)<ri&&ri<Number(e.slot)+(Number(e.span)||1));
      if(covered)return;
+     if(targetDaysForLunch(d,ri,lunchSlots)){
+      if(di>0&&targetDaysForLunch(days[di-1],ri,lunchSlots))return;
+      let lunchSpan=1;while(di+lunchSpan<days.length&&targetDaysForLunch(days[di+lunchSpan],ri,lunchSlots))lunchSpan++;
+      drawCell(x,y,dayW*lunchSpan,rowH,'LUNCH\n'+formatPeriod(period),{bold:true,size:9,fill:[235,235,235]});return;
+     }
      const item=entries.find(e=>e.day===d&&Number(e.slot)===ri);
      const status=statusForDay(d);
      if(status){drawCell(x,y,dayW,rowH,status,{size:9});return;}

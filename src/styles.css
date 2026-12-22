@@ -2048,3 +2048,19 @@ button:disabled{cursor:not-allowed;opacity:.58}
  .aw-mrp .aw-field{min-width:0}
  .aw-mrp input,.aw-mrp select,.aw-mrp textarea{max-width:100%;min-width:0}
 }
+
+
+/* Universal student and staff duty roster */
+.aw-duty-roster{display:grid;gap:16px;min-width:0}
+.aw-duty-intro{background:#f1f6fc;border:1px solid #cbdced;border-left:4px solid #3979bd;border-radius:12px;padding:14px}
+.aw-duty-intro p,.aw-duty-section p{margin:5px 0 0;color:#64748b;font-size:13px;line-height:1.5}
+.aw-duty-section{border:1px solid #e0e7ef;border-radius:13px;padding:14px;background:#fff;display:grid;gap:10px;min-width:0}
+.aw-duty-section h3{margin:0;font-size:16px}
+.aw-duty-add-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:8px;align-items:center}
+.aw-duty-add-row input,.aw-duty-add-row select{min-width:0;width:100%}
+.aw-duty-table{min-width:760px}
+.aw-duty-table input,.aw-duty-table select{min-width:105px;width:100%;max-width:100%;box-sizing:border-box}
+.aw-duty-summary{display:flex;gap:14px;flex-wrap:wrap;color:#64748b;font-size:13px}
+.aw-duty-summary b{color:#26364d}
+.aw-duty-reuse{background:#f8fafc}
+@media(max-width:640px){.aw-duty-add-row{grid-template-columns:1fr}.aw-duty-add-row button{width:100%}.aw-duty-section{padding:12px}.aw-duty-intro{font-size:14px}}

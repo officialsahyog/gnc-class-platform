@@ -17,7 +17,8 @@
     "pdfjs-dist": "^4.10.38",
     "html2canvas": "^1.4.1",
     "jspdf": "^3.0.4",
-    "jspdf-autotable": "^5.0.2"
+    "jspdf-autotable": "^5.0.2",
+    "xlsx": "^0.18.5"
   },
   "devDependencies": {
     "@vitejs/plugin-react": "^5.1.1",

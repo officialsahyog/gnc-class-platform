@@ -600,7 +600,7 @@ html body .academic-workstation .aw-print-sheet .aw-print-footer{color:#333!impo
  </div>
  <div className="aw-duty-section aw-duty-reuse"><div><h3>Copy to next week</h3><p>Creates a separate draft, shifts all dates by seven days and keeps this roster unchanged.</p></div><button type="button" className="secondary" disabled={!dutyRoster.assignments?.length||!dutyRoster.periodStart} onClick={()=>{const shift=v=>{if(!v)return '';const d=new Date(v+'T12:00:00');if(!Number.isFinite(d.getTime()))return '';d.setDate(d.getDate()+7);return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')};const start=shift(dutyRoster.periodStart),end=shift(dutyRoster.periodEnd);setDutyRoster(x=>({...x,periodStart:start,periodEnd:end,assignments:(x.assignments||[]).map(a=>({...a,id:uid(),start:shift(a.start),end:shift(a.end)}))}));setEditing(null);setSelectedDoc(null);setTitle((title||'Duty Roster')+' – Next Week');onNotice?.('Next-week draft created. Save it separately to retain roster history.','success')}}><Copy size={15}/> Create next-week draft</button></div>
  <p className="aw-help">Save a draft while preparing. Publish only after checking dates, names and department allocations.</p>
- </section>
+ </section>}
  {tool==='timetable'&&<>
  <div className="aw-form-grid"><label className="aw-field">Course<input value={fields.course} onChange={e=>updateField('course',e.target.value)}/></label><label className="aw-field">Semester / year<input value={fields.semester} onChange={e=>updateField('semester',e.target.value)}/></label></div>
  <details className="aw-period-settings"><summary>Period timings <span>{slots.length} periods</span></summary>

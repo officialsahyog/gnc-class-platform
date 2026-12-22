@@ -281,46 +281,58 @@ const downloadPdf=async()=>{
    for(let page=1;page<=pdf.getNumberOfPages();page++){pdf.setPage(page);pdf.text('GNC Class · Attendance Register · '+attendanceStudents.length+' students',pageW-right,pageH-5,{align:'right'});}
   }else if(tool==='master_rotation'){
    const validation=validateMrp(rotationRows,mrpRules,{...mrpMeta,rotationWeeks:weeks},groups);
-   pdf.setFont('helvetica','bold');pdf.setFontSize(17);pdf.setTextColor(20,20,20);pdf.text(String(collegeName||activeCollegeName).toUpperCase(),pageW/2,15,{align:'center'});
-   pdf.setFontSize(14);pdf.text('MASTER ROTATION PLAN',pageW/2,24,{align:'center'});
-   pdf.setFont('helvetica','normal');pdf.setFontSize(9);
-   pdf.text('Academic Session: '+(mrpMeta.academicSession||'—')+'   |   Programme: '+(fields.course||'—')+'   |   Semester / Year: '+(fields.semester||'—'),pageW/2,31,{align:'center'});
-   autoTable(pdf,{startY:37,head:[['Institution / Framework','Details','Planning details','Details']],body:[
-    ['Institution type',mrpMeta.institutionType,'Student strength',String(mrpMeta.studentCount||'—')],
-    ['Authority',mrpMeta.authority,'Affiliating university',mrpMeta.affiliatingUniversity||'—'],
-    ['Student groups',groups.join(', ')||'—','Document number / revision',(mrpMeta.documentNumber||'Not assigned')+' / '+(mrpMeta.revision||'01')],
-    ['Applicable framework',mrpMeta.frameworkVersion||'—','Rotation start',rotationStart||'—'],
-    ['Official source',mrpMeta.sourceUrl||'Not supplied','Corrigendum / amendment',mrpMeta.corrigendumUrl||'Not supplied'],
-    ['Source verified by',mrpMeta.sourceVerifiedBy||'Not verified','Verification date',mrpMeta.sourceVerifiedDate||'—'],
-    ['University scheme reference',mrpMeta.universitySchemeReference||'Not supplied','Rotation cycle',String(weeks)+' weeks'],
-    ['Placement / site / partner',mrpMeta.hospitalName||'—','Weekly planned hours',String(mrpMeta.weeklyHours||'—')],['Group sizes',mrpMeta.groupSizes||'Equal distribution','Regulatory source status',mrpMeta.sourceStatus||'Source entered'],
-    ['Validation status',validation.status,'Prepared / Verified / Approved',[mrpMeta.preparedBy||'—',mrpMeta.verifiedBy||'—',mrpMeta.approvedBy||'—'].join(' / ')]
-   ],theme:'grid',margin:{left:margin,right:margin},styles:{font:'helvetica',fontSize:8,cellPadding:2.5,overflow:'linebreak',valign:'middle'},headStyles:{fontStyle:'bold',fillColor:[235,238,242],textColor:[20,20,20]},columnStyles:{0:{cellWidth:34},1:{cellWidth:62},2:{cellWidth:38},3:{cellWidth:'auto'}}});
-   let y=(pdf.lastAutoTable?.finalY||65)+8;
-   pdf.setFont('helvetica','bold');pdf.setFontSize(11);pdf.text('A. Departmental requirement register',margin,y);y+=3;
-   autoTable(pdf,{startY:y,head:[['Clinical area','Course mapping','Source type','Required hrs','Planned hrs/week','Weeks','Capacity','Faculty / designation','Competencies','Source clause']],body:mrpRules.map(r=>[r.department,r.courseMapping||'—',r.sourceType||'INC',r.requiredHours||'Not configured',r.weeklyHours||mrpMeta.weeklyHours||'Not configured',r.durationWeeks||1,r.capacity||'—',[r.faculty||'Not assigned',r.facultyDesignation||''].filter(Boolean).join(' · '),r.competencies||'—',r.sourceReference||'—']),theme:'grid',margin:{left:margin,right:margin},styles:{font:'helvetica',fontSize:8,cellPadding:2.5,overflow:'linebreak'},headStyles:{fontStyle:'bold',fillColor:[235,238,242],textColor:[20,20,20]}});
-   y=(pdf.lastAutoTable?.finalY||y+10)+8;
-   pdf.setFont('helvetica','bold');pdf.setFontSize(11);pdf.text('B. Group-wise rotation allocation',margin,y);y+=3;
-   const body=rotationRows.flatMap(r=>r.allocations.map(a=>[r.group,a.department,'Week '+a.week,a.startDate+' to '+a.endDate,a.plannedHours+' hrs',a.faculty||'Not assigned']));
-   autoTable(pdf,{startY:y,head:[['Student group','Posting / department','Week','Posting dates','Planned hours','Faculty']],body,theme:'grid',margin:{left:margin,right:margin,bottom:20},styles:{font:'helvetica',fontSize:7.5,cellPadding:2,overflow:'linebreak',valign:'middle'},headStyles:{fontStyle:'bold',fillColor:[235,238,242],textColor:[20,20,20]},rowPageBreak:'avoid',showHead:'everyPage'});
-   y=(pdf.lastAutoTable?.finalY||y+10)+8;
+   const institution=String(collegeName||activeCollegeName||'').trim();
+   const course=fields.course||'—',semester=fields.semester||'—',session=mrpMeta.academicSession||'—';
+   const ink=[28,42,58],muted=[92,105,119],line=[205,214,224],pale=[241,245,249],accent=[35,75,110];
+   const section=(label,y)=>{pdf.setFillColor(...accent);pdf.roundedRect(margin,y,contentW,7,1,1,'F');pdf.setFont('helvetica','bold');pdf.setFontSize(9);pdf.setTextColor(255,255,255);pdf.text(label,margin+3,y+4.8);return y+11;};
+   const ensure=(needed)=>{if(y+needed>pageH-19){pdf.addPage();y=22;}};
+   let y=15;
+   pdf.setFillColor(...pale);pdf.roundedRect(margin,9,contentW,32,2,2,'F');
+   pdf.setFont('helvetica','bold');pdf.setFontSize(16);pdf.setTextColor(...ink);
+   pdf.text(pdf.splitTextToSize(institution,contentW-12),pageW/2,18,{align:'center',maxWidth:contentW-12});
+   pdf.setFontSize(13);pdf.setTextColor(...accent);pdf.text('MASTER ROTATION PLAN',pageW/2,29,{align:'center'});
+   pdf.setFont('helvetica','normal');pdf.setFontSize(8);pdf.setTextColor(...muted);
+   pdf.text('ACADEMIC PLANNING DOCUMENT  |  '+String(mrpMeta.documentNumber||'DRAFT').toUpperCase(),pageW/2,36,{align:'center'});
+   y=47;
+   autoTable(pdf,{startY:y,head:[['PROGRAMME DETAILS','INSTITUTION & CONTROL']],body:[
+    [['Programme: '+course,'Semester / year: '+semester,'Academic session: '+session,'Batch: '+(mrpMeta.batch||'—'),'Student strength: '+(mrpMeta.studentCount||'—')].join('\n'),
+     ['Affiliating university: '+(mrpMeta.affiliatingUniversity||'—'),'Applicable framework: '+(mrpMeta.frameworkVersion||'—'),'Document no. / revision: '+(mrpMeta.documentNumber||'Draft')+' / '+(mrpMeta.revision||'01'),'Issue date: '+(mrpMeta.issueDate||'—'),'Placement site: '+(mrpMeta.hospitalName||'—')].join('\n')]
+   ],theme:'grid',margin:{left:margin,right:margin},styles:{font:'helvetica',fontSize:8.5,cellPadding:4,overflow:'linebreak',valign:'top',textColor:ink,lineColor:line,lineWidth:.25},headStyles:{fillColor:pale,textColor:ink,fontStyle:'bold'},columnStyles:{0:{cellWidth:contentW/2},1:{cellWidth:contentW/2}}});
+   y=(pdf.lastAutoTable?.finalY||y+25)+7;
+   y=section('1. PLANNING OVERVIEW',y);
+   autoTable(pdf,{startY:y,body:[
+    ['Rotation start',rotationStart||'Not set','Rotation cycle',String(weeks)+' weeks'],
+    ['Student groups',groups.join(', ')||'Not configured','Group sizes',mrpMeta.groupSizes||'Equal / auto distribution'],
+    ['Weekly planned hours',String(mrpMeta.weeklyHours||'Not set'),'Regulatory source',mrpMeta.sourceStatus||'Pending verification'],
+    ['Prepared by',mrpMeta.preparedBy||'Pending','Verified / approved by',[mrpMeta.verifiedBy,mrpMeta.approvedBy].filter(Boolean).join(' / ')||'Pending']
+   ],theme:'grid',margin:{left:margin,right:margin},styles:{font:'helvetica',fontSize:8,cellPadding:3,overflow:'linebreak',textColor:ink,lineColor:line,lineWidth:.25},columnStyles:{0:{cellWidth:contentW*.18,fontStyle:'bold'},1:{cellWidth:contentW*.32},2:{cellWidth:contentW*.18,fontStyle:'bold'},3:{cellWidth:contentW*.32}}});
+   y=(pdf.lastAutoTable?.finalY||y+20)+7;
+   y=section('2. DEPARTMENTAL / CLINICAL POSTING REQUIREMENTS',y);
+   autoTable(pdf,{startY:y,head:[['Posting area / department','Course mapping','Source','Required hours','Planned hrs / week','Duration','Capacity','Faculty / designation']],body:mrpRules.map(r=>[r.department,r.courseMapping||'—',r.sourceType||'—',r.requiredHours||'Not entered',r.weeklyHours||mrpMeta.weeklyHours||'—',String(r.durationWeeks||1)+' wk',r.capacity||'—',[r.faculty,r.facultyDesignation].filter(Boolean).join('\n')||'Not assigned']),theme:'grid',margin:{left:margin,right:margin},styles:{font:'helvetica',fontSize:7.2,cellPadding:2.2,overflow:'linebreak',valign:'middle',textColor:ink,lineColor:line,lineWidth:.2},headStyles:{fillColor:pale,textColor:ink,fontStyle:'bold',fontSize:7.2},alternateRowStyles:{fillColor:[250,251,253]},rowPageBreak:'avoid',showHead:'everyPage'});
+   y=(pdf.lastAutoTable?.finalY||y+15)+7;
+   y=section('3. GROUP-WISE ROTATION MATRIX',y);
+   const weekCount=Math.max(1,Number(weeks)||1);
+   const matrixHead=['Student group',...Array.from({length:weekCount},(_,i)=>'Week '+(i+1))];
+   const matrixBody=groups.map(group=>{const row=rotationRows.find(r=>r.group===group);return [group,...Array.from({length:weekCount},(_,i)=>{const allocations=(row?.allocations||[]).filter(a=>Number(a.week)<=i+1&&Number(a.week)+Number(a.durationWeeks||1)-1>=i+1);return allocations.map(a=>a.department+'\n'+(a.startDate||'')+' – '+(a.endDate||'')).join('\n\n')||'—';})];});
+   autoTable(pdf,{startY:y,head:[matrixHead],body:matrixBody,theme:'grid',margin:{left:margin,right:margin},styles:{font:'helvetica',fontSize:Math.max(5.5,Math.min(7.2,contentW/(weekCount+1)*.48)),cellPadding:2,overflow:'linebreak',valign:'middle',textColor:ink,lineColor:line,lineWidth:.2,minCellHeight:11},headStyles:{fillColor:pale,textColor:ink,fontStyle:'bold'},columnStyles:{0:{cellWidth:25,fontStyle:'bold'}},rowPageBreak:'avoid',showHead:'everyPage'});
+   y=(pdf.lastAutoTable?.finalY||y+15)+7;
    const rosterRows=mrpStudentText.split(/\r?\n/).map(line=>line.split(',').map(v=>v.trim())).filter(row=>row.length&&row.some(Boolean)).map((row,i)=>[row[0]||'—',row[1]||'—',row[2]||groups[i%Math.max(1,groups.length)]||'—']);
-   if(rosterRows.length){if(y>pageH-35){pdf.addPage();y=margin;}pdf.setFont('helvetica','bold');pdf.setFontSize(11);pdf.text('C. Student-wise group allocation',margin,y);y+=3;autoTable(pdf,{startY:y,head:[['Roll number','Student name','Assigned group']],body:rosterRows,theme:'grid',margin:{left:margin,right:margin},styles:{font:'helvetica',fontSize:8,cellPadding:2,overflow:'linebreak'},headStyles:{fontStyle:'bold',fillColor:[235,238,242],textColor:[20,20,20]}});y=(pdf.lastAutoTable?.finalY||y+10)+8;}
-   if(validation.issues.length||validation.warnings.length){
-    if(y>pageH-35){pdf.addPage();y=margin;}
-    pdf.setFont('helvetica','bold');pdf.setFontSize(10);pdf.text('D. Validation findings',margin,y);y+=5;
-    pdf.setFont('helvetica','normal');pdf.setFontSize(8);
-    [...validation.issues.map(x=>'REQUIRED: '+x),...validation.warnings.map(x=>'REVIEW: '+x)].forEach(line=>{const lines=pdf.splitTextToSize(line,contentW);if(y+lines.length*4>pageH-20){pdf.addPage();y=margin;}pdf.text(lines,margin,y);y+=lines.length*4+1;});
-   }
-   if(signatureBlocks.length){
-    if(y>pageH-30){pdf.addPage();y=margin;}
-    const blockW=contentW/signatureBlocks.length;
-    signatureBlocks.forEach((b,i)=>{const x=margin+i*blockW;pdf.setDrawColor(60);pdf.line(x+4,y+8,x+blockW-4,y+8);pdf.setFont('helvetica','bold');pdf.setFontSize(8);pdf.text(b.name||' ',x+blockW/2,y+13,{align:'center',maxWidth:blockW-6});pdf.setFont('helvetica','normal');pdf.text(b.role||b.caption||'',x+blockW/2,y+17,{align:'center',maxWidth:blockW-6});});
-   }
-   if(mrpMeta.preparedBy||mrpMeta.verifiedBy||mrpMeta.approvedBy){if(y>pageH-38){pdf.addPage();y=margin;}const sign=[['Prepared by',mrpMeta.preparedBy],['Verified by',mrpMeta.verifiedBy],['Approved by',mrpMeta.approvedBy]],w=contentW/3;sign.forEach((v,i)=>{const x=margin+i*w;pdf.setDrawColor(65);pdf.line(x+3,y+10,x+w-3,y+10);pdf.setFont('helvetica','bold');pdf.setFontSize(8);pdf.text(v[0],x+w/2,y+15,{align:'center'});pdf.setFont('helvetica','normal');pdf.text(v[1]||'Pending',x+w/2,y+20,{align:'center',maxWidth:w-5});});y+=25;}pdf.setFont('helvetica','italic');pdf.setFontSize(7);pdf.setTextColor(90);
-   pdf.text(validation.status==='NOT VALIDATED'?'DRAFT - NOT VALIDATED. Verify current regulatory requirements before institutional approval.':'Planning document generated by GNC Class. Verify the cited current source and obtain institutional approval.',pageW/2,pageH-7,{align:'center',maxWidth:pageW-2*margin});
-   pdf.setFont('helvetica','normal');pdf.setFontSize(7);pdf.setTextColor(90);
-   for(let page=1;page<=pdf.getNumberOfPages();page++){pdf.setPage(page);pdf.text('Page '+page+' of '+pdf.getNumberOfPages(),pageW-margin,pageH-3,{align:'right'});}
+   if(rosterRows.length){ensure(22);y=section('4. STUDENT-WISE GROUP ALLOCATION',y);autoTable(pdf,{startY:y,head:[['Roll number','Student name','Assigned group']],body:rosterRows,theme:'grid',margin:{left:margin,right:margin},styles:{font:'helvetica',fontSize:8,cellPadding:2.5,overflow:'linebreak',textColor:ink,lineColor:line,lineWidth:.2},headStyles:{fillColor:pale,textColor:ink,fontStyle:'bold'},alternateRowStyles:{fillColor:[250,251,253]},rowPageBreak:'avoid',showHead:'everyPage'});y=(pdf.lastAutoTable?.finalY||y+10)+7;}
+   ensure(30);y=section('5. VALIDATION & SOURCE VERIFICATION',y);
+   const findings=[...validation.issues.map(v=>['ACTION REQUIRED',v]),...validation.warnings.map(v=>['REVIEW',v])];
+   autoTable(pdf,{startY:y,head:[['Status','Finding']],body:findings.length?findings:[['CHECKS PASSED','All configured checks passed. Institutional review and approval are still required.']],theme:'grid',margin:{left:margin,right:margin},styles:{font:'helvetica',fontSize:8,cellPadding:3,overflow:'linebreak',textColor:ink,lineColor:line,lineWidth:.2},headStyles:{fillColor:pale,textColor:ink,fontStyle:'bold'},columnStyles:{0:{cellWidth:34,fontStyle:'bold'}}});
+   y=(pdf.lastAutoTable?.finalY||y+10)+8;
+   ensure(35);y=section('6. APPROVAL & SIGN-OFF',y);
+   const approvers=[['Prepared by',mrpMeta.preparedBy],['Verified by / HOD',mrpMeta.verifiedBy],['Approved by / Principal',mrpMeta.approvedBy]];
+   const sigW=contentW/3;
+   approvers.forEach((item,i)=>{const x=margin+i*sigW;pdf.setDrawColor(...muted);pdf.line(x+5,y+13,x+sigW-5,y+13);pdf.setFont('helvetica','bold');pdf.setFontSize(8);pdf.setTextColor(...ink);pdf.text(item[0],x+sigW/2,y+18,{align:'center'});pdf.setFont('helvetica','normal');pdf.setFontSize(7.5);pdf.text(pdf.splitTextToSize(item[1]||'Name & signature',sigW-10),x+sigW/2,y+23,{align:'center'});});
+   y+=34;
+   if(signatureNote.trim()){ensure(14);pdf.setFont('helvetica','italic');pdf.setFontSize(8);pdf.setTextColor(...muted);pdf.text(pdf.splitTextToSize(signatureNote,contentW),margin,y);y+=8;}
+   pdf.setFont('helvetica','italic');pdf.setFontSize(7);pdf.setTextColor(...muted);
+   const disclaimer=validation.status==='NOT VALIDATED'?'DRAFT — NOT VALIDATED. Resolve listed issues and verify current official curriculum before approval.':'Planning document generated by GNC Class. Confirm current official sources and obtain institutional approval.';
+   pdf.text(pdf.splitTextToSize(disclaimer,contentW),margin,Math.min(y+3,pageH-13));
+   const total=pdf.getNumberOfPages();
+   for(let page=1;page<=total;page++){pdf.setPage(page);pdf.setDrawColor(...line);pdf.line(margin,pageH-12,pageW-margin,pageH-12);pdf.setFont('helvetica','normal');pdf.setFontSize(7);pdf.setTextColor(...muted);pdf.text(institution,pageW/2,pageH-7,{align:'center'});pdf.text('GNC Class  |  Page '+page+' of '+total,pageW-margin,pageH-7,{align:'right'});}
   }else if(tool==='question_paper'){
    const clean=v=>String(v??'').replace(/\\s+/g,' ').trim();
    const addLine=(raw,opts={})=>{const value=clean(raw);if(!value)return;const size=opts.size||10;pdf.setFont('helvetica',opts.bold?'bold':'normal');pdf.setFontSize(size);pdf.setTextColor(25,25,25);const lines=pdf.splitTextToSize(value,opts.width||contentW);const lineH=size*.48;const needed=lines.length*lineH+(opts.gapAfter??3);if(y+needed>pageH-margin){pdf.addPage();y=margin;}const x=opts.align==='center'?pageW/2:opts.align==='right'?pageW-margin:margin;pdf.text(lines,x,y,{align:opts.align||'left'});y+=needed;};

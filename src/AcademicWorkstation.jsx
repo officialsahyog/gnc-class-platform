@@ -579,7 +579,7 @@ html body .academic-workstation .aw-print-sheet .aw-print-footer{color:#333!impo
  {tool==='duty_roster'&&<section className="aw-duty-roster aw-duty-redesign">
  <div className="aw-duty-intro"><b>Duty roster workspace</b><p>Create separate student clinical postings or staff duty schedules. Import a list once, allocate people by department, then save each period as a separate record.</p></div>
  <div className="aw-duty-section"><div className="aw-form-grid">
-  <label className="aw-field">Roster category<select value={dutyRoster.rosterType||'student'} onChange={e=>setDutyRoster(x=>({...x,rosterType:e.target.value,assignments:[]}))}><option value="student">Student clinical posting</option><option value="staff">Staff / faculty duty</option><option value="general">General assignment</option></select></label>
+  <label className="aw-field">Roster category<select value={dutyRoster.rosterType||'student'} onChange={e=>setDutyRoster(x=>({...x,rosterType:e.target.value}))}><option value="student">Student clinical posting</option><option value="staff">Staff / faculty duty</option><option value="general">General assignment</option></select></label>
   <label className="aw-field">Course / group<input value={fields.course||''} onChange={e=>updateField('course',e.target.value)} placeholder="e.g. B.Sc. Nursing"/></label>
   <label className="aw-field">Semester / year<input value={fields.semester||''} onChange={e=>updateField('semester',e.target.value)} placeholder="e.g. 6th semester"/></label>
   <label className="aw-field">Hospital / institution<input value={dutyRoster.institution||''} onChange={e=>setDutyRoster(x=>({...x,institution:e.target.value}))} placeholder="Clinical training hospital"/></label>

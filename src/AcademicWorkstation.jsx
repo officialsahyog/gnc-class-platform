@@ -496,10 +496,13 @@ const print=()=>{
   editor.className='aw-editor';
   const sheet=source.cloneNode(true);
   sheet.style.display='block';
+  const institutionHeader=document.createElement('header');institutionHeader.style.cssText='text-align:center;font-family:Arial,sans-serif;color:#111;margin:0 0 10px;padding:0 0 7px;border-bottom:1px solid #777;';
+  institutionHeader.innerHTML='<strong style="font-size:17px">'+String(collegeName||activeCollegeName||'').replace(/[<>&\"]/g,'')+'</strong>'+[pdfHospital,pdfDepartment].filter(Boolean).map(x=>'<div>'+String(x).replace(/[<>&\"]/g,'')+'</div>').join('')+'<div style="font-size:9px;margin-top:4px">'+[pdfDate&&('Date: '+pdfDate),pdfSession&&('Session: '+pdfSession),pdfDocumentNo&&('Document No.: '+pdfDocumentNo)].filter(Boolean).join(' · ')+'</div>';
+  if(collegeName||activeCollegeName||pdfHospital||pdfDepartment||pdfSession||pdfDocumentNo)editor.appendChild(institutionHeader);
   editor.appendChild(sheet);
   wrapper.appendChild(editor);
   printWindow.document.open();
-  printWindow.document.write('<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+String(title||currentTool?.[1]||'Academic document').replace(/[<>&"]/g,'')+'</title>'+styles+'<style>'+String.raw`@page{size:'+String(pdfPaper).toUpperCase()+' '+pdfOrientation+';margin:10mm}
+  printWindow.document.write('<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+String(title||currentTool?.[1]||'Academic document').replace(/[<>&"]/g,'')+'</title>'+styles+'<style>'+String.raw`@page{size:${String(pdfPaper).toUpperCase()} ${pdfOrientation};margin:10mm}
 html,body{background:#fff!important;color:#111!important;margin:0!important;padding:0!important;width:100%!important;height:auto!important;min-height:0!important;overflow:visible!important;-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}*{box-shadow:none!important}
 .academic-workstation{display:block!important;position:static!important;width:100%!important;max-width:none!important;margin:0!important;padding:0!important;background:#fff!important;color:#111!important}
 .aw-editor{display:block!important;border:0!important;margin:0!important;padding:0!important;background:#fff!important}

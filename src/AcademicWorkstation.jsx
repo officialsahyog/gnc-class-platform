@@ -478,7 +478,7 @@ const sharePdf=async()=>{
 };
 const downloadAnswerKey=()=>{
  const keyRows=entries.map((r,i)=>[String(i+1),r.section||'',r.type||'',r.correctAnswer||(r.type==='MCQ'?'Not set':'Teacher to evaluate'),String(r.marks||'')]);
- const pdf=new jsPDF({orientation:'portrait',unit:'mm',format:'a4'});
+ const pdf=new jsPDF({orientation:pdfOrientation,unit:'mm',format:pdfPaper});
  pdf.setFont('helvetica','bold');pdf.setFontSize(18);pdf.text('CONFIDENTIAL · ANSWER KEY',105,18,{align:'center'});
  pdf.setFont('helvetica','normal');pdf.setFontSize(10);pdf.text(title||'Question Paper',14,28);pdf.text((fields.subject||'')+' · '+(fields.examType||'Examination'),14,34);
  autoTable(pdf,{startY:40,head:[['Q. No.','Section','Type','Correct answer / marking note','Marks']],body:keyRows,theme:'grid',margin:{left:14,right:14},styles:{font:'helvetica',fontSize:9,cellPadding:3,overflow:'linebreak',valign:'middle'},headStyles:{fontStyle:'bold',fillColor:[235,239,244],textColor:[20,20,20]},columnStyles:{0:{cellWidth:15},1:{cellWidth:22},2:{cellWidth:32},3:{cellWidth:95},4:{cellWidth:15}}});

@@ -2048,3 +2048,7 @@ button:disabled{cursor:not-allowed;opacity:.58}
  .aw-mrp .aw-field{min-width:0}
  .aw-mrp input,.aw-mrp select,.aw-mrp textarea{max-width:100%;min-width:0}
 }
+
+
+/* Five-day member trial banner */
+.trial-banner{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 16px;margin:10px auto;max-width:1180px;border:1px solid #b9e5ce;border-radius:14px;background:linear-gradient(110deg,#effcf4,#f7fcff);color:#14532d;font-size:13px}.trial-banner span{display:inline-flex;align-items:center;gap:6px;font-weight:800}.trial-banner b{margin-left:auto}.trial-banner small{width:100%;color:#35634a}

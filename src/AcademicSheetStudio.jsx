@@ -35,7 +35,7 @@ function calcFormula(value,cells){
   const tokens=expr.match(/[0-9]+(?:\.[0-9]+)?|[()+\-*\/%]/g)||[];let pos=0;const factor=()=>{const t=tokens[pos++];if(t==='('){const v=add();if(tokens[pos++]!==')')throw Error('paren');return v}if(t==='+')return factor();if(t==='-')return -factor();const n=Number(t);if(!Number.isFinite(n))throw Error('number');return n};const term=()=>{let v=factor();while(['*','/','%'].includes(tokens[pos])){const op=tokens[pos++],n=factor();v=op==='*'?v*n:op==='/'?v/n:v%n}return v};const add=()=>{let v=term();while(['+','-'].includes(tokens[pos])){const op=tokens[pos++],n=term();v=op==='+'?v+n:v-n}return v};const result=add();if(pos!==tokens.length)throw Error('syntax');return Number.isFinite(result)?String(Math.round(result*100000)/100000):'#ERROR';
  }catch{return '#ERROR'}
 }
-export default function AcademicSheetStudio({supabase,user,collegeId,collegeName,onNotice,onClose}){
+export default function AcademicSheetStudio({supabase,user,profile,collegeId,collegeName,onNotice,onClose}){
  const [savedPresets,setSavedPresets]=useState([]),[chosenPreset,setChosenPreset]=useState(''),[presetLoading,setPresetLoading]=useState(false);
  const canShareSheetPresets=['college_admin','platform_admin'].includes(profile?.role);
  const sheetPresetConfig=()=>({title,data,worksheetTabs:worksheetTabs.map(t=>t.id===activeWorksheet?{...t,data}:t),institution,logo,paper,orientation,scale,header,repeatHeader,signature});

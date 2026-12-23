@@ -4,7 +4,7 @@ import html2canvas from 'html2canvas';
 import {jsPDF} from 'jspdf';
 import autoTable from 'jspdf-autotable';
 import * as XLSX from 'xlsx';
-import {CalendarDays,Hospital,Users,ClipboardList,FileText,BookOpen,ClipboardCheck,GraduationCap,CalendarRange,Plus,Save,Printer,Download,Trash2,ArrowLeft,RefreshCw,Copy,AlertTriangle,CheckCircle2,LockKeyhole} from 'lucide-react';
+import {CalendarDays,Hospital,Users,ClipboardList,FileText,BookOpen,ClipboardCheck,GraduationCap,CalendarRange,Plus,Save,LayoutTemplate,Printer,Download,Trash2,ArrowLeft,RefreshCw,Copy,AlertTriangle,CheckCircle2,LockKeyhole} from 'lucide-react';
 
 const TOOLS=[
  ['timetable','Smart Timetable','Flexible periods, lunch, merged events and faculty allocation',CalendarDays],

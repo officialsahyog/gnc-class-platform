@@ -1,4 +1,5 @@
 import {Fragment,useEffect,useMemo,useState} from 'react';
+import AcademicSheetStudio from './AcademicSheetStudio.jsx';
 import html2canvas from 'html2canvas';
 import {jsPDF} from 'jspdf';
 import autoTable from 'jspdf-autotable';
@@ -13,7 +14,8 @@ const TOOLS=[
  ['notice','Notice & Circular Maker','College notices and circulars',FileText],
  ['question_paper','Question Paper Maker','Questions, sections and marks distribution',ClipboardList],
  ['marks','Marks & Result Manager','Internal assessment and result records',GraduationCap],
- ['academic_calendar','Academic Calendar','Events, holidays, examinations and activities',CalendarRange]
+ ['academic_calendar','Academic Calendar','Events, holidays, examinations and activities',CalendarRange],
+ ['sheet_studio','Academic Sheet Studio','Custom spreadsheets, registers and professional PDFs',FileText]
 ];
 const validateMrp=(rows,rules,meta,groupList)=>{
  const issues=[],warnings=[];
@@ -549,6 +551,7 @@ html body .academic-workstation .aw-print-sheet .aw-print-footer{color:#333!impo
  const addSimpleRow=()=>{if(tool==='attendance')return;else if(tool==='marks')setEntries(v=>[...v,{id:uid(),studentName:fields.studentName,rollNo:fields.rollNo,marks:fields.present,maxMarks:fields.maxMarks,notes:fields.notes}]);else setEntries(v=>[...v,{id:uid(),date:fields.eventDate,title:fields.subject,venue:fields.venue,notes:fields.notes}]);};
  const rotationDate=(week)=>{if(!rotationStart)return 'Week '+week;const d=new Date(rotationStart+'T00:00:00');d.setDate(d.getDate()+(week-1)*7);return d.toLocaleDateString()};
  const currentTool=TOOLS.find(x=>x[0]===tool);
+ if(tool==='sheet_studio')return <AcademicSheetStudio supabase={supabase} user={user} collegeId={collegeId} collegeName={collegeName} onNotice={onNotice} onClose={()=>setTool('')}/>;
  return <section className="academic-workstation">
  <div className="aw-hero"><div><span className="eyebrow">{isPlatformAdmin?'SUPER ADMIN WORKSPACE':'TEACHER WORKSTATION'}</span><h2>{isPlatformAdmin?'Review academic tools across colleges.':'Academic work, made simple.'}</h2><p>{isPlatformAdmin?'Choose a college workspace to review its academic records and coordinator-managed workflows.':'Manage class records, timetables, attendance, clinical rotations and reports in one simple place. Teachers are not required to submit daily online updates.'}</p></div><div className="aw-hero-icon"><GraduationCap size={34}/></div></div>
  {!tool?<>{isPlatformAdmin&&<label className="aw-field aw-college-picker">Test in college workspace<select value={selectedCollege} onChange={e=>setSelectedCollege(e.target.value)}><option value="">All colleges · browse only</option>{colleges.filter(x=>x.status==='active').map(x=><option key={x.id} value={x.id}>{x.name}</option>)}</select></label>}<div className="aw-tool-grid">{TOOLS.map(([id,name,desc,Icon])=><button className="aw-tool-card" key={id} disabled={isPlatformAdmin&&!selectedCollege} onClick={()=>{if(!canUseTools){onNotice?.('This academic tool requires Premium membership. Upgrade your membership to use it.','error');return;}startTool(id)}}><span><Icon size={21}/></span><b>{name}</b><small>{desc}</small><em>{canUseTools?'Create':'Premium access required'} {canUseTools?<Plus size={14}/>:<LockKeyhole size={14}/>}</em></button>)}</div><div className="aw-saved"><div className="aw-section-head"><div><h3>Saved academic documents</h3><p>{isPlatformAdmin?'Super Admin can review documents from every college. Choose a college above before creating a test document.':'Only documents created by your account appear here. Each document remains private to its creator.'}</p></div><button className="secondary" onClick={load}><RefreshCw size={15}/> Refresh</button></div>{docs.length?docs.map(d=><article className="aw-saved-row" key={d.id}><div><b>{d.title}</b><small>{colleges.find(c=>c.id===d.college_id)?.name||'College'} · {TOOLS.find(x=>x[0]===d.document_type)?.[1]||d.document_type} · {new Date(d.updated_at).toLocaleDateString()}</small></div><button className="secondary" onClick={()=>openDoc(d)}>Open</button><button className="icon-btn danger" onClick={()=>remove(d)}><Trash2 size={16}/></button></article>):<p className="aw-empty">Your saved plans and documents will appear here.</p>}</div></>:<><div className="aw-editor-head"><button className="secondary" onClick={reset}><ArrowLeft size={16}/> All tools</button><div><b>{currentTool?.[1]}</b><small>Draft and preview before publishing or printing.</small></div></div><div className="aw-editor"><label className="aw-field">Document title<input value={title} onChange={e=>setTitle(e.target.value)}/></label>

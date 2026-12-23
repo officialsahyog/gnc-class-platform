@@ -23,6 +23,7 @@ function calcFormula(value,cells){
  if(typeof value!=='string'||!value.startsWith('='))return value??'';
  try{
   let expr=value.slice(1).toUpperCase();
+  expr=expr.replace(/IF\\(([A-Z]+[0-9]+)(>=|<=|<>|=|>|<)(-?[0-9.]+),\"([^\"]*)\",\"([^\"]*)\"\\)/g,(_,ref,op,num,yes,no)=>{const p=parseRef(ref);const raw=p?cells[cellKey(p.r,p.c)]?.value:0;const a=Number(raw),b=Number(num);const ok=op==='>='?a>=b:op==='<='?a<=b:op==='>'?a>b:op==='<'?a<b:op==='='?String(raw)===num:String(raw)!==num;return ok?yes:no});
   expr=expr.replace(/COUNTIF\(([A-Z]+[0-9]+):([A-Z]+[0-9]+),\s*"?([^,"]+)"?\)/g,(_,a,b,criteria)=>{const x=parseRef(a),y=parseRef(b);let n=0;if(x&&y)for(let r=Math.min(x.r,y.r);r<=Math.max(x.r,y.r);r++)for(let c=Math.min(x.c,y.c);c<=Math.max(x.c,y.c);c++)if(String(cells[cellKey(r,c)]?.value??'').toLowerCase()===String(criteria).toLowerCase())n++;return String(n)});
   expr=expr.replace(/(SUM|AVERAGE|COUNT|COUNTA|MIN|MAX)\(([A-Z]+[0-9]+):([A-Z]+[0-9]+)\)/g,(_,fn,a,b)=>{
    const x=parseRef(a),y=parseRef(b);if(!x||!y)return '0';const vals=[];for(let r=Math.min(x.r,y.r);r<=Math.max(x.r,y.r);r++)for(let c=Math.min(x.c,y.c);c<=Math.max(x.c,y.c);c++){const v=cells[cellKey(r,c)]?.value; if(v!==''&&v!=null&&Number.isFinite(Number(v)))vals.push(Number(v));}
